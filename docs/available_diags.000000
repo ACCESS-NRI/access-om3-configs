@@ -1583,7 +1583,7 @@
     ! standard_name: sea_water_mass_per_unit_area
     ! cell_methods: xh:mean yh:mean zl:sum area:mean
     ! variants: {masscello,masscello_xyave}
-"masso"  [Unused]
+"masso"  [Used]
     ! modules: ocean_model
     ! dimensions: scalar
     ! long_name: Mass of liquid ocean
@@ -3186,7 +3186,7 @@
     ! units: m2 s-1
     ! cell_methods: xh:mean yh:mean zi:point area:mean
     ! variants: {Kd_ePBL_col_by_col,Kd_ePBL_col_by_col_xyave}
-"ePBL_h_ML"  [Unused]
+"ePBL_h_ML"  [Used]
     ! modules: ocean_model
     ! dimensions: xh, yh
     ! long_name: Surface boundary layer depth
@@ -4579,13 +4579,13 @@
     ! long_name: Submarine melt into ocean
     ! units: kg m-2 s-1
     ! cell_methods: xh:mean yh:mean area:mean
-"net_massout"  [Unused]
+"net_massout"  [Used]
     ! modules: ocean_model
     ! dimensions: xh, yh
     ! long_name: Net mass leaving the ocean due to evaporation, seaice formation
     ! units: kg m-2 s-1
     ! cell_methods: xh:mean yh:mean area:mean
-"net_massin"  [Unused]
+"net_massin"  [Used]
     ! modules: ocean_model
     ! dimensions: xh, yh
     ! long_name: Net mass entering ocean due to precip, runoff, ice melt
@@ -5115,7 +5115,7 @@
     ! dimensions: scalar
     ! long_name: Adjustment needed to adjust net vprec into ocean to zero
     ! units: kg m-2 s-1
-"net_fresh_water_global_adjustment"  [Used]
+"net_fresh_water_global_adjustment"  [Unused]
     ! modules: ocean_model
     ! dimensions: scalar
     ! long_name: Adjustment needed to adjust net fresh water into ocean to zero
