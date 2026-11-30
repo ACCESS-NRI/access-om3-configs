@@ -26,12 +26,6 @@ HMIX_UV_SFC_PROP = 1.08         !   [m] default = 0.0
                                 ! If BULKMIXEDLAYER is false, HMIX_UV_SFC_PROP is the depth over which to
                                 ! average to find surface flow properties, SSU, SSV. A non-positive value
                                 ! indicates no averaging.
-HMIX_SHELF_PROP = 1.08          !   [m] default = 1.0
-                                ! HMIX_SHELF_PROP is the depth over which to average to find surface properties
-                                ! like SST and SSS or density (but not surface velocities).
-HMIX_UV_SHELF_PROP = 1.08       !   [m] default = 0.0
-                                ! HMIX_UV_SHELF_PROP is the depth over which to average to find surface flow
-                                ! properties, SSU, SSV. A non-positive value indicates no averaging.
 HFREEZE = 10.0                  !   [m] default = -1.0
                                 ! If HFREEZE > 0, melt potential will be computed. The actual depth over which
                                 ! melt potential is computed will be min(HFREEZE, OBLD), where OBLD is the
@@ -40,8 +34,9 @@ HFREEZE = 10.0                  !   [m] default = -1.0
 DTBT_RESET_PERIOD = 0.0         !   [s] default = 400.0
                                 ! The period between recalculations of DTBT (if DTBT <= 0). If DTBT_RESET_PERIOD
                                 ! is negative, DTBT is set based only on information available at
-                                ! initialization.  If 0, DTBT will be set every dynamics time step. The default
-                                ! is set by DT_THERM.  This is only used if SPLIT is true.
+                                ! initialization.  If 0, DTBT will be set every dynamics time step. Values
+                                ! between 0 and DT are treated as 0.  The default is set by DT_THERM. This is
+                                ! only used if SPLIT is true.
 FRAZIL = True                   !   [Boolean] default = False
                                 ! If true, water freezes if it gets too cold, and the accumulated heat deficit
                                 ! is returned in the surface state.  FRAZIL is only used if
@@ -128,11 +123,19 @@ OBC_SEGMENT_001_VELOCITY_NUDGING_TIMESCALES = 0.3, 360.0 !   [days]
                                 ! Setting both to zero should behave like SIMPLE obcs for the baroclinic
                                 ! velocities.
 OBC_TRACER_RESERVOIR_LENGTH_SCALE_OUT = 3.0E+04 !   [m] default = 0.0
-                                ! An effective length scale for restoring the tracer concentration at the
-                                ! boundaries to externally imposed values when the flow is exiting the domain.
+                                ! An effective length scale for the tracer reservoir update when the flow is
+                                ! exiting the domain. If positive, the reservoir relaxes toward the interior
+                                ! concentration with this length scale. If zero (default), the length scale is
+                                ! truly zero: the reservoir is set instantly to the interior concentration on
+                                ! outflow. If negative, the length scale is effectively infinite: the reservoir
+                                ! is never updated on outflow.
 OBC_TRACER_RESERVOIR_LENGTH_SCALE_IN = 3000.0 !   [m] default = 0.0
-                                ! An effective length scale for restoring the tracer concentration at the
-                                ! boundaries to values from the interior when the flow is entering the domain.
+                                ! An effective length scale for the tracer reservoir update when the flow is
+                                ! entering the domain. If positive, the reservoir relaxes toward the external
+                                ! OBC concentration with this length scale. If zero (default), the length scale
+                                ! is truly zero: the reservoir is set instantly to the external OBC
+                                ! concentration on inflow. If negative, the length scale is effectively
+                                ! infinite: the reservoir is never updated on inflow.
 BRUSHCUTTER_MODE = True         !   [Boolean] default = False
                                 ! If true, read external OBC data on the supergrid.
 OBC_PROJECTION_BUG = False      !   [Boolean] default = True
@@ -271,8 +274,8 @@ ICE_SHELF_USTAR_FROM_VEL_BUGFIX = True !   [Boolean] default = False
                                 ! Bug fix for ice-area weighting of squared ocean velocities used to calculate
                                 ! friction velocity under ice shelves
 ICE_SHELF_TIDEAMP_SCALING_FACTOR = 0.66 !   [nondim] default = 1.0
-                                ! Scale TIDEAMP_FILE or UTIDE by number in melt parameterisation friction
-                                ! velocity calculation.
+                                ! A factor by which to scale the tidal velocity amplitude (from TIDEAMP_FILE or
+                                ! UTIDE) used in the ice shelf melt parameterization friction velocity.
 
 ! === module MOM_EOS ===
 DENSITY_ICE = 917.0             !   [kg m-3] default = 900.0
@@ -448,6 +451,8 @@ KHTH_MAX_CFL = 0.1              !   [nondimensional] default = 0.8
                                 ! model, but much smaller numbers (e.g. 0.1) seem to work better for ALE-based
                                 ! models.
 
+! === module MOM_stoch_eos ===
+
 ! === module MOM_dynamics_split_RK2 ===
 
 ! === module MOM_continuity_PPM ===
@@ -621,11 +626,6 @@ MINIMUM_FORCING_DEPTH = 1.08    !   [m] default = 0.001
                                 ! when near-surface layers become thin relative to this scale, in which case the
                                 ! forcing tendencies scaled down by distributing the forcing over this depth
                                 ! scale.
-SHELF_FORCING_DEPTH = 1.08      !   [m] default = 0.001
-                                ! The smallest depth over which forcing can be applied under an ice shelf. This
-                                ! only takes effect under ice shelves, and when near-surface layers become thin
-                                ! relative to this scale, in which case the forcing tendencies are scaled down
-                                ! by distributing the forcing over this depth scale.
 
 ! === module MOM_set_diffusivity ===
 
@@ -865,3 +865,5 @@ MASK_SRESTORE = True            !   [Boolean] default = False
                                 ! If true, read a file (salt_restore_mask) containing a mask for SSS restoring.
 
 ! === module MOM_restart ===
+
+! === module MOM_submarine_melt ===
