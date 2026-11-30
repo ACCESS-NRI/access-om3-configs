@@ -5,5 +5,8 @@
   nx_global = 4320
   ny_global = 1442
   restfilm = "null"
+  ! scale factors calculated using https://github.com/ACCESS-NRI/om3-scripts/blob/96d40f4e254f13541aa18a8cfc09695a411beb68/rof_pattern_generation/calculate_rofi_scale.py
+  rofi_scale_normalise = .true.
+  rofi_scale_sh = 2.56, 2.54, 1.68, 0.871, 0.48, 0.452, 0.319, 0.327, 0.304, 0.35, 0.636, 1.48
   skip_restart_read = .false.
 /
