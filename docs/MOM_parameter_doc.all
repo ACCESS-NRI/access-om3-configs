@@ -336,9 +336,9 @@ OBC_TIDE_N_CONSTITUENTS = 0     ! default = 0
 EXTERIOR_OBC_BUG = True         !   [Boolean] default = True
                                 ! If true, recover a bug in barotropic solver and other routines when boundary
                                 ! contitions interior to the domain are used.
-OBC_HOR_INDEXING_BUG = True     !   [Boolean] default = True
+OBC_HOR_INDEXING_BUG = False    !   [Boolean] default = True
                                 ! If true, recover set of a horizontal indexing bugs in the OBC code.
-OBC_TEMP_SALT_NEEDED_BUG = True !   [Boolean] default = True
+OBC_TEMP_SALT_NEEDED_BUG = False !   [Boolean] default = True
                                 ! If true, recover a bug that OBC temperature and salinity can be ignored even
                                 ! if they are registered tracers in the rest of the model.
 IGNORE_DT_OBC_SEG_UPDATE_OBGC = False !   [Boolean] default = False
@@ -347,7 +347,7 @@ IGNORE_DT_OBC_SEG_UPDATE_OBGC = False !   [Boolean] default = False
                                 ! updated every dynamic step, which is unnecessary, while BGC follows its own
                                 ! update schedule, which may not reproduce across restarts. Once
                                 ! DT_OBC_SEG_UPDATE_OBGC is deprecated, only the 'true' path will be needed.
-OBC_TRACER_DZ_BUG = True        !   [Boolean] default = True
+OBC_TRACER_DZ_BUG = False       !   [Boolean] default = True
                                 ! If true, recover a bug that OBC tracer segment data is read without
                                 ! recomputing segment layer thicknesses from the current layer thicknesses and
                                 ! thermodynamic state.
@@ -1022,10 +1022,10 @@ ODA_INCUPD = False              !   [Boolean] default = False
 SPONGE = False                  !   [Boolean] default = False
                                 ! If true, sponges may be applied anywhere in the domain. The exact location and
                                 ! properties of those sponges are specified via SPONGE_CONFIG.
-OBC_TS_RESERVOIR_INIT_BUG = True !   [Boolean] default = True
+OBC_TS_RESERVOIR_INIT_BUG = False !   [Boolean] default = True
                                 ! If true, set the OBC temperature and salinity reservoirs at the startup of a
                                 ! new run from initial values that are set before remapping.
-OBC_RESERVOIR_INIT_BUG = True   !   [Boolean] default = True
+OBC_RESERVOIR_INIT_BUG = False  !   [Boolean] default = True
                                 ! If true, set the OBC tracer reservoirs at the startup of a new run from the
                                 ! interior tracer concentrations regardless of properties that may be explicitly
                                 ! specified for the reservoir concentrations.
@@ -1222,7 +1222,7 @@ VERY_SMALL_FREQUENCY = 1.0E-17  !   [s-1] default = 1.0E-17
 USE_STANLEY_ISO = False         !   [Boolean] default = False
                                 ! If true, turn on Stanley SGS T variance parameterization in isopycnal slope
                                 ! code.
-MIXING_COEFS_OBC_BUG = True     !   [Boolean] default = True
+MIXING_COEFS_OBC_BUG = False    !   [Boolean] default = True
                                 ! If false, use only interior data for thickness weighting in lateral mixing
                                 ! coefficient calculations and to calculate stratification and other fields at
                                 ! open boundary condition faces.
@@ -1707,7 +1707,7 @@ DIRECT_STRESS = False           !   [Boolean] default = False
                                 ! If true, the wind stress is distributed over the topmost HMIX_STRESS of fluid
                                 ! (like in HYCOM), and an added mixed layer viscosity or a physically based
                                 ! boundary layer turbulence parameterization is not needed for stability.
-VERTVISC_OBC_STRESS_BUG = True  !   [Boolean] default = True
+VERTVISC_OBC_STRESS_BUG = False !   [Boolean] default = True
                                 ! If true, recover a bug that applies the surface wind stress as a boundary
                                 ! condition at open boundary points in vertvisc.
 FIXED_DEPTH_LOTW_ML = False     !   [Boolean] default = False
@@ -1826,7 +1826,7 @@ VISC_REM_BT_WEIGHT_BUG = False  !   [Boolean] default = False
                                 ! If true, recover a bug in barotropic solver that uses an unnormalized weight
                                 ! function for vertical averages of baroclinic velocity and forcing. Default of
                                 ! this flag is set by VISC_REM_BUG.
-DTBT_RESTART_BUG = True         !   [Boolean] default = True
+DTBT_RESTART_BUG = False        !   [Boolean] default = True
                                 ! If true, recover a bug where the barotropic timestep DTBT read from a restart
                                 ! file is immediately overridden by a recalculation on the first dynamics step.
 TIDAL_SAL_FLATHER = False       !   [Boolean] default = False
@@ -2282,10 +2282,10 @@ USE_JACKSON_PARAM = True        !   [Boolean] default = False
 VERTEX_SHEAR = True             !   [Boolean] default = False
                                 ! If true, do the calculations of the shear-driven mixing at the cell vertices
                                 ! (i.e., the vorticity points).
-VERTEX_SHEAR_VISCOSITY_BUG = True !   [Boolean] default = True
+VERTEX_SHEAR_VISCOSITY_BUG = False !   [Boolean] default = True
                                 ! If true, use a bug in vertex shear that zeros out viscosities at vertices on
                                 ! coastlines.
-VERTEX_SHEAR_OBC_BUG = True     !   [Boolean] default = True
+VERTEX_SHEAR_OBC_BUG = False    !   [Boolean] default = True
                                 ! If false, use extra masking when interpolating thicknesses to velocity points
                                 ! for setting up the shear velocities at vertices to avoid using external
                                 ! thicknesses at open boundaries.  When OBCs are not in use, this parameter does
@@ -2503,7 +2503,7 @@ EPBL_MLD_BISECTION = False      !   [Boolean] default = False
                                 ! mixed layer depth.  Otherwise use the false position after a maximum and
                                 ! minimum bound have been evaluated and the returned value or bisection before
                                 ! this.
-EPBL_MLD_ITER_BUG = True        !   [Boolean] default = True
+EPBL_MLD_ITER_BUG = False       !   [Boolean] default = True
                                 ! If true, use buggy logic that gives the wrong bounds for the next iteration
                                 ! when successive guesses increase by exactly EPBL_MLD_TOLERANCE.
 EPBL_MLD_MAX_ITS = 20           ! default = 20
