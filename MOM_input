@@ -864,3 +864,16 @@ MAX_DELTA_SRESTORE = 0.5        !   [PSU or g kg-1] default = 999.0
 ! === module MOM_restart ===
 
 ! === module MOM_submarine_melt ===
+SRUNOFF_LATENT_HEAT = True      !   [Boolean] default = False
+                                ! If true, submarine melt (srunoff) enters each layer at an effective
+                                ! temperature equal to the layer temperature minus LATENT_HEAT_FUSION/C_p, so
+                                ! that melting the ice takes latent heat from the layers the meltwater enters.
+                                ! This is a simplified form of the Gade (1979) meltwater mixing line, neglecting
+                                ! the heat needed to warm the ice to the freezing point and the meltwater from
+                                ! the freezing point to the ambient temperature. If false, srunoff enters the
+                                ! ocean at the ambient temperature.
+SRUNOFF_DEPTH_MAX = 200.0       !   [m] default = 0.0
+                                ! The maximum depth over which the mass and heat from coupled submarine melt are
+                                ! spread, distributed uniformly by thickness. If 0, srunoff is applied within
+                                ! the top layer, or over MINIMUM_FORCING_DEPTH if the top layer is thinner than
+                                ! that.
