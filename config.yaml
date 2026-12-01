@@ -68,7 +68,7 @@ mpi:
   - --mca mpi_yield_when_idle true
 
 collate:
-  restart: false
+  restart: true
   mpi: true
   walltime: 6:00:00
   mem: 30GB
