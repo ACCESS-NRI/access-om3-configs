@@ -106,12 +106,6 @@ HMIX_UV_SFC_PROP = 1.08         !   [m] default = 0.0
                                 ! If BULKMIXEDLAYER is false, HMIX_UV_SFC_PROP is the depth over which to
                                 ! average to find surface flow properties, SSU, SSV. A non-positive value
                                 ! indicates no averaging.
-HMIX_SHELF_PROP = 1.08          !   [m] default = 1.0
-                                ! HMIX_SHELF_PROP is the depth over which to average to find surface properties
-                                ! like SST and SSS or density (but not surface velocities).
-HMIX_UV_SHELF_PROP = 1.08       !   [m] default = 0.0
-                                ! HMIX_UV_SHELF_PROP is the depth over which to average to find surface flow
-                                ! properties, SSU, SSV. A non-positive value indicates no averaging.
 HFREEZE = 10.0                  !   [m] default = -1.0
                                 ! If HFREEZE > 0, melt potential will be computed. The actual depth over which
                                 ! melt potential is computed will be min(HFREEZE, OBLD), where OBLD is the
@@ -123,8 +117,9 @@ INTERPOLATE_P_SURF = False      !   [Boolean] default = False
 DTBT_RESET_PERIOD = 0.0         !   [s] default = 400.0
                                 ! The period between recalculations of DTBT (if DTBT <= 0). If DTBT_RESET_PERIOD
                                 ! is negative, DTBT is set based only on information available at
-                                ! initialization.  If 0, DTBT will be set every dynamics time step. The default
-                                ! is set by DT_THERM.  This is only used if SPLIT is true.
+                                ! initialization.  If 0, DTBT will be set every dynamics time step. Values
+                                ! between 0 and DT are treated as 0.  The default is set by DT_THERM. This is
+                                ! only used if SPLIT is true.
 FRAZIL = True                   !   [Boolean] default = False
                                 ! If true, water freezes if it gets too cold, and the accumulated heat deficit
                                 ! is returned in the surface state.  FRAZIL is only used if
@@ -152,6 +147,12 @@ P_REF = 2.0E+07                 !   [Pa] default = 2.0E+07
                                 ! The pressure that is used for calculating the coordinate density.  (1 Pa = 1e4
                                 ! dbar, so 2e7 is commonly used.) This is only used if USE_EOS and
                                 ! ENABLE_THERMODYNAMICS are true.
+NONBLOCKING_P_SURF_BUG = False  !   [Boolean] default = True
+                                ! If true, recover a bug in which the non-blocking halo update of the surface
+                                ! pressure is not completed before the halo points of forces%p_surf are copied
+                                ! into tv%p_surf, so that those halo points hold the surface pressure from the
+                                ! previous coupling step, or zeros on the first step after a restart.  This is
+                                ! only used if NONBLOCKING_UPDATES and USE_PSURF_IN_EOS are true
 FIRST_DIRECTION = 0             ! default = 0
                                 ! An integer that indicates which direction goes first in parts of the code that
                                 ! use directionally split updates, with even numbers (or 0) used for x- first
@@ -184,6 +185,13 @@ USE_DBCLIENT = False            !   [Boolean] default = False
                                 ! analysis and machine-learning inference.
 ICE_SHELF = True                !   [Boolean] default = False
                                 ! If true, enables the ice shelf model.
+HMIX_SHELF_PROP = 1.08          !   [m] default = 1.08
+                                ! HMIX_SHELF_PROP is the depth over which to average to find surface properties
+                                ! under ice shelves, like SST and SSS or density (but not surface velocities).
+HMIX_UV_SHELF_PROP = 1.08       !   [m] default = 1.08
+                                ! HMIX_UV_SHELF_PROP is the depth over which to average to find surface flow
+                                ! properties under ice shelves: SSU, SSV. A non-positive value indicates no
+                                ! averaging.
 USE_PARTICLES = False           !   [Boolean] default = False
                                 ! If true, use the particles package.
 ENSEMBLE_OCEAN = False          !   [Boolean] default = False
@@ -328,11 +336,21 @@ OBC_TIDE_N_CONSTITUENTS = 0     ! default = 0
 EXTERIOR_OBC_BUG = True         !   [Boolean] default = True
                                 ! If true, recover a bug in barotropic solver and other routines when boundary
                                 ! contitions interior to the domain are used.
-OBC_HOR_INDEXING_BUG = True     !   [Boolean] default = True
+OBC_HOR_INDEXING_BUG = False    !   [Boolean] default = True
                                 ! If true, recover set of a horizontal indexing bugs in the OBC code.
-OBC_TEMP_SALT_NEEDED_BUG = True !   [Boolean] default = True
+OBC_TEMP_SALT_NEEDED_BUG = False !   [Boolean] default = True
                                 ! If true, recover a bug that OBC temperature and salinity can be ignored even
                                 ! if they are registered tracers in the rest of the model.
+IGNORE_DT_OBC_SEG_UPDATE_OBGC = False !   [Boolean] default = False
+                                ! If true, DT_OBC_SEG_UPDATE_OBGC is ignored and all OBC segment tracer data
+                                ! (T/S and BGC) is updated every tracer advection step.  If false, T/S is
+                                ! updated every dynamic step, which is unnecessary, while BGC follows its own
+                                ! update schedule, which may not reproduce across restarts. Once
+                                ! DT_OBC_SEG_UPDATE_OBGC is deprecated, only the 'true' path will be needed.
+OBC_TRACER_DZ_BUG = False       !   [Boolean] default = True
+                                ! If true, recover a bug that OBC tracer segment data is read without
+                                ! recomputing segment layer thicknesses from the current layer thicknesses and
+                                ! thermodynamic state.
 OBC_SEGMENT_001 = "J=N,I=N:0,FLATHER,ORLANSKI,NUDGED" !
                                 ! Documentation needs to be dynamic?????
 OBC_SEGMENT_001_VELOCITY_NUDGING_TIMESCALES = 0.3, 360.0 !   [days]
@@ -349,11 +367,19 @@ OBC_RAD_VEL_WT = 0.3            !   [nondim] default = 0.3
                                 ! velocities. Valid values range from 0 to 1. This is only used if one of the
                                 ! open boundary segments is using Orlanski.
 OBC_TRACER_RESERVOIR_LENGTH_SCALE_OUT = 3.0E+04 !   [m] default = 0.0
-                                ! An effective length scale for restoring the tracer concentration at the
-                                ! boundaries to externally imposed values when the flow is exiting the domain.
+                                ! An effective length scale for the tracer reservoir update when the flow is
+                                ! exiting the domain. If positive, the reservoir relaxes toward the interior
+                                ! concentration with this length scale. If zero (default), the length scale is
+                                ! truly zero: the reservoir is set instantly to the interior concentration on
+                                ! outflow. If negative, the length scale is effectively infinite: the reservoir
+                                ! is never updated on outflow.
 OBC_TRACER_RESERVOIR_LENGTH_SCALE_IN = 3000.0 !   [m] default = 0.0
-                                ! An effective length scale for restoring the tracer concentration at the
-                                ! boundaries to values from the interior when the flow is entering the domain.
+                                ! An effective length scale for the tracer reservoir update when the flow is
+                                ! entering the domain. If positive, the reservoir relaxes toward the external
+                                ! OBC concentration with this length scale. If zero (default), the length scale
+                                ! is truly zero: the reservoir is set instantly to the external OBC
+                                ! concentration on inflow. If negative, the length scale is effectively
+                                ! infinite: the reservoir is never updated on inflow.
 OBC_THICKNESS_RESERVOIR_LENGTH_SCALE_OUT = 0.0 !   [m] default = 0.0
                                 ! An effective length scale for restoring the layer thickness at the boundaries
                                 ! to externally imposed values when the flow is exiting the domain.
@@ -417,6 +443,13 @@ GRID_ROTATION_ANGLE_BUGS = False !   [Boolean] default = False
                                 ! If true, use an older algorithm to calculate the sine and cosines needed
                                 ! rotate between grid-oriented directions and true north and east.  Differences
                                 ! arise at the tripolar fold.
+DT_OBC_SEG_UPDATE_OBGC = 200.0  !   [s] default = 200.0
+                                ! The time between OBC segment data updates for OBGC tracers.  This must be an
+                                ! integer multiple of DT and DT_THERM.  The default is set to DT.
+OBC_BGC_TIME_REF_BUG = True     !   [Boolean] default = True
+                                ! If true, recover a bug that the BGC OBC segment update schedule is referenced
+                                ! to the start of the current run rather than the overall start time, which can
+                                ! lead to restart reproducibility failures.
 
 ! === module MOM_verticalGrid ===
 ! Parameters providing information about the vertical grid.
@@ -481,10 +514,21 @@ RESTART_CHECKSUMS_REQUIRED = True !   [Boolean] default = True
                                 ! may want to avoid this comparison if for example the restarts are made from a
                                 ! run with a different mask_table than the current run, in which case the
                                 ! checksums will not match and cause crash.
+ENSEMBLE_APPENDIX_PREFIX = ""   ! default = ""
+                                ! If set to a non-empty string, this value specifies the substring after which
+                                ! the ensemble appendix is inserted in restart, initial conditions, and ocean
+                                ! geometry file names. If the specified substring is not found in any of those
+                                ! output file names, the model terminates with an error.
 RESTART_SYMMETRIC_CHECKSUMS = False !   [Boolean] default = False
                                 ! If true, do the restart checksums on all the edge points for a non-reentrant
                                 ! grid.  This requires that SYMMETRIC_MEMORY_ is defined at compile time.
-RESTART_UNSIGNED_ZEROS = False  !   [Boolean] default = False
+RESTART_STAGGERED_CHECKSUMS_BUG = True !   [Boolean] default = True
+                                ! If true, recover a bug in which the restart checksums of fields at velocity or
+                                ! corner points are calculated over a range that is shifted one point to the
+                                ! west or south with symmetric memory.  Setting this to false changes the
+                                ! checksums written into the restart files, so restarts written with it true
+                                ! will fail their checksum test unless RESTART_CHECKSUMS_REQUIRED is also false.
+RESTART_UNSIGNED_ZEROS = True   !   [Boolean] default = False
                                 ! If true, convert any negative zeros that would be written to the restart file
                                 ! into ordinary unsigned zeros.  This does not change answers, but it can be
                                 ! helpful in comparing restart files after grid rotation, for example.
@@ -518,8 +562,7 @@ USE_OCMIP2_CFC = False          !   [Boolean] default = False
 USE_CFC_CAP = False             !   [Boolean] default = False
                                 ! If true, use the MOM_CFC_cap tracer package.
 USE_generic_tracer = False      !   [Boolean] default = False
-                                ! If true and _USE_GENERIC_TRACER is defined as a preprocessor macro, use the
-                                ! MOM_generic_tracer packages.
+                                ! If true, use the MOM_generic_tracer packages.
 USE_PSEUDO_SALT_TRACER = False  !   [Boolean] default = False
                                 ! If true, use the pseudo salt tracer, typically run as a diagnostic.
 USE_BOUNDARY_IMPULSE_TRACER = False !   [Boolean] default = False
@@ -764,9 +807,6 @@ DEBUG_IS = False                !   [Boolean] default = False
                                 ! If true, write verbose debugging messages for the ice shelf.
 DYNAMIC_SHELF_MASS = False      !   [Boolean] default = False
                                 ! If true, the ice sheet mass can evolve with time.
-DATA_OVERRIDE_MELT = False      !   [Boolean] default = False
-                                ! If true, the data override feature is used for melt rate and heat flux from
-                                ! ice shelves.
 SHELF_THERMO = True             !   [Boolean] default = False
                                 ! If true, use a thermodynamically interactive ice shelf.
 LATENT_HEAT_FUSION = 3.337E+05  !   [J/kg] default = 3.34E+05
@@ -840,8 +880,8 @@ ICE_SHELF_SALT_FLUX_ITT_BUGFIX = True !   [Boolean] default = True
 ICE_SHELF_BUOYANCY_FLUX_ITT_THRESHOLD = 1.0E-04 !   [nondim] default = 1.0E-04
                                 ! Convergence criterion of Newton's method for ice shelf buoyancy iteration.
 ICE_SHELF_TIDEAMP_SCALING_FACTOR = 0.66 !   [nondim] default = 1.0
-                                ! Scale TIDEAMP_FILE or UTIDE by number in melt parameterisation friction
-                                ! velocity calculation.
+                                ! A factor by which to scale the tidal velocity amplitude (from TIDEAMP_FILE or
+                                ! UTIDE) used in the ice shelf melt parameterization friction velocity.
 TIDEAMP_FILE = "tideamp.nc"     ! default = "tideamp.nc"
                                 ! The path to the file containing the spatially varying tidal amplitudes.
 TIDEAMP_VARNAME = "tideamp"     ! default = "tideamp"
@@ -982,7 +1022,10 @@ ODA_INCUPD = False              !   [Boolean] default = False
 SPONGE = False                  !   [Boolean] default = False
                                 ! If true, sponges may be applied anywhere in the domain. The exact location and
                                 ! properties of those sponges are specified via SPONGE_CONFIG.
-OBC_RESERVOIR_INIT_BUG = True   !   [Boolean] default = True
+OBC_TS_RESERVOIR_INIT_BUG = False !   [Boolean] default = True
+                                ! If true, set the OBC temperature and salinity reservoirs at the startup of a
+                                ! new run from initial values that are set before remapping.
+OBC_RESERVOIR_INIT_BUG = False  !   [Boolean] default = True
                                 ! If true, set the OBC tracer reservoirs at the startup of a new run from the
                                 ! interior tracer concentrations regardless of properties that may be explicitly
                                 ! specified for the reservoir concentrations.
@@ -1011,6 +1054,9 @@ DIAG_COORDS = "z Z ZSTAR", "rho2 RHO2 RHO" !
                                 ! A list of string tuples associating diag_table modules to a coordinate
                                 ! definition used for diagnostics. Each string is of the form
                                 ! "MODULE_SUFFIX,PARAMETER_SUFFIX,COORDINATE_NAME".
+NUM_DIAG_DOWNSAMP_LEV = 0       ! default = 0
+                                ! The number of diagnostic downsample levels to use. For each level, an entry in
+                                ! DIAG_DOWNSAMP_LEV must be provided.
 AVAILABLE_DIAGS_FILE = "available_diags.000000" ! default = "available_diags.000000"
                                 ! A file into which to write a list of all available ocean diagnostics that can
                                 ! be included in a diag_table.
@@ -1176,7 +1222,7 @@ VERY_SMALL_FREQUENCY = 1.0E-17  !   [s-1] default = 1.0E-17
 USE_STANLEY_ISO = False         !   [Boolean] default = False
                                 ! If true, turn on Stanley SGS T variance parameterization in isopycnal slope
                                 ! code.
-MIXING_COEFS_OBC_BUG = True     !   [Boolean] default = True
+MIXING_COEFS_OBC_BUG = False    !   [Boolean] default = True
                                 ! If false, use only interior data for thickness weighting in lateral mixing
                                 ! coefficient calculations and to calculate stratification and other fields at
                                 ! open boundary condition faces.
@@ -1208,10 +1254,12 @@ USE_QG_LEITH_GM = False         !   [Boolean] default = False
                                 ! If true, use the QG Leith viscosity as the GM coefficient.
 
 ! === module MOM_set_visc ===
-SET_VISC_ANSWER_DATE = 99991231 ! default = 99991231
+SET_VISC_ANSWER_DATE = 99991231 ! default = 20260703
                                 ! The vintage of the order of arithmetic and expressions in the set viscosity
                                 ! calculations.  Values below 20190101 recover the answers from the end of 2018,
                                 ! while higher values use updated and more robust forms of the same expressions.
+                                ! Values below 20260704 use the non-reproducible power operator in place of
+                                ! cuberoot() when finding the open distances with CHANNEL_DRAG.
 BOTTOMDRAGLAW = True            !   [Boolean] default = True
                                 ! If true, the bottom stress is calculated with a drag law of the form
                                 ! c_drag*|u|*u. The velocity magnitude may be an assumed value or it may be
@@ -1297,6 +1345,9 @@ CHANNEL_DRAG_MAX_BBL_THICK = 5.0 !   [m] default = 5.0
                                 ! proportional to HBBL if USE_JACKSON_PARAM or DRAG_AS_BODY_FORCE is true.
 
 ! === module MOM_thickness_diffuse ===
+USE_THICKNESS_DIFFUSE_ANN = False !   [Boolean] default = False
+                                ! If true, use the ANN to compute the mesoscale streamfunction for thickness
+                                ! diffusivity.
 KHTH = 0.0                      !   [m2 s-1] default = 0.0
                                 ! The background horizontal thickness diffusivity.
 READ_KHTH = False               !   [Boolean] default = False
@@ -1343,8 +1394,11 @@ USE_GME = False                 !   [Boolean] default = False
 USE_GM_WORK_BUG = False         !   [Boolean] default = False
                                 ! If true, compute the top-layer work tendency on the u-grid with the incorrect
                                 ! sign, for legacy reproducibility.
+
+! === module MOM_stoch_eos ===
 STOCH_EOS = False               !   [Boolean] default = False
-                                ! If true, stochastic perturbations are applied to the EOS in the PGF.
+                                ! If true, computes stochastic perturbations that can be applied to the EOS in
+                                ! various places.
 STANLEY_COEFF = -1.0            !   [nondim] default = -1.0
                                 ! Coefficient correlating the temperature gradient and SGS T variance.
 
@@ -1437,7 +1491,8 @@ CONT_PPM_MARGINAL_FACE_AREAS = True !   [Boolean] default = True
                                 ! weights in the barotropic solver. Otherwise use the transport averaged areas.
 CONT_USE_H_MARG_MIN = False     !   [Boolean] default = False
                                 ! If true, the marginal thickness used and returned from continuity is bounded
-                                ! from below by a sub-roundoff value. Otherwise the minimum is 0.
+                                ! from below by a sub-roundoff value.  Otherwise the minimum is a large negative
+                                ! value to recreate previous answers.
 
 ! === module MOM_CoriolisAdv ===
 NOSLIP = False                  !   [Boolean] default = False
@@ -1652,6 +1707,9 @@ DIRECT_STRESS = False           !   [Boolean] default = False
                                 ! If true, the wind stress is distributed over the topmost HMIX_STRESS of fluid
                                 ! (like in HYCOM), and an added mixed layer viscosity or a physically based
                                 ! boundary layer turbulence parameterization is not needed for stability.
+VERTVISC_OBC_STRESS_BUG = False !   [Boolean] default = True
+                                ! If true, recover a bug that applies the surface wind stress as a boundary
+                                ! condition at open boundary points in vertvisc.
 FIXED_DEPTH_LOTW_ML = False     !   [Boolean] default = False
                                 ! If true, use a Law-of-the-wall prescription for the mixed layer viscosity
                                 ! within a boundary layer that is the lesser of HMIX_FIXED and the total depth
@@ -1686,9 +1744,9 @@ KV_ML_INVZ2 = 0.0               !   [m2 s-1] default = 0.0
 CFL_TRUNCATE = 0.5              !   [nondim] default = 0.5
                                 ! The value of the CFL number that will cause velocity components to be
                                 ! truncated; instability can occur past 0.5.
-CFL_REPORT = 0.5                !   [nondim] default = 0.5
-                                ! The value of the CFL number that causes accelerations to be reported; the
-                                ! default is CFL_TRUNCATE.
+CFL_REPORT_FOLLOW = True        !   [Boolean] default = False
+                                ! Whether the reporting CFL should follow the current value of the truncation
+                                ! CFL (which may change if the truncation value is ramping over time).
 CFL_TRUNCATE_RAMP_TIME = 7200.0 !   [s] default = 0.0
                                 ! The time over which the CFL truncation value is ramped up at the beginning of
                                 ! the run.
@@ -1765,6 +1823,9 @@ VISC_REM_BT_WEIGHT_BUG = False  !   [Boolean] default = False
                                 ! If true, recover a bug in barotropic solver that uses an unnormalized weight
                                 ! function for vertical averages of baroclinic velocity and forcing. Default of
                                 ! this flag is set by VISC_REM_BUG.
+DTBT_RESTART_BUG = False        !   [Boolean] default = True
+                                ! If true, recover a bug where the barotropic timestep DTBT read from a restart
+                                ! file is immediately overridden by a recalculation on the first dynamics step.
 TIDAL_SAL_FLATHER = False       !   [Boolean] default = False
                                 ! If true, then apply adjustments to the external gravity wave speed used with
                                 ! the Flather OBC routine consistent with the barotropic solver. This applies to
@@ -1849,6 +1910,8 @@ MIXEDLAYER_RESTRAT = True       !   [Boolean] default = False
                                 ! If true, a density-gradient dependent re-stratifying flow is imposed in the
                                 ! mixed layer. Can be used in ALE mode without restriction but in layer mode can
                                 ! only be used if BULKMIXEDLAYER is true.
+USE_STANLEY_ML = False          !   [Boolean] default = False
+                                ! If true, turn on Stanley SGS T variance parameterization in ML restrat code.
 MLE%
 USE_BODNER23 = True             !   [Boolean] default = False
                                 ! If true, use the Bodner et al., 2023, formulation of the re-stratifying
@@ -1894,13 +1957,16 @@ MIN_WSTAR2 = 1.0E-09            !   [m2 s-2] default = 1.0E-24
                                 ! division-by-zero in the limit when u* and the buoyancy flux are zero.  The
                                 ! default is less than the molecular viscosity of water times the Coriolis
                                 ! parameter a micron away from the equator.
+WAVE_ENHANCED_USTAR = False     !   [Boolean] default = False
+                                ! If true, enhance ustar using surface waves, following Eq. 28 in Bodner23. Use
+                                ! a Langmuir number if provided. Otherwise, assumes equilibrium surface waves
+                                ! (La-2=11.).
 TAIL_DH = 0.0                   !   [nondim] default = 0.0
                                 ! Fraction by which to extend the mixed-layer restratification depth used for a
                                 ! smoother stream function at the base of the mixed-layer.
-USE_STANLEY_TVAR = False        !   [Boolean] default = False
-                                ! If true, turn on Stanley SGS T variance parameterization in ML restrat code.
 USE_CR_GRID = False             !   [Boolean] default = False
-                                ! If true, read in a spatially varying Cr field.
+                                ! If true, read in a spatially varying Cr field. If CR = 0 (default), this field
+                                ! is scaled by 1.0. If CR>0., this field works as a mask and is scaled by CR.
 USE_MLD_GRID = False            !   [Boolean] default = False
                                 ! If true, read in a spatially varying MLD_decaying_Tfilt field.
 %MLE
@@ -1958,7 +2024,8 @@ AGGREGATE_FW_FORCING = True     !   [Boolean] default = True
                                 ! applied as either incoming or outgoing depending on the sign of the net. If
                                 ! false, the net incoming fresh water flux is added to the model and thereafter
                                 ! the net outgoing is removed from the topmost non-vanished layers of the
-                                ! updated state.
+                                ! updated state. This does not apply to submarine melt (srunoff) which is
+                                ! handled separately.
 MIX_BOUNDARY_TRACERS = True     !   [Boolean] default = True
                                 ! If true, mix the passive tracers in massless layers at the bottom into the
                                 ! interior as though a diffusivity of KD_MIN_TR were operating.
@@ -1979,11 +2046,13 @@ MINIMUM_FORCING_DEPTH = 1.08    !   [m] default = 0.001
                                 ! when near-surface layers become thin relative to this scale, in which case the
                                 ! forcing tendencies scaled down by distributing the forcing over this depth
                                 ! scale.
-SHELF_FORCING_DEPTH = 1.08      !   [m] default = 0.001
+SHELF_FORCING_DEPTH = 1.08      !   [m] default = 1.08
                                 ! The smallest depth over which forcing can be applied under an ice shelf. This
                                 ! only takes effect under ice shelves, and when near-surface layers become thin
                                 ! relative to this scale, in which case the forcing tendencies are scaled down
-                                ! by distributing the forcing over this depth scale.
+                                ! by distributing the forcing over this depth scale. Defaults to the open-ocean
+                                ! minimum forcing depth. Note that freshwater effects on tracers other than T
+                                ! and S use MINIMUM_FORCING_DEPTH, even under ice shelves.
 EVAP_CFL_LIMIT = 0.8            !   [nondim] default = 0.8
                                 ! The largest fraction of a layer than can be lost to forcing (e.g. evaporation,
                                 ! sea-ice formation) in one time-step. The unused mass loss is passed down
@@ -2011,9 +2080,6 @@ DIAG_DEPTH_SUBML_N2 = 50.0      !   [m] default = 50.0
 USE_KPP = False                 !   [Boolean] default = False
                                 ! If true, turns on the [CVMix] KPP scheme of Large et al., 1994, to calculate
                                 ! diffusivities and non-local transport in the OBL.
-FRAZIL_NOT_UNDER_ICESHELF = False !   [Boolean] default = False
-                                ! If true, do not use frazil scheme underneath ice shelves defined by
-                                ! frac_shelf_h greater than 0.
 
 ! === module MOM_CVMix_conv ===
 ! Parameterization of enhanced mixing due to convection via CVMix
@@ -2213,10 +2279,10 @@ USE_JACKSON_PARAM = True        !   [Boolean] default = False
 VERTEX_SHEAR = True             !   [Boolean] default = False
                                 ! If true, do the calculations of the shear-driven mixing at the cell vertices
                                 ! (i.e., the vorticity points).
-VERTEX_SHEAR_VISCOSITY_BUG = True !   [Boolean] default = True
+VERTEX_SHEAR_VISCOSITY_BUG = False !   [Boolean] default = True
                                 ! If true, use a bug in vertex shear that zeros out viscosities at vertices on
                                 ! coastlines.
-VERTEX_SHEAR_OBC_BUG = True     !   [Boolean] default = True
+VERTEX_SHEAR_OBC_BUG = False    !   [Boolean] default = True
                                 ! If false, use extra masking when interpolating thicknesses to velocity points
                                 ! for setting up the shear velocities at vertices to avoid using external
                                 ! thicknesses at open boundaries.  When OBCs are not in use, this parameter does
@@ -2434,7 +2500,7 @@ EPBL_MLD_BISECTION = False      !   [Boolean] default = False
                                 ! mixed layer depth.  Otherwise use the false position after a maximum and
                                 ! minimum bound have been evaluated and the returned value or bisection before
                                 ! this.
-EPBL_MLD_ITER_BUG = True        !   [Boolean] default = True
+EPBL_MLD_ITER_BUG = False       !   [Boolean] default = True
                                 ! If true, use buggy logic that gives the wrong bounds for the next iteration
                                 ! when successive guesses increase by exactly EPBL_MLD_TOLERANCE.
 EPBL_MLD_MAX_ITS = 20           ! default = 20
@@ -2622,7 +2688,7 @@ CALCULATE_APE = True            !   [Boolean] default = True
 WRITE_STOCKS = True             !   [Boolean] default = True
                                 ! If true, write the integrated tracer amounts to stdout when the energy files
                                 ! are written.
-MAXTRUNC = 100000               !   [truncations save_interval-1] default = 0
+MAXTRUNC = 1000                 !   [truncations save_interval-1] default = 0
                                 ! The run will be stopped, and the day set to a very large value if the velocity
                                 ! is truncated more than MAXTRUNC times between energy saves.  Set MAXTRUNC to 0
                                 ! to stop if there is any truncation of velocities.
@@ -2665,6 +2731,10 @@ PERT_EPBL = False               !   [Boolean] default = False
                                 ! If true, then stochastically perturb the kinetic energy production and
                                 ! dissipation terms.  Amplitude and correlations are controlled by the nam_stoch
                                 ! namelist in the UFS model only.
+STOCHASTICS_ANSWER_DATE = 20250101 ! default = 20250101
+                                ! The vintage of the order of arithmetic in the stochastics calculations.
+                                ! Values below 20250701 recover the answers from early in 2025, while higher
+                                ! values use expressions that have been refactored for rotational symmetry.
 
 ! === module ocean_model_init ===
 SINGLE_STEPPING_CALL = True     !   [Boolean] default = True
@@ -2742,8 +2812,16 @@ SALT_RESTORE_VARIABLE = "salt"  ! default = "salt"
 SRESTORE_AS_SFLUX = True        !   [Boolean] default = False
                                 ! If true, the restoring of salinity is applied as a salt flux instead of as a
                                 ! freshwater flux.
+MAX_DELTA_SRESTORE_FROM_FILE = False !   [Boolean] default = False
+                                ! If true, read a file MAX_DELTA_SRESTORE_FILE containing the field
+                                ! MAX_DELTA_SRESTORE_VARNAME for the maximum salinity difference used in
+                                ! restoring terms.  Where the field's value is negative turn off restoring when
+                                ! the salinity difference magnitude exceeds abs(value).
 MAX_DELTA_SRESTORE = 1.0        !   [PSU or g kg-1] default = 999.0
                                 ! The maximum salinity difference used in restoring terms.
+MIN_RATIO_SRESTORE = 0.0        !   [nondim] default = 0.0
+                                ! Turn off MAX_DELTA_SRESTORE where the ratio of SSS to restoring salinity is
+                                ! less than this value.
 MASK_SRESTORE_UNDER_ICE = False !   [Boolean] default = False
                                 ! If true, disables SSS restoring under sea-ice based on a frazil criteria
                                 ! (SST<=Tf). Only used when RESTORE_SALINITY is True.
@@ -2779,6 +2857,8 @@ LIQUID_RUNOFF_FROM_DATA = False !   [Boolean] default = False
                                 ! the component name 'OCN'.
 
 ! === module MOM_restart ===
+
+! === module MOM_submarine_melt ===
 WAVE_INTERFACE_ANSWER_DATE = 99991231 ! default = 99991231
                                 ! The vintage of the order of arithmetic and expressions in the surface wave
                                 ! calculations.  Values below 20230101 recover the answers from the end of 2022,
