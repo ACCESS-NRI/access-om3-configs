@@ -3825,7 +3825,7 @@
     ! units: W
     ! cell_methods: xh:sum yq:point zl:sum
     ! variants: {T_hbd_diffy,T_hbd_diffy_xyave}
-"T_varprod_adv"  [Unused]
+"T_varprod_adv"  [Used]
     ! modules: {ocean_model,ocean_model_z,ocean_model_rho2}
     ! dimensions: xh, yh, zl
     ! long_name: Spurious production of T variance due to advection
@@ -3981,7 +3981,7 @@
     ! long_name: Vertical sum of vertical remapping tracer content tendency for Heat
     ! units: W m-2
     ! cell_methods: xh:mean yh:mean area:mean
-"T_varprod_remap"  [Unused]
+"T_varprod_remap"  [Used]
     ! modules: {ocean_model,ocean_model_z,ocean_model_rho2}
     ! dimensions: xh, yh, zl
     ! long_name: Spurious production of T variance due to remapping
@@ -4079,7 +4079,7 @@
     ! units: psu m3 s-1
     ! cell_methods: xh:sum yq:point zl:sum
     ! variants: {S_hbd_diffy,S_hbd_diffy_xyave}
-"S_varprod_adv"  [Unused]
+"S_varprod_adv"  [Used]
     ! modules: {ocean_model,ocean_model_z,ocean_model_rho2}
     ! dimensions: xh, yh, zl
     ! long_name: Spurious production of S variance due to advection
@@ -4235,7 +4235,7 @@
     ! long_name: Vertical sum of vertical remapping tracer content tendency for Salt
     ! units: kg m-2 s-1
     ! cell_methods: xh:mean yh:mean area:mean
-"S_varprod_remap"  [Unused]
+"S_varprod_remap"  [Used]
     ! modules: {ocean_model,ocean_model_z,ocean_model_rho2}
     ! dimensions: xh, yh, zl
     ! long_name: Spurious production of S variance due to remapping
