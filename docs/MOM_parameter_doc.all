@@ -1627,12 +1627,9 @@ KV_ML_INVZ2 = 0.0               !   [m2 s-1] default = 0.0
 CFL_TRUNCATE = 0.5              !   [nondim] default = 0.5
                                 ! The value of the CFL number that will cause velocity components to be
                                 ! truncated; instability can occur past 0.5.
-CFL_REPORT_FOLLOW = False       !   [Boolean] default = False
+CFL_REPORT_FOLLOW = True        !   [Boolean] default = False
                                 ! Whether the reporting CFL should follow the current value of the truncation
                                 ! CFL (which may change if the truncation value is ramping over time).
-CFL_REPORT = 0.5                !   [nondim] default = 0.5
-                                ! The value of the CFL number that causes accelerations to be reported; the
-                                ! default is CFL_TRUNCATE.
 CFL_TRUNCATE_RAMP_TIME = 7200.0 !   [s] default = 0.0
                                 ! The time over which the CFL truncation value is ramped up at the beginning of
                                 ! the run.
