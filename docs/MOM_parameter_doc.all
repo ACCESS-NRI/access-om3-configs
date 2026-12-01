@@ -408,7 +408,7 @@ RESTART_STAGGERED_CHECKSUMS_BUG = True !   [Boolean] default = True
                                 ! west or south with symmetric memory.  Setting this to false changes the
                                 ! checksums written into the restart files, so restarts written with it true
                                 ! will fail their checksum test unless RESTART_CHECKSUMS_REQUIRED is also false.
-RESTART_UNSIGNED_ZEROS = False  !   [Boolean] default = False
+RESTART_UNSIGNED_ZEROS = True   !   [Boolean] default = False
                                 ! If true, convert any negative zeros that would be written to the restart file
                                 ! into ordinary unsigned zeros.  This does not change answers, but it can be
                                 ! helpful in comparing restart files after grid rotation, for example.
