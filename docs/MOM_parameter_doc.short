@@ -26,8 +26,9 @@ HFREEZE = 10.0                  !   [m] default = -1.0
 DTBT_RESET_PERIOD = 1800.0      !   [s] default = 1200.0
                                 ! The period between recalculations of DTBT (if DTBT <= 0). If DTBT_RESET_PERIOD
                                 ! is negative, DTBT is set based only on information available at
-                                ! initialization.  If 0, DTBT will be set every dynamics time step. The default
-                                ! is set by DT_THERM.  This is only used if SPLIT is true.
+                                ! initialization.  If 0, DTBT will be set every dynamics time step. Values
+                                ! between 0 and DT are treated as 0.  The default is set by DT_THERM. This is
+                                ! only used if SPLIT is true.
 FRAZIL = True                   !   [Boolean] default = False
                                 ! If true, water freezes if it gets too cold, and the accumulated heat deficit
                                 ! is returned in the surface state.  FRAZIL is only used if
@@ -59,8 +60,6 @@ NIGLOBAL = 4320                 !
 NJGLOBAL = 1442                 !
                                 ! The total number of thickness grid points in the y-direction in the physical
                                 ! domain. With STATIC_MEMORY_ this is set in MOM_memory.h at compile time.
-
-! === module MOM_fixed_initialization ===
 
 ! === module MOM_grid_init ===
 GRID_CONFIG = "mosaic"          !
@@ -122,11 +121,19 @@ OBC_SEGMENT_001_VELOCITY_NUDGING_TIMESCALES = 0.3, 360.0 !   [days]
                                 ! Setting both to zero should behave like SIMPLE obcs for the baroclinic
                                 ! velocities.
 OBC_TRACER_RESERVOIR_LENGTH_SCALE_OUT = 3.0E+04 !   [m] default = 0.0
-                                ! An effective length scale for restoring the tracer concentration at the
-                                ! boundaries to externally imposed values when the flow is exiting the domain.
+                                ! An effective length scale for the tracer reservoir update when the flow is
+                                ! exiting the domain. If positive, the reservoir relaxes toward the interior
+                                ! concentration with this length scale. If zero (default), the length scale is
+                                ! truly zero: the reservoir is set instantly to the interior concentration on
+                                ! outflow. If negative, the length scale is effectively infinite: the reservoir
+                                ! is never updated on outflow.
 OBC_TRACER_RESERVOIR_LENGTH_SCALE_IN = 3000.0 !   [m] default = 0.0
-                                ! An effective length scale for restoring the tracer concentration at the
-                                ! boundaries to values from the interior when the flow is entering the domain.
+                                ! An effective length scale for the tracer reservoir update when the flow is
+                                ! entering the domain. If positive, the reservoir relaxes toward the external
+                                ! OBC concentration with this length scale. If zero (default), the length scale
+                                ! is truly zero: the reservoir is set instantly to the external OBC
+                                ! concentration on inflow. If negative, the length scale is effectively
+                                ! infinite: the reservoir is never updated on inflow.
 BRUSHCUTTER_MODE = True         !   [Boolean] default = False
                                 ! If true, read external OBC data on the supergrid.
 OBC_PROJECTION_BUG = False      !   [Boolean] default = True
@@ -136,6 +143,8 @@ OBC_PROJECTION_BUG = False      !   [Boolean] default = True
                                 ! like the potential vorticity used in the barotropic solver relies on
                                 ! bathymetry or other fields being projected outward across OBCs.  This option
                                 ! changes answers for some configurations that use OBCs.
+
+! === module MOM_fixed_initialization ===
 
 ! === module MOM_verticalGrid ===
 ! Parameters providing information about the vertical grid.
@@ -163,13 +172,13 @@ USE_IDEAL_AGE_TRACER = True     !   [Boolean] default = False
 OBC_SEGMENT_001_DATA = "U=file:./INPUT/OBC37S_forcing_access_yr2_4km.nc(u),V=file:./INPUT/OBC37S_forcing_access_yr2_4km.nc(v),SSH=file:./INPUT/OBC37S_forcing_access_yr2_4km.nc(eta_t),TEMP=file:./INPUT/OBC37S_forcing_access_yr2_4km.nc(pot_temp),SALT=file:./INPUT/OBC37S_forcing_access_yr2_4km.nc(salt)" !
                                 ! OBC segment docs
 
-! === module MOM_fixed_initialization ===
-
 ! === module MOM_grid_init ===
 
 ! === module MOM_open_boundary ===
 ! Controls where open boundaries are located, what kind of boundary condition to impose, and what data to apply,
 ! if any.
+
+! === module MOM_fixed_initialization ===
 
 ! === module MOM_coord_initialization ===
 REGRIDDING_COORDINATE_MODE = "ZSTAR" ! default = "LAYER"
@@ -362,6 +371,8 @@ KHTH_MAX_CFL = 0.1              !   [nondimensional] default = 0.8
                                 ! model, but much smaller numbers (e.g. 0.1) seem to work better for ALE-based
                                 ! models.
 
+! === module MOM_stoch_eos ===
+
 ! === module MOM_dynamics_split_RK2 ===
 
 ! === module MOM_continuity_PPM ===
@@ -523,7 +534,8 @@ TKE_ITIDE_MAX = 0.1             !   [W m-2] default = 1000.0
                                 ! boundary layer with INT_TIDE_DISSIPATION.
 READ_TIDEAMP = True             !   [Boolean] default = False
                                 ! If true, read a file (given by TIDEAMP_FILE) containing the tidal amplitude
-                                ! with INT_TIDE_DISSIPATION.
+                                ! with INT_TIDE_DISSIPATION. If true, also used as the tidal amplitude in the
+                                ! ice shelf melt parameterisation.
 TIDEAMP_FILE = "./INPUT/tideamp.nc" ! default = "tideamp.nc"
                                 ! The path to the file containing the spatially varying tidal amplitudes with
                                 ! INT_TIDE_DISSIPATION.
@@ -562,7 +574,7 @@ KD_MAX = 0.1                    !   [m2 s-1] default = -1.0
                                 ! The maximum permitted increment for the diapycnal diffusivity from TKE-based
                                 ! parameterizations, or a negative value for no limit.
 DOUBLE_DIFFUSION = True         !   [Boolean] default = False
-                                ! If true, increase diffusivites for temperature or salinity based on the
+                                ! If true, increase diffusivities for temperature or salinity based on the
                                 ! double-diffusive parameterization described in Large et al. (1994).
 MAX_RRHO_SALT_FINGERS = 2.55    !   [nondim] default = 1.9
                                 ! Maximum density ratio for salt fingering regime.
@@ -740,3 +752,5 @@ MASK_SRESTORE_UNDER_ICE = True  !   [Boolean] default = False
                                 ! (SST<=Tf). Only used when RESTORE_SALINITY is True.
 
 ! === module MOM_restart ===
+
+! === module MOM_submarine_melt ===
