@@ -4782,7 +4782,7 @@
     ! long_name: Net mass flux of freshwater into the ocean (used in boundary flux calculation). Excludes coupled submarine melt (srunoff).
     ! units: kg m-2
     ! cell_methods: xh:mean yh:mean area:mean
-"total_PRCmE"  [Used]
+"total_PRCmE"  [Unused]
     ! modules: ocean_model
     ! dimensions: scalar
     ! long_name: Area integrated net surface water flux (precip+melt+liq runoff+ice calving-evap)
@@ -4796,7 +4796,7 @@
     ! units: kg s-1
     ! standard_name: water_evaporation_flux_area_integrated
     ! variants: {total_evap,total_evs}
-"total_icemelt"  [Used]
+"total_icemelt"  [Unused]
     ! modules: ocean_model
     ! dimensions: scalar
     ! long_name: Area integrated sea ice melt (>0) or form (<0)
@@ -4827,13 +4827,13 @@
     ! dimensions: scalar
     ! long_name: Area integrated virtual liquid precip due to SSS restoring
     ! units: kg s-1
-"total_frunoff"  [Used]
+"total_frunoff"  [Unused]
     ! modules: ocean_model
     ! dimensions: scalar
     ! long_name: Area integrated frozen runoff (calving) & iceberg melt into ocean
     ! units: kg s-1
     ! variants: {total_frunoff,total_ficeberg}
-"total_lrunoff"  [Used]
+"total_lrunoff"  [Unused]
     ! modules: ocean_model
     ! dimensions: scalar
     ! long_name: Area integrated liquid runoff into ocean
