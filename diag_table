@@ -124,6 +124,18 @@ ACCESS-OM3
 "access-om3.mom6.3d.diftrelo.1mon.mean.%4yr", 1, "months", 1, "days", "time", 1, "years"
 "ocean_model", "diftrelo", "diftrelo", "access-om3.mom6.3d.diftrelo.1mon.mean.%4yr", "all", "average", "none", 2
 
+"access-om3.mom6.3d.T_varprod_adv.1mon.mean.%4yr", 1, "months", 1, "days", "time", 1, "years"
+"ocean_model", "T_varprod_adv", "T_varprod_adv", "access-om3.mom6.3d.T_varprod_adv.1mon.mean.%4yr", "all", "average", "none", 2
+
+"access-om3.mom6.3d.S_varprod_adv.1mon.mean.%4yr", 1, "months", 1, "days", "time", 1, "years"
+"ocean_model", "S_varprod_adv", "S_varprod_adv", "access-om3.mom6.3d.S_varprod_adv.1mon.mean.%4yr", "all", "average", "none", 2
+
+"access-om3.mom6.3d.T_varprod_remap.1mon.mean.%4yr", 1, "months", 1, "days", "time", 1, "years"
+"ocean_model", "T_varprod_remap", "T_varprod_remap", "access-om3.mom6.3d.T_varprod_remap.1mon.mean.%4yr", "all", "average", "none", 2
+
+"access-om3.mom6.3d.S_varprod_remap.1mon.mean.%4yr", 1, "months", 1, "days", "time", 1, "years"
+"ocean_model", "S_varprod_remap", "S_varprod_remap", "access-om3.mom6.3d.S_varprod_remap.1mon.mean.%4yr", "all", "average", "none", 2
+
 
 # monthly 2d fields
 
