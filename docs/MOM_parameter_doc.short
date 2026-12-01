@@ -383,6 +383,12 @@ KH_RES_FN_POWER = 100           ! default = 2
                                 ! greater than 100 results in a step-function being used.
 
 ! === module MOM_set_visc ===
+SET_VISC_ANSWER_DATE = 99991231 ! default = 20260703
+                                ! The vintage of the order of arithmetic and expressions in the set viscosity
+                                ! calculations.  Values below 20190101 recover the answers from the end of 2018,
+                                ! while higher values use updated and more robust forms of the same expressions.
+                                ! Values below 20260704 use the non-reproducible power operator in place of
+                                ! cuberoot() when finding the open distances with CHANNEL_DRAG.
 CHANNEL_DRAG = True             !   [Boolean] default = False
                                 ! If true, the bottom drag is exerted directly on each layer proportional to the
                                 ! fraction of the bottom it overlies.
