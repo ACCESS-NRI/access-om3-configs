@@ -339,11 +339,6 @@ diag_table:
             total_friver: # Area integrated liquid runoff into ocean total_lrunoff
             total_net_massout: # Area integrated mass leaving ocean due to evap and seaice form
             total_net_massin: # Area integrated mass entering ocean due to precip, runoff, ice melt
-            total_PRCmE: # Area integrated net surface water flux (precip+melt+liq runoff+ice calving-evap)
-            total_icemelt: # Area integrated sea ice melt (>0) or form (<0)
-            total_precip: # Area integrated liquid+frozen precip into ocean
-            total_frunoff: # Area integrated frozen runoff (calving) & iceberg melt into ocean
-            total_lrunoff: # Area integrated liquid runoff into ocean
             total_hfevapds: # Area integrated heat content (relative to 0C) of water leaving ocean
             total_heat_content_massin: # Area integrated heat content (relative to 0C) of water entering ocean
             total_hfds: # Area integrated surface heat flux from SW+LW+lat+sens+mass+frazil+restore or flux adjustments
