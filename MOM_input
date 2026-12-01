@@ -519,6 +519,9 @@ SMAG_BI_CONST = 0.06            !   [nondim] default = 0.0
 HMIX_FIXED = 0.5                !   [m]
                                 ! The prescribed depth over which the near-surface viscosity and diffusivity are
                                 ! elevated when the bulk mixed layer is not used.
+CFL_REPORT_FOLLOW = True        !   [Boolean] default = False
+                                ! Whether the reporting CFL should follow the current value of the truncation
+                                ! CFL (which may change if the truncation value is ramping over time).
 CFL_TRUNCATE_RAMP_TIME = 7200.0 !   [s] default = 0.0
                                 ! The time over which the CFL truncation value is ramped up at the beginning of
                                 ! the run.
