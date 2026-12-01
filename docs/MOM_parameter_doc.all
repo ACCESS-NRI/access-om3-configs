@@ -1706,7 +1706,7 @@ VISC_REM_BT_WEIGHT_BUG = False  !   [Boolean] default = False
                                 ! If true, recover a bug in barotropic solver that uses an unnormalized weight
                                 ! function for vertical averages of baroclinic velocity and forcing. Default of
                                 ! this flag is set by VISC_REM_BUG.
-DTBT_RESTART_BUG = True         !   [Boolean] default = True
+DTBT_RESTART_BUG = False        !   [Boolean] default = True
                                 ! If true, recover a bug where the barotropic timestep DTBT read from a restart
                                 ! file is immediately overridden by a recalculation on the first dynamics step.
 TIDAL_SAL_FLATHER = False       !   [Boolean] default = False
@@ -1825,7 +1825,7 @@ ML_RESTRAT_ANSWER_DATE = 99991231 ! default = 99991231
                                 ! restrat calculations.  Values below 20240201 recover the answers from the end
                                 ! of 2023, while higher values use the new cuberoot function in the Bodner code
                                 ! to avoid needing to undo dimensional rescaling.
-BODNER_HMIN_BUG = True          !   [Boolean] default = True
+BODNER_HMIN_BUG = False         !   [Boolean] default = True
                                 ! If true, recover a bug where layer thicknesses in the Bodner et al. mixed
                                 ! layer restratification are not clamped at a minimum value and can therefore go
                                 ! negative.
@@ -2155,7 +2155,7 @@ USE_JACKSON_PARAM = True        !   [Boolean] default = False
 VERTEX_SHEAR = True             !   [Boolean] default = False
                                 ! If true, do the calculations of the shear-driven mixing at the cell vertices
                                 ! (i.e., the vorticity points).
-VERTEX_SHEAR_VISCOSITY_BUG = True !   [Boolean] default = True
+VERTEX_SHEAR_VISCOSITY_BUG = False !   [Boolean] default = True
                                 ! If true, use a bug in vertex shear that zeros out viscosities at vertices on
                                 ! coastlines.
 VERTEX_SHEAR_GEOMETRIC_MEAN = False !   [Boolean] default = False
@@ -2371,7 +2371,7 @@ EPBL_MLD_BISECTION = False      !   [Boolean] default = False
                                 ! mixed layer depth.  Otherwise use the false position after a maximum and
                                 ! minimum bound have been evaluated and the returned value or bisection before
                                 ! this.
-EPBL_MLD_ITER_BUG = True        !   [Boolean] default = True
+EPBL_MLD_ITER_BUG = False       !   [Boolean] default = True
                                 ! If true, use buggy logic that gives the wrong bounds for the next iteration
                                 ! when successive guesses increase by exactly EPBL_MLD_TOLERANCE.
 EPBL_MLD_MAX_ITS = 20           ! default = 20
