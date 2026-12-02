@@ -57,10 +57,6 @@ NJGLOBAL = 125                  !
                                 ! The total number of thickness grid points in the y-direction in the physical
                                 ! domain. With STATIC_MEMORY_ this is set in MOM_memory.h at compile time.
 
-! === module MOM_fixed_initialization ===
-INPUTDIR = "./INPUT/"           ! default = "."
-                                ! The directory in which input files are found.
-
 ! === module MOM_grid_init ===
 GRID_CONFIG = "mosaic"          !
                                 ! A character string that determines the method for defining the horizontal
@@ -116,22 +112,26 @@ MAXIMUM_DEPTH = 6000.0          !   [m]
 ! if any.
 OBC_NUMBER_OF_SEGMENTS = 4      ! default = 0
                                 ! The number of open boundary segments.
-OBC_FREESLIP_VORTICITY = False  !   [Boolean] default = True
-                                ! If true, sets the normal gradient of tangential velocity to zero in the
-                                ! relative vorticity on open boundaries. This cannot be true if another
-                                ! OBC_XXX_VORTICITY option is True.
-OBC_COMPUTED_VORTICITY = True   !   [Boolean] default = False
-                                ! If true, uses the external values of tangential velocity in the relative
-                                ! vorticity on open boundaries. This cannot be true if another OBC_XXX_VORTICITY
-                                ! option is True.
-OBC_FREESLIP_STRAIN = False     !   [Boolean] default = True
-                                ! If true, sets the normal gradient of tangential velocity to zero in the strain
-                                ! use in the stress tensor on open boundaries. This cannot be true if another
-                                ! OBC_XXX_STRAIN option is True.
-OBC_COMPUTED_STRAIN = True      !   [Boolean] default = False
-                                ! If true, sets the normal gradient of tangential velocity to zero in the strain
-                                ! use in the stress tensor on open boundaries. This cannot be true if another
-                                ! OBC_XXX_STRAIN option is True.
+OBC_VORTICITY_CONFIG = "computed" ! default = "freeslip"
+                                ! Configuration for relative vorticity in momentum advection at open boundaries.
+                                ! Options are:
+                                !     none      - No adjustment.
+                                !     zero      - Sets relative vorticity to zero.
+                                !     freeslip  - Sets the normal gradient of tangential velocity to zero.
+                                !     computed  - Computes the normal gradient of tangential velocity using
+                                !                 external values of tangential velocity.
+                                !     specified - Uses the external values of the normal gradient of
+                                !                 tangential velocity.
+OBC_STRAIN_CONFIG = "computed"  ! default = "freeslip"
+                                ! Configuration for strain in horizontal viscosity at open boundaries.  Options
+                                ! are:
+                                !     none      - No adjustment.
+                                !     zero      - Sets strain to zero.
+                                !     freeslip  - Sets the normal gradient of tangential velocity to zero.
+                                !     computed  - Computes the normal gradient of tangential velocity using
+                                !                 external values of tangential velocity.
+                                !     specified - Uses the external values of the normal gradient of
+                                !                 tangential velocity.
 OBC_ZERO_BIHARMONIC = True      !   [Boolean] default = False
                                 ! If true, zeros the Laplacian of flow on open boundaries in the biharmonic
                                 ! viscosity term.
@@ -165,11 +165,19 @@ OBC_SEGMENT_004_VELOCITY_NUDGING_TIMESCALES = 0.3, 360.0 !   [days]
                                 ! Setting both to zero should behave like SIMPLE obcs for the baroclinic
                                 ! velocities.
 OBC_TRACER_RESERVOIR_LENGTH_SCALE_OUT = 3.0E+04 !   [m] default = 0.0
-                                ! An effective length scale for restoring the tracer concentration at the
-                                ! boundaries to externally imposed values when the flow is exiting the domain.
+                                ! An effective length scale for the tracer reservoir update when the flow is
+                                ! exiting the domain. If positive, the reservoir relaxes toward the interior
+                                ! concentration with this length scale. If zero (default), the length scale is
+                                ! truly zero: the reservoir is set instantly to the interior concentration on
+                                ! outflow. If negative, the length scale is effectively infinite: the reservoir
+                                ! is never updated on outflow.
 OBC_TRACER_RESERVOIR_LENGTH_SCALE_IN = 3000.0 !   [m] default = 0.0
-                                ! An effective length scale for restoring the tracer concentration at the
-                                ! boundaries to values from the interior when the flow is entering the domain.
+                                ! An effective length scale for the tracer reservoir update when the flow is
+                                ! entering the domain. If positive, the reservoir relaxes toward the external
+                                ! OBC concentration with this length scale. If zero (default), the length scale
+                                ! is truly zero: the reservoir is set instantly to the external OBC
+                                ! concentration on inflow. If negative, the length scale is effectively
+                                ! infinite: the reservoir is never updated on inflow.
 BRUSHCUTTER_MODE = True         !   [Boolean] default = False
                                 ! If true, read external OBC data on the supergrid.
 OBC_PROJECTION_BUG = False      !   [Boolean] default = True
@@ -179,6 +187,8 @@ OBC_PROJECTION_BUG = False      !   [Boolean] default = True
                                 ! like the potential vorticity used in the barotropic solver relies on
                                 ! bathymetry or other fields being projected outward across OBCs.  This option
                                 ! changes answers for some configurations that use OBCs.
+
+! === module MOM_fixed_initialization ===
 
 ! === module MOM_verticalGrid ===
 ! Parameters providing information about the vertical grid.
@@ -204,13 +214,13 @@ OBC_SEGMENT_003_DATA = "U=file:forcing_obc_segment_003.nc(u),V=file:forcing_obc_
 OBC_SEGMENT_004_DATA = "U=file:forcing_obc_segment_004.nc(u),V=file:forcing_obc_segment_004.nc(v),SSH=file:forcing_obc_segment_004.nc(eta),TEMP=file:forcing_obc_segment_004.nc(temp),SALT=file:forcing_obc_segment_004.nc(salt)" !
                                 ! OBC segment docs
 
-! === module MOM_fixed_initialization ===
-
 ! === module MOM_grid_init ===
 
 ! === module MOM_open_boundary ===
 ! Controls where open boundaries are located, what kind of boundary condition to impose, and what data to apply,
 ! if any.
+
+! === module MOM_fixed_initialization ===
 
 ! === module MOM_coord_initialization ===
 REGRIDDING_COORDINATE_MODE = "ZSTAR" ! default = "LAYER"
@@ -274,6 +284,8 @@ REMAPPING_USE_OM4_SUBCELLS = False !   [Boolean] default = True
                                 ! recommend setting this option to false.
 
 ! === module MOM_state_initialization ===
+INPUTDIR = "./INPUT/"           ! default = "."
+                                ! The directory in which input files are found.
 INIT_LAYERS_FROM_Z_FILE = True  !   [Boolean] default = False
                                 ! If true, initialize the layer thicknesses, temperatures, and salinities from a
                                 ! Z-space file on a latitude-longitude grid.
@@ -392,6 +404,8 @@ KHTH_MAX_CFL = 0.1              !   [nondimensional] default = 0.8
                                 ! thickness diffusivity. 1.0 is the marginally unstable value in a pure layered
                                 ! model, but much smaller numbers (e.g. 0.1) seem to work better for ALE-based
                                 ! models.
+
+! === module MOM_stoch_eos ===
 
 ! === module MOM_dynamics_split_RK2 ===
 
@@ -562,7 +576,7 @@ KD_MAX = 0.1                    !   [m2 s-1] default = -1.0
                                 ! The maximum permitted increment for the diapycnal diffusivity from TKE-based
                                 ! parameterizations, or a negative value for no limit.
 DOUBLE_DIFFUSION = True         !   [Boolean] default = False
-                                ! If true, increase diffusivites for temperature or salinity based on the
+                                ! If true, increase diffusivities for temperature or salinity based on the
                                 ! double-diffusive parameterization described in Large et al. (1994).
 MAX_RRHO_SALT_FINGERS = 2.55    !   [nondim] default = 1.9
                                 ! Maximum density ratio for salt fingering regime.
@@ -726,3 +740,5 @@ WIND_STAGGER = "A"              ! default = "C"
 ENTHALPY_FROM_COUPLER = True    !   [Boolean] default = False
                                 ! If True, the heat (enthalpy) associated with mass entering/leaving the ocean
                                 ! is provided via coupler.
+
+! === module MOM_submarine_melt ===
