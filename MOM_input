@@ -60,6 +60,10 @@ DT_THERM = 3600.0               !   [s] default = 240.0
                                 ! DT and of DT_TRACER_ADVECT and less than the forcing or coupling time-step.
                                 ! However, if THERMO_SPANS_COUPLING is true, DT_THERM can be an integer multiple
                                 ! of the coupling timestep. By default DT_THERM is set to DT.
+DT_TRACER_ADVECT = 1200.0       !   [s] default = DT_THERM
+                                ! The tracer advection time step. Shorter than DT_THERM (3600 s): in 6-month
+                                ! 8km RYF tests this removed the spurious deep numerical mixing in western
+                                ! boundary currents seen with 3600 s, for ~4% extra runtime.
 THERMO_SPANS_COUPLING = True    !   [Boolean] default = False
                                 ! If true, the MOM will take thermodynamic timesteps that can be longer than the
                                 ! coupling timestep. The actual thermodynamic timestep that is used in this case
@@ -621,10 +625,10 @@ SIMPLE_TKE_TO_KD = True         !   [Boolean] default = False
 
 ! === module MOM_bkgnd_mixing ===
 ! Adding static vertical background mixing coefficients
-KD = 1.5E-05                    !   [m2 s-1] default = 0.0
+KD = 8.0E-06                    !   [m2 s-1] default = 0.0
                                 ! The background diapycnal diffusivity of density in the interior. Zero or the
                                 ! molecular value, ~1e-7 m2 s-1, may be used.
-KD_MIN = 2.0E-06                !   [m2 s-1] default = 1.5E-07
+KD_MIN = 2.0E-06                !   [m2 s-1] default = 8.0E-08
                                 ! The minimum diapycnal diffusivity.
 HENYEY_IGW_BACKGROUND = True    !   [Boolean] default = False
                                 ! If true, use a latitude-dependent scaling for the near surface background
