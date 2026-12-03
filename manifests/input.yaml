@@ -3352,10 +3352,10 @@ work/INPUT/3hrPt/vas/gr/v20240531/vas_input4MIPs_atmosphericState_OMIP_MRI-JRA55
     binhash: e437daa09050c288f69a0210ef2fd28f
     md5: eec2d7bd3e71ed5114136cccb08010d9
 work/INPUT/CO2_gm_1750-2024.nc:
-  fullpath: /g/data/vk83/prerelease/configurations/inputs/access-om3/wombat/forcing/global.25km/2026.12.03/CO2_gm_1750-2024.nc
+  fullpath: /g/data/vk83/configurations/inputs/access-om3/wombat/forcing/global.25km/2026.06.11/CO2_gm_1750-2024.nc
   hashes:
-    binhash: 384c4e619f645248b19cc5594cf787c0
-    md5: 18c6029b6600493be9583c87626e08fe
+    binhash: 18238e3bbe24df2a25eba03cd0ea04eb
+    md5: 9efa3166d44658a6bb60b8f48c3420af
 work/INPUT/JRA55do-datm-ESMFmesh.nc:
   fullpath: /g/data/vk83/configurations/inputs/access-om3/share/meshes/share/2026.01.21/JRA55do-datm-ESMFmesh.nc
   hashes:
@@ -3367,10 +3367,10 @@ work/INPUT/JRA55do-drof-ESMFmesh.nc:
     binhash: 780e2ab02c4560e247c96bba2817ccc5
     md5: bf62c4e7786ddfbe56d61b3074d5d16d
 work/INPUT/SFe_Hamiltonetal2020_monthly_clim.nc:
-  fullpath: /g/data/vk83/prerelease/configurations/inputs/access-om3/wombat/forcing/global.25km/2026.12.03/SFe_Hamiltonetal2020_monthly_clim.nc
+  fullpath: /g/data/vk83/configurations/inputs/access-om3/wombat/forcing/global.25km/2026.06.11/SFe_Hamiltonetal2020_monthly_clim.nc
   hashes:
-    binhash: 99003f138de3dd045958949151913144
-    md5: 497c53f9a7c72b95cdf30f4dd19829ed
+    binhash: f5a7e6e38516a0f0427ed96c783fcc05
+    md5: e36d85227cd1b0f504ad2350b54deb25
 work/INPUT/access-om3-25km-ESMFmesh.nc:
   fullpath: /g/data/vk83/prerelease/configurations/inputs/access-om3/share/meshes/global.25km/2026.12.03/access-om3-25km-ESMFmesh.nc
   hashes:
