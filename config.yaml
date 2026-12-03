@@ -19,7 +19,7 @@ modules:
   use:
   - /g/data/vk83/modules
   load:
-  - access-om3/2026.05.004
+  - access-om3/2026.11.000
   - model-tools/mppnccombine-fast/2026.10.000-1
 
 queue: normalsr
@@ -65,7 +65,7 @@ mpi:
   - --mca mpi_yield_when_idle true
 
 collate:
-  restart: false
+  restart: true
   mpi: true
   walltime: 6:00:00
   mem: 30GB

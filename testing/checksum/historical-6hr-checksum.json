@@ -2,148 +2,166 @@
   "schema_version": "1-0-0",
   "output": {
     "Salt": [
-      "D385303031F0A638"
+      "D1B4F4FB2A5F2861"
     ],
     "Temp": [
-      "BBDC71EDA9DD5126"
+      "F4E989A7143A23F9"
     ],
     "h": [
-      "569A9E4C466DD183"
+      "56BAD07E436640FA"
     ],
     "u": [
-      "5F8037347F7A47E0"
+      "18B8D3FB718A6563"
     ],
     "CAu": [
-      "5DA2A05CBF7A642E"
+      "B52ED58F55300332"
     ],
     "First_direction": [
       "0"
     ],
     "ave_ssh": [
-      "BEFDA3E13810A583"
+      "C45B3B433862BA66"
     ],
     "frazil": [
-      "FAB81987F3F3C285"
+      "9CB44AB34CBC4BCE"
     ],
     "p_surf_EOS": [
       "0"
     ],
     "sfc": [
-      "33B6F39B03789ADE"
+      "3ADF9965F64862C2"
     ],
     "u2": [
-      "10A004DCF59D0631"
+      "3B9D94F2235BC526"
     ],
     "v": [
-      "86260C29F8307DAB"
+      "86925846F917D755"
     ],
     "v2": [
-      "536198B8239424CB"
+      "28B39407310E90F1"
     ],
     "CAv": [
-      "4BEF6431060C0A3B"
+      "264E9C7FAA548445"
     ],
     "DTBT": [
-      "4032CE60CC652D05"
+      "4032CE60CC68FE4C"
     ],
     "age": [
-      "6CDD18ACF256BBBE"
+      "8A180325A6DACAEC"
     ],
     "diffu": [
-      "F6777681504E3C5"
+      "B75286F79EC71453"
     ],
     "diffv": [
-      "81A2C690CB828C0E"
+      "2A732FD464F5F2AA"
     ],
     "ubtav": [
-      "7793531C5B670B7F"
+      "A3A72D6DD79DE0E2"
     ],
     "vbtav": [
-      "E37359B5A2481188"
+      "74CADF41EFFC4A15"
     ],
     "caco3_sediment": [
-      "41A4EB2EA51B5CC8"
+      "41A4462B12B0F9B8"
     ],
     "det_sediment": [
-      "DE6E2CC0F583DDF0"
+      "DE6E0F1B80D3C8C3"
     ],
     "detfe_sediment": [
-      "4BA062D27C5FBB12"
+      "950D9B536C23327A"
     ],
     "fe": [
-      "CD1B9876EB295CA6"
+      "A93D11777349510B"
     ],
     "alk": [
-      "F0FAC6ABFBBDAEEC"
+      "F2B57B8621CBB036"
     ],
     "caco3": [
-      "216E1F1353DD4B15"
+      "224ACA493B104D01"
     ],
     "detfe": [
-      "D62CC3855CB9055B"
+      "9F10E65D171218F0"
     ],
     "dic": [
-      "2FEBC4DDA24EBC18"
+      "32B085639BF4E46D"
     ],
     "det": [
-      "7324BB7BED297C1E"
+      "6B7E61FC51480391"
     ],
     "o2": [
-      "3714B0D06C9B60CB"
+      "B25A58BF4AC1B379"
     ],
     "zoo": [
-      "C24164959DE50A9C"
+      "C2B330CEA5FD06E9"
     ],
     "zoofe": [
-      "74CD9A6403CD5560"
+      "41EDBE6C92B467B"
     ],
     "MEKE": [
-      "89D858D367F70C63"
+      "86CBDE4F956C738F"
     ],
     "MEKE_Kh": [
-      "F7DA57C186011ACD"
+      "EBCEFCD1A6C76FB2"
     ],
     "MEKE_Ku": [
-      "E468C1ABF0C9304"
+      "2017121D0201364"
     ],
     "no3": [
-      "E36FE73015C4C78"
+      "797EC3DFA5FB0475"
     ],
     "pchl": [
-      "1B2B214DB4607517"
+      "225FCC31B666F37B"
     ],
     "phy": [
-      "44448C89D2E132D9"
+      "3F07D11DD0650BD4"
     ],
     "phyfe": [
-      "C970162B71DF4FDE"
+      "328FF26626D67731"
     ],
     "Kd_shear": [
-      "4806B6A2033C1780"
+      "CC66579CA198BED"
     ],
     "Kv_shear": [
-      "A68D0DB1C481BDE2"
+      "28881635EEC4622"
     ],
     "Kv_shear_Bu": [
-      "766ACCD949106E4"
+      "9F5805C5E220D0E8"
     ],
     "MLD": [
-      "51EDF0E0402BF25B"
+      "9E7BA1D2013214A4"
     ],
     "MLD_MLE_filtered": [
-      "232A358F72536465"
+      "5CF9A884EDA03377"
     ],
     "MLD_MLE_filtered_slow": [
-      "D1DBCFC56D4C17EF"
+      "B2E2F736CBCEF6F"
     ],
     "MLE_Bflux": [
-      "E2923303A768CE6F"
+      "129DBE04E4659299"
     ],
     "SFC_BFLX": [
-      "8896716F669AEE35"
+      "EDEA4FC30C0AF5A0"
     ],
     "h_ML": [
-      "51EDF0E0402BF25B"
+      "9E7BA1D2013214A4"
+    ],
+    "co2_flux_alpha_ocn": [
+      "A4EE5E0858ECDEC8"
+    ],
+    "co2_flux_csurf_ocn": [
+      "85D8A864BD49385C"
+    ],
+    "co2_flux_sc_no_ocn": [
+      "95D5D72E33195D04"
+    ],
+    "o2_flux_alpha_ocn": [
+      "68029593D9F26B4D"
+    ],
+    "o2_flux_csurf_ocn": [
+      "23439FDB585FDA13"
+    ],
+    "o2_flux_sc_no_ocn": [
+      "DD1AE30BA32FB1AD"
     ]
   }
 }
