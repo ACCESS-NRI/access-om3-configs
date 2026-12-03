@@ -19,7 +19,7 @@ modules:
     use:
         - /g/data/vk83/modules
     load:
-        - access-om3/2026.05.004
+        - access-om3/2026.11.000
 
 queue: normalsr
 ncpus: 208
