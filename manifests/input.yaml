@@ -72,30 +72,30 @@ work/INPUT/SFe_Hamiltonetal2020_monthly_clim.nc:
     binhash: f5a7e6e38516a0f0427ed96c783fcc05
     md5: e36d85227cd1b0f504ad2350b54deb25
 work/INPUT/access-om3-25km-ESMFmesh.nc:
-  fullpath: /g/data/vk83/prerelease/configurations/inputs/access-om3/share/meshes/global.25km/2026.08.17/access-om3-25km-ESMFmesh.nc
+  fullpath: /g/data/vk83/prerelease/configurations/inputs/access-om3/share/meshes/global.25km/2026.12.03/access-om3-25km-ESMFmesh.nc
   hashes:
-    binhash: 8588b8af67ddc311849f1b4c8e5c94fe
-    md5: 6781060067a826655a92eedd61120ce0
+    binhash: 2216ffc733297de2a4ab7a18f1b473cd
+    md5: 19eed5b1e0b8b429c9ec45ac360915a4
 work/INPUT/access-om3-25km-nomask-ESMFmesh.nc:
   fullpath: /g/data/vk83/configurations/inputs/access-om3/share/meshes/global.25km/2026.06.11/access-om3-25km-nomask-ESMFmesh.nc
   hashes:
     binhash: 4e729065ca074b78006264a0a5ae7c4c
     md5: 267abb0e285a491dc526a7d14f60bb53
 work/INPUT/access-om3-25km-rof-remap-weights.nc:
-  fullpath: /g/data/vk83/prerelease/configurations/inputs/access-om3/cmeps/remap_weights/global.25km/2026.10.26/access-om3-25km-rof-remap-weights.nc
+  fullpath: /g/data/vk83/prerelease/configurations/inputs/access-om3/cmeps/remap_weights/global.25km/2026.12.03/access-om3-25km-rof-remap-weights.nc
   hashes:
-    binhash: 597ff36457239c78e3294734216737f2
-    md5: 35f961bc1b9a41c9446a3963d837a4e8
+    binhash: 733ab083b7b893c593065f3472d3c942
+    md5: 1305a11e03c670f3fc7e0f4055dc5561
 work/INPUT/access-om3-25km-rofi-climatology.nc:
-  fullpath: /g/data/vk83/prerelease/configurations/inputs/access-om3/cmeps/rofi_pattern/global.25km/2026.08.18/access-om3-25km-rofi-climatology.nc
+  fullpath: /g/data/vk83/prerelease/configurations/inputs/access-om3/cmeps/rofi_pattern/global.25km/2026.12.03/access-om3-25km-rofi-climatology.nc
   hashes:
-    binhash: cd694a90bd9d130aa7b3a62ae754174a
-    md5: 4b3fb7e5c149fb728cc9cc9f506111be
+    binhash: 42987002bf0ea24f037965a2181bbe1b
+    md5: 100d3a3c2e975beac14b3f84d1740187
 work/INPUT/bottom_roughness.nc:
-  fullpath: /g/data/vk83/prerelease/configurations/inputs/access-om3/mom/tidal_external_files/global.25km/2026.08.18/bottom_roughness.nc
+  fullpath: /g/data/vk83/prerelease/configurations/inputs/access-om3/mom/tidal_external_files/global.25km/2026.12.03/bottom_roughness.nc
   hashes:
-    binhash: f622cc28eaa587eb5becf995bda03ce1
-    md5: 2479847e905cac9caae65e740644ae6c
+    binhash: 02126f58703de808253c4cba98020afe
+    md5: 29fd9a99df904b9a4549b433716210d6
 work/INPUT/chl_globcolour_monthly_clim.nc:
   fullpath: /g/data/vk83/configurations/inputs/access-om3/mom/chlorophyll/global.25km/2026.06.11/chl_globcolour_monthly_clim.nc
   hashes:
@@ -107,10 +107,10 @@ work/INPUT/grid_spec.nc:
     binhash: 6229f4160b5d9b9406b9585d110e7477
     md5: 709268cd891e6f0e827f6de0249f1a3d
 work/INPUT/kmt.nc:
-  fullpath: /g/data/vk83/prerelease/configurations/inputs/access-om3/cice/grids/global.25km/2026.08.17/kmt.nc
+  fullpath: /g/data/vk83/prerelease/configurations/inputs/access-om3/cice/grids/global.25km/2026.12.03/kmt.nc
   hashes:
-    binhash: 867005381c73c6ac99d2886b6e3e4f3b
-    md5: d45958b7f70fea4622c60339bf73a7ec
+    binhash: 359f0edf263624aaa4af833c002adc40
+    md5: 93c6353d7be143970c94b229d088223e
 work/INPUT/ocean_hgrid.nc:
   fullpath: /g/data/vk83/configurations/inputs/access-om3/share/grids/global.25km/2026.06.11/ocean_hgrid.nc
   hashes:
@@ -132,15 +132,15 @@ work/INPUT/salt_sfc_restore.nc:
     binhash: 535ca82c2cf1dee1b5d1a7ae4da4525b
     md5: 6689232b7a65fcefb679cf3772008516
 work/INPUT/tideamp.nc:
-  fullpath: /g/data/vk83/prerelease/configurations/inputs/access-om3/mom/tidal_external_files/global.25km/2026.08.18/tideamp.nc
+  fullpath: /g/data/vk83/prerelease/configurations/inputs/access-om3/mom/tidal_external_files/global.25km/2026.12.03/tideamp.nc
   hashes:
-    binhash: c11ac00a7460f10ea57dcf9f8464ed42
-    md5: d80af0bd4e9b8dd6a564f26c12d20faf
+    binhash: d6cb5cbda7c896fadbcaced0bb754845
+    md5: faa44834eb93910c248ac5c8fefc669c
 work/INPUT/topog.nc:
-  fullpath: /g/data/vk83/prerelease/configurations/inputs/access-om3/share/grids/global.25km/2026.08.17/topog.nc
+  fullpath: /g/data/vk83/prerelease/configurations/inputs/access-om3/share/grids/global.25km/2026.12.03/topog.nc
   hashes:
-    binhash: 77628e4c2f0f99b445f7f9c7c7a56e4f
-    md5: fe1ed054b8bcb84bb88974e9668ee6e6
+    binhash: 1dacf9274f69d1bde26761c0aafaf4d9
+    md5: 5151a577ed9757a46347fbf52839c67d
 work/INPUT/woa23_ts_01_mom.nc:
   fullpath: /g/data/vk83/configurations/inputs/access-om3/mom/initial_conditions/global.25km/2026.06.11/woa23_ts_01_mom.nc
   hashes:
