@@ -223,10 +223,10 @@ diag_table:
             Kd_BBL: # Bottom Boundary Layer Diffusivity
             diftrblo: # Ocean Tracer Diffusivity due to Parameterized Mesoscale Advection
             diftrelo: # Ocean Tracer Epineutral Laplacian Diffusivity
-            T_advection_scheme_variance_production: # Spurious variance production of T variance due to advection
-            S_advection_scheme_variance_production: # Spurious variance production of S variance due to advection
-            T_vardec: # ALE variance decay for conservative temperature
-            S_vardec: # ALE variance decay for absolute salinity
+            T_varprod_adv: # Spurious production of T variance due to advection
+            S_varprod_adv: # Spurious production of S variance due to advection
+            T_varprod_remap: # Spurious production of T variance due to remapping
+            S_varprod_remap: # Spurious production of S variance due to remapping
 
     'monthly 2d fields':
         defaults:  # these can be overridden for individual fields below

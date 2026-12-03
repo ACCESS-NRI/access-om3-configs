@@ -3687,7 +3687,7 @@
     ! units: W
     ! cell_methods: xh:sum yq:point zl:sum
     ! variants: {T_hbd_diffy,T_hbd_diffy_xyave}
-"T_varprod_adv"  [Unused]
+"T_varprod_adv"  [Used]
     ! modules: {ocean_model,ocean_model_z,ocean_model_rho2}
     ! dimensions: xh, yh, zl
     ! long_name: Spurious production of T variance due to advection
@@ -3843,14 +3843,14 @@
     ! long_name: Vertical sum of vertical remapping tracer content tendency for Heat
     ! units: W m-2
     ! cell_methods: xh:mean yh:mean area:mean
-"T_varprod_remap"  [Unused]
+"T_varprod_remap"  [Used]
     ! modules: {ocean_model,ocean_model_z,ocean_model_rho2}
     ! dimensions: xh, yh, zl
     ! long_name: Spurious production of T variance due to remapping
     ! units: Celsius2 m s-1
     ! cell_methods: xh:mean yh:mean zl:sum area:mean
     ! variants: {T_varprod_remap,T_varprod_remap_xyave}
-"T_vardec"  [Used]
+"T_vardec"  [Unused]
     ! modules: {ocean_model,ocean_model_z,ocean_model_rho2}
     ! dimensions: xh, yh, zl
     ! long_name: ALE variance decay for conservative temperature
@@ -3941,7 +3941,7 @@
     ! units: psu m3 s-1
     ! cell_methods: xh:sum yq:point zl:sum
     ! variants: {S_hbd_diffy,S_hbd_diffy_xyave}
-"S_varprod_adv"  [Unused]
+"S_varprod_adv"  [Used]
     ! modules: {ocean_model,ocean_model_z,ocean_model_rho2}
     ! dimensions: xh, yh, zl
     ! long_name: Spurious production of S variance due to advection
@@ -4097,14 +4097,14 @@
     ! long_name: Vertical sum of vertical remapping tracer content tendency for Salt
     ! units: kg m-2 s-1
     ! cell_methods: xh:mean yh:mean area:mean
-"S_varprod_remap"  [Unused]
+"S_varprod_remap"  [Used]
     ! modules: {ocean_model,ocean_model_z,ocean_model_rho2}
     ! dimensions: xh, yh, zl
     ! long_name: Spurious production of S variance due to remapping
     ! units: (g kg-1)2 m s-1
     ! cell_methods: xh:mean yh:mean zl:sum area:mean
     ! variants: {S_varprod_remap,S_varprod_remap_xyave}
-"S_vardec"  [Used]
+"S_vardec"  [Unused]
     ! modules: {ocean_model,ocean_model_z,ocean_model_rho2}
     ! dimensions: xh, yh, zl
     ! long_name: ALE variance decay for absolute salinity
