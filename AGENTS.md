@@ -23,6 +23,7 @@ The human docs are the reference for how this repo works: [`CONTRIBUTING.md`](CO
 - A `dev-` branch must keep meeting the guidelines for a `dev-*` branch (`pages/contributing/Add-Supported-Config.md`) after every PR. If a PR would break one, say so in the PR.
 - To apply the same change to other configs, comment on the merged PR with `!cherry-pick <hash...> into <branch...>` (the commits must already be merged into that PR's base branch). See [Commits](#commits) for which commits to include.
 - If it conflicts on several branches, make one PR by hand per group of similar branches, then `!cherry-pick` from that PR once merged.
+- `M_regional_template` is also a configuration branch (MOM6-only regional template): include it when applying a change to all configs.
 
 ## Changing a configuration
 
