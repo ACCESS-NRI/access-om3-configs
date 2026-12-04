@@ -3367,25 +3367,25 @@ work/INPUT/OBC37S_forcing_access_yr2_4km.nc:
     binhash: 39b50148464d56adc7845d79189c0208
     md5: 487153ac346d933eb3a0f1fefd991a8c
 work/INPUT/access-om3-4km-ESMFmesh.nc:
-  fullpath: /g/data/vk83/prerelease/configurations/inputs/access-om3/panan-isf.4km/2026.09.07/access-om3-4km-ESMFmesh.nc
+  fullpath: /g/data/vk83/prerelease/configurations/inputs/access-om3/panan-isf.4km/2026.11.30/access-om3-4km-ESMFmesh.nc
   hashes:
-    binhash: 2a221ed85dda38931537a262bf8476c0
-    md5: a627ab79881fff50acb4b73cc5bbf11f
+    binhash: 0e088787ef3b5dd9056bf30a529606a7
+    md5: 229433fe0b3c042c226a445ac3114d1f
 work/INPUT/access-om3-4km-nomask-ESMFmesh.nc:
-  fullpath: /g/data/vk83/prerelease/configurations/inputs/access-om3/panan-isf.4km/2026.06.17/access-om3-4km-nomask-ESMFmesh.nc
+  fullpath: /g/data/vk83/prerelease/configurations/inputs/access-om3/panan-isf.4km/2026.11.30/access-om3-4km-nomask-ESMFmesh.nc
   hashes:
-    binhash: 4f57374035be647adaaecf07db11ac0f
-    md5: 2560c48184a71faf55bbf7370e96f2e5
+    binhash: d6685d7295309ea1e072505d774188d1
+    md5: 222ff4ef0aac84a9843f0f13783ea988
 work/INPUT/access-om3-panan4km+isf-rofi-climatology.nc:
-  fullpath: /g/data/vk83/prerelease/configurations/inputs/access-om3/cmeps/rofi_pattern/panan-isf.4km/2026.11.13/access-om3-panan4km+isf-rofi-climatology.nc
+  fullpath: /g/data/vk83/prerelease/configurations/inputs/access-om3/cmeps/rofi_pattern/panan-isf.4km/2026.11.30/access-om3-panan4km+isf-rofi-climatology.nc
   hashes:
-    binhash: 73198efaa97d0da1c78acd1693650017
-    md5: 3a4e256ff3efc060d6bf91ffa76cfec4
+    binhash: f0ced424cef043c97dc83ec49c92f9ae
+    md5: 8f4ca79f9858f140bc36aa0a07930bbb
 work/INPUT/bottom_roughness.nc:
-  fullpath: /g/data/vk83/prerelease/configurations/inputs/access-om3/panan-isf.4km/2026.06.17/bottom_roughness.nc
+  fullpath: /g/data/vk83/prerelease/configurations/inputs/access-om3/panan-isf.4km/2026.11.30/bottom_roughness.nc
   hashes:
-    binhash: b97cd8a4bf55bb6d1808a0c7142167ad
-    md5: 75613043e641ad45902a3db7b4e20da7
+    binhash: 5b82e6d26a94fc80feac57b1219e0154
+    md5: d4e475cbb2ce83c3bdfced38af43e953
 work/INPUT/chl_globcolour_monthly_clim.nc:
   fullpath: /g/data/vk83/prerelease/configurations/inputs/access-om3/panan.4km/2026.06.17/chl_globcolour_monthly_clim.nc
   hashes:
@@ -3742,15 +3742,15 @@ work/INPUT/fx/sftof/gr/v20240531/sftof_input4MIPs_atmosphericState_OMIP_MRI-JRA5
     binhash: 7f98fc486410cff8df3232d390e5a05b
     md5: f5034ec4d5228d648be6375b13ed2c98
 work/INPUT/ice_shelf_thick.nc:
-  fullpath: /g/data/vk83/prerelease/configurations/inputs/access-om3/panan-isf.4km/2026.09.07/ice_shelf_thick.nc
+  fullpath: /g/data/vk83/prerelease/configurations/inputs/access-om3/panan-isf.4km/2026.11.30/ice_shelf_thick.nc
   hashes:
-    binhash: 45a5618b9a5c46566000cce0feb59fb6
-    md5: 8afc9dc08bd1aedafedf61e276a9c478
+    binhash: 0bd0d95bf15dbcbe112ff253a5c9dfbb
+    md5: 95de1735250cce7a5045f4ce7807e2d4
 work/INPUT/kmt.nc:
-  fullpath: /g/data/vk83/prerelease/configurations/inputs/access-om3/panan-isf.4km/2026.09.07/kmt.nc
+  fullpath: /g/data/vk83/prerelease/configurations/inputs/access-om3/panan-isf.4km/2026.11.30/kmt.nc
   hashes:
-    binhash: d6b7c4ad63117d83e282ae6ca5db740e
-    md5: 2da8681175715b9afca897dfd2145a6b
+    binhash: 7b07b402eed0f436043589e751b65513
+    md5: 8a4e61b4b646dcce52d70d39e8dba134
 work/INPUT/ocean_hgrid.nc:
   fullpath: /g/data/vk83/prerelease/configurations/inputs/access-om3/panan.4km/2026.01.08/ocean_hgrid.nc
   hashes:
@@ -3767,22 +3767,22 @@ work/INPUT/ocean_vgrid.nc:
     binhash: 9c1f82b7ea91a8647c8857c02676a7a5
     md5: 66f71f2b24bd00b1c220787505e0106e
 work/INPUT/salt_restore_mask.nc:
-  fullpath: /g/data/vk83/prerelease/configurations/inputs/access-om3/panan-isf.4km/2026.01.08/salt_restore_mask.nc
+  fullpath: /g/data/vk83/prerelease/configurations/inputs/access-om3/panan-isf.4km/2026.12.02/salt_restore_mask.nc
   hashes:
-    binhash: 5cb019b840db395e08a95c32001f31d9
-    md5: 89e3a69b96d12492c0baab68d3bc9b79
+    binhash: 758305febdaa601bbd8d7bb720992531
+    md5: f24c7c7fb760a8ffc7baa84249787ac2
 work/INPUT/salt_sfc_restore.nc:
   fullpath: /g/data/vk83/prerelease/configurations/inputs/access-om3/panan.4km/2026.01.08/salt_sfc_restore.nc
   hashes:
     binhash: 8b43aba8e111b98d2294c4733ea573ab
     md5: 62bcbd4638b849e1fada4f4e08dc228c
 work/INPUT/tideamp.nc:
-  fullpath: /g/data/vk83/prerelease/configurations/inputs/access-om3/panan-isf.4km/2026.01.08/tideamp.nc
+  fullpath: /g/data/vk83/prerelease/configurations/inputs/access-om3/panan-isf.4km/2026.11.30/tideamp.nc
   hashes:
-    binhash: 115f80c9b9f0600c76a4c348a89e7d99
-    md5: 12af3ec0ed46cdf425dc72f869567dde
+    binhash: 20c1491c9509db55897bd678af79b344
+    md5: adcd73604dc4f987f1a605a3b3b23f4c
 work/INPUT/topog.nc:
-  fullpath: /g/data/vk83/prerelease/configurations/inputs/access-om3/panan-isf.4km/2026.06.22/topog.nc
+  fullpath: /g/data/vk83/prerelease/configurations/inputs/access-om3/panan-isf.4km/2026.11.30/topog.nc
   hashes:
-    binhash: fee54c8f66a8ed7d2764398dffd1ed9f
-    md5: dfcfdbf647bfea759e395cc8a1eac372
+    binhash: d2e0bedb4bf7e96709143da8ca1635c1
+    md5: 55bf050cbcbf0301cc1c0fb1f2a0c99e
