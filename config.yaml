@@ -84,7 +84,7 @@ catalog:
 
 qsub_flags: -W umask=027
 
-restart_freq: 1YS
+restart_freq: 1
 payu_minimum_version: 1.4.0
 
 env:
