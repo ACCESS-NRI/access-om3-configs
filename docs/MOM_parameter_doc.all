@@ -129,7 +129,7 @@ DO_GEOTHERMAL = False           !   [Boolean] default = False
 BOUND_SALINITY = True           !   [Boolean] default = False
                                 ! If true, limit salinity to being positive. (The sea-ice model may ask for more
                                 ! salt than is available and drive the salinity negative otherwise.)
-MIN_SALINITY = 0.0              !   [PPT] default = 0.0
+MIN_SALINITY = 0.001            !   [PPT] default = 0.0
                                 ! The minimum value of salinity when BOUND_SALINITY=True.
 SALINITY_UNDERFLOW = 0.0        !   [PPT] default = 0.0
                                 ! A tiny value of salinity below which the it is set to 0.  For reference, one
