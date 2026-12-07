@@ -74,7 +74,7 @@ fallback_extensions = ["md", "html"]
 basic_auth = ["example.com user:pwd"]
 
 # Enable the checking of fragments in links.
-include_fragments = true
+include_fragments = "anchor-only"
 
 #############################  Exclusions  ##########################
 
