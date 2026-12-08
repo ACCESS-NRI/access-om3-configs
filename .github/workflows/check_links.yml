@@ -8,7 +8,16 @@ on:
   push:
     branches:
       - main
+    paths:
+      - 'documentation/**'
+      - '.readthedocs.yaml'
+      - '.github/workflows/check_links.yml'
+  # Same paths as the RTD build in .readthedocs.yaml: without a RTD preview there is nothing to check
   pull_request:
+    paths:
+      - 'documentation/**'
+      - '.readthedocs.yaml'
+      - '.github/workflows/check_links.yml'
   workflow_dispatch:
 
 jobs:
