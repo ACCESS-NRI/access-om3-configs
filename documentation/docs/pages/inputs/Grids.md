@@ -51,9 +51,9 @@ This creates a MOM supergrid with `nx = 720` and `ny = 648`, corresponding to a 
 
 However refer to the metadata of the latest `ocean_hgrid.nc` to find the latest setup.
 
-Secondly, an _ESMF Mesh_ file is [derived](https://github.com/COSIMA/om3-scripts/blob/main/mesh_generation/generate_mesh.py) from the MOM supergrid. 
+Secondly, an _ESMF Mesh_ file is [derived](https://github.com/ACCESS-NRI/om3-scripts/blob/main/mesh_generation/generate_mesh.py) from the MOM supergrid. 
 The MOM supergrid file is used by the MOM and CICE model components, whilst the ESMF Mesh file is used in the coupler. 
-(Additional ESMF mesh files exist for the data atmosphere and runoff components). How to configure these in the model is captured in the [configurations](/configurations/Overview.md) page.
+(Additional ESMF mesh files exist for the data atmosphere and runoff components). How to configure these in the model is captured in the [configurations](/configurations/Overview/) page.
 
 For analysis, it's best to use model grids output by the models:
 
@@ -66,7 +66,7 @@ model areas and mediator areas.
 
 ## Vertical grid
 
-In the ocean model, we use a [75-level vertical grid](https://github.com/COSIMA/om3-scripts/blob/main/grid_generation/generate_vertical_grid.py), unchanged from many OM2 configurations, following Stewart et al. (2017)[@StewartHoggGriffiesHeerdegenWardSpenceEngland2017a].
+In the ocean model, we use a [75-level vertical grid](https://github.com/ACCESS-NRI/om3-scripts/blob/main/grid_generation/generate_vertical_grid.py), unchanged from many OM2 configurations, following Stewart et al. (2017)[@StewartHoggGriffiesHeerdegenWardSpenceEngland2017a].
 
 The vertical spacing is generated using:
 

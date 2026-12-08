@@ -9,7 +9,7 @@
 We draw on experience from [COSIMA's](https://cosima.org.au/) other MOM6 projects, e.g.
 
 - our [global MOM6 configuration](https://github.com/COSIMA/mom6-om4-025)
-- our [MOM6 regional configuration generator](https://github.com/COSIMA/mom6-regional)
+- our [MOM6 regional configuration generator](https://github.com/COSIMA/regional-mom6)
 - our [MOM6 PanAntarctic regional configurations](https://github.com/COSIMA/mom6-panan)
 - our [MOM6 EAC regional configuration](https://github.com/COSIMA/mom6-eac)
 - Claire Yung's [ice shelf tools](https://github.com/claireyung/mom6-panAn-iceshelf-tools)

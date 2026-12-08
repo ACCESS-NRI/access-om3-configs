@@ -47,7 +47,7 @@ This can then be built using the pre-release build infrastructure described in t
 For more complex changes and to assist in faster iterations of code changes, it may make more sense to setup a personal spack instance, as described in [Modify and build an ACCESS model source code](https://docs.access-hive.org.au/models/build_a_model/build_source_code/). A personal spack instance allows builds from a local copy of source code on NCI's Gadi, however should not be used for experiments as provenance of the build is not stored.
 
 Changes to only compile time options (e.g. debug/optimisation flags, compiler choice), can normally be achieved through a pre-release build without changes to the source code of each model component. The spack documentation has some information on how to set these options. Changes to spack variants can also be achieved through a pre-release build. 
-The variants for spack-packages are in the [recipes for each spack-package](https://github.com/ACCESS-NRI/access-spack-packages/tree/api-v2/spack_repo/access/nri/packages). For example, to build a MOM6 only executable, without interactive sea ice or waves, `configurations=MOM6` can be specified as the [_configurations_ variant](https://github.com/ACCESS-NRI/spack-packages/blob/b73ecc20a21859006a6e58c2c6de8c2e32eabae4/packages/access3/package.py#L37) for _access3_. 
+The variants for spack-packages are in the [recipes for each spack-package](https://github.com/ACCESS-NRI/access-spack-packages/tree/api-v2/spack_repo/access/nri/packages). For example, to build a MOM6 only executable, without interactive sea ice or waves, `configurations=MOM6` can be specified as the [_configurations_ variant](https://github.com/ACCESS-NRI/access-spack-packages/blob/b73ecc20a21859006a6e58c2c6de8c2e32eabae4/packages/access3/package.py#L37) for _access3_. 
 
 There are two sorts of debug builds also possible
 
@@ -71,7 +71,7 @@ The versions can be changed in the access-om3 deployment repository by changing 
 
     1. checkout the current default branch
     2. update the three submodules with the chosen upstream commit from step 1
-    3. test the build (e.g. [using spack develop](https://docs.access-hive.org.au/models/run-a-model/build_a_model/) and [build-CI](https://docs.access-hive.org.au/models/run-a-model/create-a-prerelease/)) and fix/update patches as required
+    3. test the build (e.g. [using spack develop](https://docs.access-hive.org.au/models/build_a_model/) and [build-CI](https://docs.access-hive.org.au/models/build_a_model/create_a_prerelease/)) and fix/update patches as required
     4. make a pull request into main with the new versions
 
     For each model-component ([MOM6](https://github.com/accESS-NRI/mom6), [CICE](https://github.com/accESS-NRI/CICE), [WW3](https://github.com/ACCESS-NRI/WW3/))
@@ -106,7 +106,7 @@ The versions can be changed in the access-om3 deployment repository by changing 
 
 6. **Tag the build components**: Once you are happy with the build, tag each model component fork with the new release number. Typically the first release from a _2025.08_ branch would be _2025.08.000_, or from the _CICE6.6.1-x_ branch would be _CICE6.6.1-0_
 
-    Add the tags to spack-packages ([see example PR](https://github.com/ACCESS-NRI/spack-packages/pull/297)) and update the spack packages with any version dependencies found.
+    Add the tags to spack-packages ([see example PR](https://github.com/ACCESS-NRI/access-spack-packages/pull/297)) and update the spack packages with any version dependencies found.
 
 7. **Deploy**: Deploy the new version, using the new release versions using the CD process in [https://github.com/ACCESS-NRI/ACCESS-OM3](https://github.com/ACCESS-NRI/ACCESS-OM3).
 

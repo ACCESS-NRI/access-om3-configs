@@ -62,7 +62,7 @@ For regional configurations, a short word describing the location of the domain 
    
 Additional configuration information, like if the configuration includes biogeochemistry, is appended to the name as a modifier, e.g.
 
-- `+wombatlite` if the configuration uses [WOMBATlite](https://wombat-docs.rtfd.io/) biogeochemistry
+- `+wombatlite` if the configuration uses [WOMBATlite](https://wombat-docs.readthedocs.io/stable/) biogeochemistry
 
 Currently the following released configurations are available:
 
