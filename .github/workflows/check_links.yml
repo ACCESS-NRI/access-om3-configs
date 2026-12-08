@@ -27,3 +27,16 @@ jobs:
       repository: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
       commit: ${{ github.event.pull_request.head.sha || github.sha }}
       rtd_project: 'access-om3-configs'
+
+  # Links to other pages of this site should be relative, so they work in PR previews
+  check-absolute-links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Check for absolute links to this site
+        run: |
+          if grep -rnF --include='*.md' '](https://access-om3-configs.access-hive.org.au' documentation; then
+            echo "::error::Use relative links (e.g. /page/#anchor) for pages on access-om3-configs.access-hive.org.au"
+            exit 1
+          fi
