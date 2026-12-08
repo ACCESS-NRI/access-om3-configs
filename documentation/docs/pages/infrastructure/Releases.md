@@ -43,4 +43,4 @@ If sharing data from a control experiment, typically run the control experiment 
 - Prepare, finalise and review the configuration and have the PR from `dev-` into `release-` finalised but not merged
 - Run control experiment from head of `dev-`
 - If control experiment runs sucessfully, then merge release and announce on access-hive
-- Add Experiment to the [Experiments](/Experiments) page
+- Add Experiment to the [Experiments](/Experiments/) page

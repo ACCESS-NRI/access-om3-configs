@@ -29,7 +29,7 @@ Frazil ice typically consists of individual particles that appear like a coarse 
  1. `MASK_SRESTORE_UNDER_ICE = False`, i.e. do not disable SSS restoring under sea-ice based on a frazil criteria;
   1. `RECLAIM_FRAZIL = True` use any frazil heat deficit to cool any overlying layers down to the freezing point.
 
-More details are [here](https://mom6.readthedocs.io/en/main/api/generated/pages/Frazil_Ice.html).
+More details are [here](https://mom6.readthedocs.io/en/main/Frazil_Ice.html).
 
 In regions where there is no frazil formation, sea-ice melt/freeze potential is calculated over the smaller of the top 10m of the ocean and the boundary layer depth (`HFREEZE = 10.0`).
 
@@ -59,7 +59,7 @@ The ePBL scheme parameters in the configuration are based on the [GFDL OM5 confi
 - Replacing shear-induced diffusivities with ePBL diffusivities when the latter is larger than the former (`EPBL_IS_ADDITIVE = False`)
 
 #### Interior shear-driven mixing
-Shear-driven mixing is parameterised using the Jackson-Hallberg-Legg shear mixing scheme [@jackson2008parameterization] with the MOM6 default critical Richardson number (Ri) and shear mixing rate (`USE_JACKSON_PARAM = True`, `RINO_CRIT = 0.25` and `SHEARMIX_RATE = 0.089`). This scheme targets mixing in stratified shear zones, effectively adding interior vertical diffusivity when the local Ri is less than the critical value. The shear is computed at cell vertices to better capture shear between adjacent grid cells (`VERTEX_SHEAR = True`). The Jackson-Hallberg-Legg parameterisation is energetically constrained: it iteratively finds a diffusivity such that the energy extracted from the mean flow equals the energy used in mixing plus that lost to dissipation (`MAX_RINO_IT = 25`; inherited from the [GFDL OM5 configuration](https://github.com/NOAA-GFDL/MOM6-examples/blob/3c1de3512e2200bfc10d9e5150715c9df76dbd30/ice_ocean_SIS2/Baltic_OM5_025/MOM_parameter_doc.all#L2088)). See the [MOM6 documentation for further details](https://mom6.readthedocs.io/en/main/api/generated/pages/Internal_Vert_Mixing.html#shear-driven-mixing-in-jackson).
+Shear-driven mixing is parameterised using the Jackson-Hallberg-Legg shear mixing scheme [@jackson2008parameterization] with the MOM6 default critical Richardson number (Ri) and shear mixing rate (`USE_JACKSON_PARAM = True`, `RINO_CRIT = 0.25` and `SHEARMIX_RATE = 0.089`). This scheme targets mixing in stratified shear zones, effectively adding interior vertical diffusivity when the local Ri is less than the critical value. The shear is computed at cell vertices to better capture shear between adjacent grid cells (`VERTEX_SHEAR = True`). The Jackson-Hallberg-Legg parameterisation is energetically constrained: it iteratively finds a diffusivity such that the energy extracted from the mean flow equals the energy used in mixing plus that lost to dissipation (`MAX_RINO_IT = 25`; inherited from the [GFDL OM5 configuration](https://github.com/NOAA-GFDL/MOM6-examples/blob/3c1de3512e2200bfc10d9e5150715c9df76dbd30/ice_ocean_SIS2/Baltic_OM5_025/MOM_parameter_doc.all#L2088)). See the [MOM6 documentation for further details](https://mom6.readthedocs.io/en/main/Internal_Vert_Mixing.html#shear-driven-mixing-in-jackson).
 
 #### Internal tidal mixing
 Internal tidal mixing is parameterised using the vertical profile of energy dissipation from [@polzin2009abyssal] rather than the default St. Laurent profile, following [@MeletHallbergLeggPolzin2013a] (`INT_TIDE_DISSIPATION = True`, `INT_TIDE_PROFILE = "POLZIN_09"`). Tidal mixing is informed by spatially-varying tidal amplitudes and roughness data that are read from files that [were generated](https://github.com/ACCESS-NRI/om3-scripts/tree/main/external_tidal_generation) using tidal velocities from [`TPXO10`](https://www.tpxo.net/global/tpxo10) and bathymetry from [`SYNBATH`](https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2021EA002069) (`READ_TIDEAMP = True`, `TIDEAMP_FILE = "tideamp.nc"`, `H2_FILE = "bottom_roughness.nc"`). The maximum energy per area that can be injected as mixing is limited in the same way as in the [GFDL OM5 configuration](https://github.com/NOAA-GFDL/MOM6-examples/blob/3c1de3512e2200bfc10d9e5150715c9df76dbd30/ice_ocean_SIS2/Baltic_OM5_025/MOM_parameter_doc.all#L1946-L1948) (`TKE_ITIDE_MAX = 0.1`).
@@ -68,21 +68,21 @@ Internal tidal mixing is parameterised using the vertical profile of energy diss
 Ocean interior background mixing is also configured based on the [GFDL OM5 configuration](https://github.com/NOAA-GFDL/MOM6-examples/blob/3c1de3512e2200bfc10d9e5150715c9df76dbd30/ice_ocean_SIS2/Baltic_OM5_025/MOM_parameter_doc.all#L2004). A weak constant background diapycnal diffusivity is set for diapycnal mixing (`KD = 1.5E-05` [$m^2/s$]), with a floor for numerical stability (`KD_MIN = 2.0e-6`[$m^2/s$]). Vertical mixing is enhanced in the salt-fingering regime (`DOUBLE_DIFFUSION = True`) and Henyey-type internal wave scaling is configured with default MOM6 parameters (`HENYEY_IGW_BACKGROUND = True`, `HENYEY_N0_2OMEGA = 20.0`, `HENYEY_MAX_LAT = 73.0`). The total diffusivity increment from TKE-based schemes is capped to prevent unbounded growth of shear-based or convective mixing (`KD_MAX = 0.1` [$m^2/s$]). This is a large upper bound that would only take effect in extremely unstable cases.
 
 #### Bottom boundary layer
-The bottom boundary layer viscosity and thickness are calculated such that the bottom stress is quadratic and depends on the average of the velocities over the bottom 10m (`BOTTOMDRAGLAW = True`, `LINEAR_DRAG = False`, `HBBL = 10.0`, `CDRAG = 0.003`). See [here](https://mom6.readthedocs.io/en/main/api/generated/pages/Vertical_Viscosity.html?highlight=bottom%20drag#viscous-bottom-boundary-layer) for more details.
+The bottom boundary layer viscosity and thickness are calculated such that the bottom stress is quadratic and depends on the average of the velocities over the bottom 10m (`BOTTOMDRAGLAW = True`, `LINEAR_DRAG = False`, `HBBL = 10.0`, `CDRAG = 0.003`). See [here](https://mom6.readthedocs.io/en/main/Vertical_Viscosity.html#viscous-bottom-boundary-layer) for more details.
 
-An additional Rayleigh drag is applied to layers within the bottom boundary layer to account for curvature of the bottom (`CHANNEL_DRAG = True`, `SMAG_CONST_CHANNEL = 0.15`). More details can be found [here](https://mom6.readthedocs.io/en/main/api/generated/pages/Vertical_Viscosity.html?highlight=channel%20drag#channel-drag).
+An additional Rayleigh drag is applied to layers within the bottom boundary layer to account for curvature of the bottom (`CHANNEL_DRAG = True`, `SMAG_CONST_CHANNEL = 0.15`). More details can be found [here](https://mom6.readthedocs.io/en/main/Vertical_Viscosity.html#channel-drag).
 
 #### River mixing
 Additional mixing is applied wherever there is runoff, mixing it down to 40m depth where the ocean is deep enough (`DO_RIVERMIX = True`, `RIVERMIX_DEPTH = 40.0`).
 
 ### Horizontal viscosity and subgrid momentum mixing
-A hybrid Laplacian-biharmonic viscosity scheme is used to parameterise unresolved horizontal turbulent mixing of momentum (`LAPLACIAN = True`, `BIHARMONIC = True`). The scheme helps remove small-scale kinetic energy, while preserving large-scale eddy structures, targetting the smaller scales more selectively than just using a Laplacian scheme. See the [MOM6 documentation](https://mom6.readthedocs.io/en/main/api/generated/modules/mom_hor_visc.html#namespacemom-hor-visc-1section-horizontal-viscosity:~:text=Laplacian%20viscosity%20coefficient) for details of how the horizontal viscosity is calculated. The biharmonic viscosity includes:
+A hybrid Laplacian-biharmonic viscosity scheme is used to parameterise unresolved horizontal turbulent mixing of momentum (`LAPLACIAN = True`, `BIHARMONIC = True`). The scheme helps remove small-scale kinetic energy, while preserving large-scale eddy structures, targetting the smaller scales more selectively than just using a Laplacian scheme. See the [MOM6 documentation](https://mom6.readthedocs.io/en/main/mom_hor_visc.html#:~:text=Laplacian%20viscosity%20coefficient) for details of how the horizontal viscosity is calculated. The biharmonic viscosity includes:
 
 - no constant background viscosity (`AH = 0.0` [$m^4/s$]; default value)
 - a grid-dependent background viscosity (`AH_VEL_SCALE = 0.01`, `AH_TIME_SCALE = 0.0`)
 - a dynamic Smagorinsky nonlinear eddy viscosity (`SMAGORINSKY_AH = True`, `SMAG_BI_CONST = 0.06`, `LEITH_AH = False`)
 
-The [Lapacian viscosity](https://mom6.readthedocs.io/en/main/api/generated/modules/mom_hor_visc.html#laplacian-viscosity-coefficient) includes:
+The [Lapacian viscosity](https://mom6.readthedocs.io/en/main/mom_hor_visc.html#:~:text=Laplacian%20viscosity%20coefficient) includes:
 
 - no constant background viscosity (`KH = 0.0` [$m^2/s$]; default value)
 - a grid-dependent background viscosity (`KH_VEL_SCALE = 0.01`)
@@ -206,7 +206,7 @@ This group namelist controls how the computational domain is divided among proce
 - Block size
     - we use a two-level decomposition - first into blocks of size `30x27` (`block_size_x = 30`, `block_size_y = 27`), then these blocks are distributed to MPI tasks. Each MPI task may get multiple blocks to better balance computational load. The chosen block size is a tuning for performance. Smaller blocks improve load balance but can increase halo communication overhead.
 - Distribution type
-    - `distribution_type = "roundrobin"`: Assigns blocks cyclically to spread out computational load. See [CICE Documentation](https://cice-consortium-cice.readthedocs.io/en/cice6.0/user_guide/ug_implementation.html?highlight=roundrobin#:~:text=While%20the%20Cartesian,needed%20to%20communicate.) for more information.
+    - `distribution_type = "roundrobin"`: Assigns blocks cyclically to spread out computational load. See [CICE Documentation](https://cice-consortium-cice.readthedocs.io/en/cice6.0/user_guide/ug_implementation.html#performance) for more information.
 - Processor shape
     -  `processor_shape = "square-ice"` indicates the model guess on how to arrange MPI tasks in X vs Y dimension. `“square-ice”` is a pre-set suggesting a slightly X-dominated partition for sea ice. It means the decomposition of blocks to processors will result in more processor domains along x-direction (longitude) than y (latitude), roughly balancing to a square domain per proc. 
 - Computational Blocks

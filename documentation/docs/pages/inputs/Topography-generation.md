@@ -21,7 +21,7 @@ The general workflow for generating the OM3 topography and corresponding land/se
 
 This workflow assumes that a horizontal super-grid has already been created and that the model uses a C-grid. Some manual editing may still be necessary to refine the topography.
 
-For a complete workflow and instructions on generating OM3 topography, refer to the [make_OM3_025deg_topo](https://github.com/ACCESS-NRI/make_OM3_025deg_topo/tree/main) repository.
+For a complete workflow and instructions on generating OM3 topography, refer to the [make_OM3_025deg_topo](https://github.com/ACCESS-NRI/make_om3_topo/tree/main) repository.
 
 ## Updating restarts for new bathymetry
 
