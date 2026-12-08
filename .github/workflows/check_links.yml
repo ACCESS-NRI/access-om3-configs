@@ -13,7 +13,7 @@ on:
 
 jobs:
   check-links:
-    uses: access-nri/documentation-infra/.github/workflows/check_links_workflow.yml@v0.4
+    uses: anton-seaice/documentation-infra/.github/workflows/check_links_workflow.yml@absolute-self-links
     with:
       repository: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
       commit: ${{ github.event.pull_request.head.sha || github.sha }}
