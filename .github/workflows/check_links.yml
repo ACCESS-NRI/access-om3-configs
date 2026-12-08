@@ -8,7 +8,14 @@ on:
   push:
     branches:
       - main
+    paths:
+      - 'documentation/**'
+      - '.readthedocs.yaml'
+  # Same paths as the RTD build in .readthedocs.yaml: without a RTD preview there is nothing to check
   pull_request:
+    paths:
+      - 'documentation/**'
+      - '.readthedocs.yaml'
   workflow_dispatch:
 
 jobs:
