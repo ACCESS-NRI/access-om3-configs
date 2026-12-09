@@ -19,18 +19,19 @@ modules:
     use:
         - /g/data/vk83/modules
     load:
-        - access-om3/2026.05.004
+        - openmpi/5.0.8
 
-queue: normalsr
-ncpus: 312
+queue: gpuvolta
+ncpus: 12
+ngpus: 1
 jobfs: 10GB
-mem: 1430GB
+mem: 90GB
 
 walltime: 02:00:00
-jobname: MC_100km_jra_ryf
+jobname: MC_100km_jra_ryf_gpu
 
 model: access-om3
-exe: access-om3-MOM6-CICE6
+exe: /g/data/tm70/ey7514/nvhpc-access-om3-build/release/linux-x86_64_v4/access3-2026.03.002-5iv25ytj7rwoh7zt6ucnhe5oy57k2grl/bin/access-om3-MOM6-CICE6
 input:
     - /g/data/vk83/prerelease/configurations/inputs/access-om3/share/meshes/global.100km/2026.10.13/access-om3-100km-ESMFmesh.nc
     - /g/data/vk83/prerelease/configurations/inputs/access-om3/share/meshes/global.100km/2026.10.13/access-om3-100km-nomask-ESMFmesh.nc
@@ -61,6 +62,7 @@ manifest:
 mpi:
   flags:
   - --mca mpi_yield_when_idle true
+  - --bind-to none
 
 userscripts:
     archive: /usr/bin/bash /g/data/vk83/apps/om3-scripts/payu_config/archive.sh
@@ -71,3 +73,13 @@ qsub_flags: -W umask=027
 
 restart_freq: 1YS
 payu_minimum_version: 1.3.6
+
+# All components are single-threaded (*_nthreads = 1 in nuopc.runconfig);
+# don't let OpenMP regions in the (OpenMP-enabled) ESMF use PBS's default of
+# one thread per core on the node
+env:
+    OMP_NUM_THREADS: 1
+    ESMF_RUNTIME_PROFILE: "ON"
+    ESMF_RUNTIME_PROFILE_OUTPUT: "SUMMARY"
+    # GPU run: fail instead of running the offloaded loops on the host
+    OMP_TARGET_OFFLOAD: MANDATORY

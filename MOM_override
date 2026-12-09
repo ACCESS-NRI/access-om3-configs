@@ -1,2 +1,5 @@
 ! NOTE: User made changes to this file override the settings in MOM_input
 !       This provides a clear record of how your configuration differs from the standard
+#override NONBLOCKING_UPDATES = False
+#override SET_VISC_ANSWER_DATE = 20260703
+#override MEKE_ANSWER_DATE = 20261113

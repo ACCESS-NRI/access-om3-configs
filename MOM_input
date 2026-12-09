@@ -825,3 +825,4 @@ SEA_ICE_RIGID_MASS = 100.0      !   [kg m-2] default = 1000.0
                                 ! rigidity
 
 ! === module MOM_restart ===
+SET_VISC_ANSWER_DATE = 20260430
