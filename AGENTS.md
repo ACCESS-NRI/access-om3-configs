@@ -50,7 +50,7 @@ The human docs are the reference for how this repo works: [`CONTRIBUTING.md`](CO
 The executable is not built in this repo. See `pages/infrastructure/Building.md` for the full process. In short:
 
 - **Source:** code changes go to the ACCESS-NRI fork of the component (MOM6, CICE, WW3) or to access3-share (CMEPS/CDEPS, shared code and the final executable). Each change needs an issue in that component's repository (linking any related access-om3-configs issue); name the branch after it. If there isn't one, ask the user whether to open it.
-- **Prerelease build:** in a clone of ACCESS-NRI/ACCESS-OM3 (the deployment repo; its `spack.yaml` pins the version of every component), point `spack.yaml` at the commit (`'@git.<full-sha>=<version>'`, e.g. `'@git.<sha>=CICE6.6.3-2'`). Spack variants such as `build_type=Debug` go in `spack.yaml` too. Also cut `access3`'s `configurations=` down to the one being tested, so the build doesn't make executables nobody uses. Open a draft PR to `main` titled `[Do not merge] Prerelease: ...`; the bot builds on Gadi and comments the module name (`access-om3/prNNN-M`). If the deploy fails in an unrelated dependency, rerun the failed job or comment `!redeploy`.
+- **Prerelease build:** in a clone of ACCESS-NRI/ACCESS-OM3 (the deployment repo; its `spack.yaml` pins the version of every component), point `spack.yaml` at the commit (`'@git.<full-sha>=<version>'`, e.g. `'@git.<sha>=CICE6.6.3-2'`). Spack variants such as `build_type=Debug` go in `spack.yaml` too. Also cut `access3`'s `configurations=` down to the one being tested (usually `configurations=MOM6-CICE6`), so the build doesn't make executables nobody uses. Open a draft PR to `main` titled `[Do not merge] Prerelease: ...`; the bot builds on Gadi and comments the module name (`access-om3/prNNN-M`). If the deploy fails in an unrelated dependency, rerun the failed job or comment `!redeploy`.
 - **Using a prerelease in a config:** add `/g/data/vk83/prerelease/modules` to `modules: use:` and load `access-om3/prNNN-M` in `config.yaml`. Only do this in a draft PR or a local copy (see [Changing a configuration](#changing-a-configuration)). Prerelease modules are deleted eventually, so don't rely on them for long-running experiments.
 - **Faster iteration:** a personal spack instance (`spack develop`) can build from a local source tree, but the build has no provenance, so don't use it for experiments.
 - **Hardware:** the executables are optimised for Sapphire Rapids (`normalsr`) and may not run on `normal` (Cascade Lake).
@@ -66,6 +66,7 @@ Structure commits so they can be cherry-picked cleanly into other configs:
 
 - Fill in [`.github/pull_request_template.md`](.github/pull_request_template.md) for every PR except bot-created cherry-picks or documentation only changes.
 - Say in section 3 "AI Tooling" how AI tools were used (see `pages/contributing/Overview.md`).
+- If there's no issue for the change, ask the user which issue to link to.
 
 ## CI commands (PR comments)
 
