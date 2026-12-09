@@ -21,9 +21,7 @@ modules:
     load:
         - openmpi/5.0.8
 
-queue: gpuvolta
 ncpus: 12
-ngpus: 1
 jobfs: 10GB
 mem: 90GB
 
