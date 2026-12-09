@@ -31,6 +31,8 @@ jobs:
   # Links to other pages of this site should be relative, so they work in PR previews
   check-absolute-links:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@v7
 
