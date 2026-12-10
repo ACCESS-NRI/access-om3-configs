@@ -13,7 +13,8 @@ The human docs are the reference for how this repo works: [`CONTRIBUTING.md`](CO
 
 ## Terminology
 
-- **Config files:** the text files stored in this git repository on each configuration branch (`config.yaml`, `MOM_input`, `ice_in`, `nuopc.runconfig`, `diag_table`, `manifests/`, `docs/`, ...).
+- **Config files:** the hand-edited text files on each configuration branch that set up the run (`config.yaml`, `MOM_input`, `ice_in`, `nuopc.runconfig`, `diag_table`, ...).
+- **Manifests and docs:** files payu also stores on the branch but writes itself. `manifests/` records the path and hash of each executable, input and restart (see "Changing an input" for the one case where you edit it). `docs/` holds the model's own record of the parameters it used (e.g. `MOM_parameter_doc.*`). Neither is read as configuration.
 - **Inputs:** the binary files (grids, meshes, initial conditions, forcing, remap weights, ...) listed in `config.yaml` under `input:`. They are not stored in git; they live under `/g/data/vk83/` and are tracked by path and hash in `manifests/input.yaml`.
 
 ## Branches
