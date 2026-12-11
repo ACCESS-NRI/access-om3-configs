@@ -48,6 +48,7 @@ The docs folder has been updated with output from running the model?
 - [ ] N/A
 
 A PR has been created for updating the documentation?
+<!-- this may be docs.access-hive.org.au and/or access-om3-configs.access-hive.org.au -->
 - [ ] Yes: <!--link-->
 - [ ] N/A
 
