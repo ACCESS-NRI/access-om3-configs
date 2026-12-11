@@ -76,7 +76,7 @@ Structure commits so they can be cherry-picked cleanly into other configs:
   - A change that shouldn't alter answers (e.g. IO settings) should pass without `--commit`. If it doesn't, investigate before committing new checksums.
   - Don't post `!test repro` on a PR while another `!test` is still running on it. Runs for the same commit share one experiment directory and break each other.
   - When the bot reports ":fire:" (an error, not a checksum mismatch), the model run failed. The experiment is on Gadi under `/scratch/tm70/repro-ci/experiments/access-om3-configs/pr<N>/<branch>/<commit>/control/<exp>/`; start with `access-om3.err` and the PBS `.e`/`.o` files there.
-- `!cherry-pick <hash...> into <branch...>`: on a merged PR; a bot then opens a PR on each target branch. Each new PR's workflows need approving by a maintainer before CI runs; remind the user to approve them.
+- `!cherry-pick <hash...> into <branch...>`: on a merged PR; a bot then opens a PR on each target branch. Each new PR's workflows need approving by a maintainer before CI runs; remind the user to approve them. `!test repro` can be posted before they're approved, and the bot still runs it.
 - `!bump major|minor`: on `dev-` to `release-` PRs.
 
 ## QA checks
