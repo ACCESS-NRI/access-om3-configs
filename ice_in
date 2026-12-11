@@ -68,9 +68,9 @@
   ustar_min = 0.0005
 /
 &domain_nml
-  block_size_x = 48
-  block_size_y = 36
-  distribution_type = "sectrobin"
+  block_size_x = 135
+  block_size_y = 20
+  distribution_type = "roundrobin"
   distribution_wght = "latitude"
   maskhalo_bound = .true.
   maskhalo_dyn = .true.
