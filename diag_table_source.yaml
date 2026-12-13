@@ -185,6 +185,10 @@ diag_table:
             KE: # Layer Kinetic energy per unit mass
             Kd_Itidal_Work: # Work done by Internal Tide Diapycnal Mixing
             rsdoabsorb: #  Convergence of Penetrative Shortwave Flux in Sea Water Layer
+            Ahh: # Biharmonic Horizontal Viscosity at h Points
+            Khh: # Laplacian Horizontal Viscosity at h Points
+            Kv_u: # Total vertical viscosity at u-points
+            Kv_v: # Total vertical viscosity at v-points
 
     'monthly 3d fields on rho2':
         defaults:  # these can be overridden for individual fields below
@@ -208,8 +212,14 @@ diag_table:
         fields:
             e: # Interface height relative to mean sea level
             thkcello: # Cell Thickness
+            difvho: # Kd_heat: Total diapycnal diffusivity for heat at interfaces
+            difvso: # Kd_salt: Total diapycnal diffusivity for salt at interfaces
             Kd_interface: # Total diapycnal diffusivity at interfaces
             Kd_ePBL: # ePBL diapycnal diffusivity at interfaces
+            Kd_shear: # Shear-driven Diapycnal Diffusivity at horizontal tracer points
+            Kd_itides: # Internal Tide Driven Diffusivity
+            Kd_bkgnd: # Background diffusivity added by MOM_bkgnd_mixing module
+            Kd_BBL: # Bottom Boundary Layer Diffusivity
             T_varprod_adv: # Spurious production of T variance due to advection
             S_varprod_adv: # Spurious production of S variance due to advection
             T_varprod_remap: # Spurious production of T variance due to remapping
@@ -250,6 +260,11 @@ diag_table:
             h_ML: # Surface mixed layer depth based on active turbulence
             MSTAR: # mstar used in ePBL
             MSTAR_LT: # Increase in mstar due to Langmuir turbulence
+            MEKE_KU: # MEKE derived lateral viscosity
+            kv_bbl_u: # BBL viscosity at u points
+            kv_bbl_v: # BBL viscosity at v points
+            taux_bot: # Zonal Bottom Stress from Ocean to Earth
+            tauy_bot: # Meridional Bottom Stress from Ocean to Earth
 
     'monthly 2d max fields':
         defaults:  # these can be overridden for individual fields below
