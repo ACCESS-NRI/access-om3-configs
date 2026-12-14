@@ -1,0 +1,42 @@
+name: Delete merged branch
+
+# Delete a PR's head branch once it is merged into main, M_regional_template, a dev- branch
+# or a release- branch. Head branches named main, M_regional_template, dev-* or release-*
+# (e.g. dev- to release- PRs) are never deleted.
+# pull_request_target runs this file from main: config branches don't have it.
+# Nothing from the PR is checked out or run.
+on:
+  pull_request_target:
+    types: [closed]
+    branches:
+      - main
+      - M_regional_template
+      - 'dev-*'
+      - 'release-*'
+
+jobs:
+  delete-branch:
+    if: >-
+      github.event.pull_request.merged &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      !startsWith(github.event.pull_request.head.ref, 'dev-') &&
+      !startsWith(github.event.pull_request.head.ref, 'release-') &&
+      github.event.pull_request.head.ref != 'main' &&
+      github.event.pull_request.head.ref != 'M_regional_template'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Delete head branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          BRANCH: ${{ github.event.pull_request.head.ref }}
+        run: |
+          # Treat a branch that was already deleted by hand as success.
+          if ! out=$(gh api -X DELETE "repos/$REPO/git/refs/heads/$BRANCH" 2>&1); then
+            grep -q "Reference does not exist" <<<"$out" || { echo "$out"; exit 1; }
+            echo "::notice::$BRANCH is already deleted."
+            exit 0
+          fi
+          echo "::notice::Deleted $BRANCH."
