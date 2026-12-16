@@ -337,6 +337,10 @@ ICE_SHELF_USTAR_FROM_VEL_BUGFIX = True !   [Boolean] default = False
 ICE_SHELF_TIDEAMP_SCALING_FACTOR = 0.66 !   [nondim] default = 1.0
                                 ! A factor by which to scale the tidal velocity amplitude (from TIDEAMP_FILE or
                                 ! UTIDE) used in the ice shelf melt parameterization friction velocity.
+! Set different distances below ice shelf
+HMIX_UV_SHELF_PROP = 5.00
+HMIX_SHELF_PROP = 5.00
+SHELF_FORCING_DEPTH = 5.00
 
 ! === module MOM_EOS ===
 DENSITY_ICE = 917.0             !   [kg m-3] default = 900.0
