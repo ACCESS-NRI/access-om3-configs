@@ -15,7 +15,7 @@
   npt = 35040
   pointer_file = './rpointer.ice'
   print_global = .false.
-  ndtd = 4
+  ndtd = 3
 /
 &grid_nml
   grid_atm = "A"
