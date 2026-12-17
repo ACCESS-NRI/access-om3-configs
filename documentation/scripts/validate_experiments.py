@@ -18,12 +18,23 @@ DATA = PAGES / "experiments.yaml"
 SCHEMA = PAGES / "experiments.schema.json"
 
 
-class TextDateLoader(yaml.SafeLoader):
-    """SafeLoader that keeps dates (e.g. 2026-11-02) as text, so the schema's date check
-    reports invalid ones (e.g. 2026-02-30) against the entry instead of YAML crashing."""
+class Loader(yaml.SafeLoader):
+    """SafeLoader with two changes:
+    - dates (e.g. 2026-11-02) are kept as text, so the schema's date check reports invalid
+      ones (e.g. 2026-02-30) against the entry instead of YAML crashing;
+    - a field given twice is an error, where YAML would silently use the last one."""
+
+    def construct_mapping(self, node, deep=False):
+        seen = set()
+        for key, _ in node.value:
+            if key.value in seen:
+                raise yaml.constructor.ConstructorError(
+                    None, None, f"field '{key.value}' is given more than once", key.start_mark)
+            seen.add(key.value)
+        return super().construct_mapping(node, deep)
 
 
-TextDateLoader.yaml_implicit_resolvers = {
+Loader.yaml_implicit_resolvers = {
     ch: [(tag, rx) for tag, rx in resolvers if tag != "tag:yaml.org,2002:timestamp"]
     for ch, resolvers in yaml.SafeLoader.yaml_implicit_resolvers.items()
 }
@@ -32,7 +43,7 @@ TextDateLoader.yaml_implicit_resolvers = {
 def main():
     data = Path(sys.argv[1]) if len(sys.argv) > 1 else DATA
     try:
-        experiments = yaml.load(data.read_text(), Loader=TextDateLoader)
+        experiments = yaml.load(data.read_text(), Loader=Loader)
     except yaml.YAMLError as e:
         print(f"{data.name}: not valid YAML\n{e}")
         return 1
@@ -51,6 +62,16 @@ def main():
             path = path[1:]
         field = ".".join(str(p) for p in path)
         problems.append(f"{where}: {field + ': ' if field else ''}{err.message}")
+
+    # The Components filter lists each combination as written, so the order must be consistent.
+    order = schema["items"]["properties"]["components"]["items"]["enum"]
+    for i, e in enumerate(experiments if isinstance(experiments, list) else []):
+        components = e.get("components") if isinstance(e, dict) else None
+        if isinstance(components, list) and all(c in order for c in components):
+            expected = sorted(components, key=order.index)
+            if components != expected:
+                problems.append(f"entry {i + 1} ({e.get('experiment')}): components: "
+                                f"must be in the order [{', '.join(expected)}]")
 
     if isinstance(experiments, list):
         names = Counter(e.get("experiment") for e in experiments if isinstance(e, dict))

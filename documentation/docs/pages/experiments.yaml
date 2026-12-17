@@ -8,10 +8,10 @@
 #   runlog: https://github.com/ACCESS-Community-Hub/access-om3-experiments/tree/MCW_100km_era_iaf-test1-961264ad
 #   evaluation: https://access-om3-paper-1.readthedocs.io/mcw_100km_era_iaf-test1-961264ad-2026.11.000/   # (optional)
 #   type: Release                                      # Release | Dev | Sensitivity
-#   deleted: true                                      # (optional) only if the output no longer exists
+#   # deleted: true                                    # (optional) only if the output no longer exists; hides the run by default
 #   nominal_resolution: 100 km                         # 4 km | 8 km | 25 km | 100 km
 #   forcing: ERA-IAF                                   # JRA-IAF | JRA-RYF | ERA-IAF
-#   components: [MOM6, CICE, WW3]                      # any of MOM6, CICE, WW3, WOMBATLite (no duplicates)
+#   components: [MOM6, CICE, WW3]                      # any of MOM6, CICE, WW3, WOMBATLite, in this order
 #   config:
 #     branch: dev-MCW_100km_era_iaf                    # (optional) link text; defaults to the short commit
 #     commit: 393901eb18cc34b3da7199cf65af74e582cc8022  # 7-40 character SHA in access-om3-configs
