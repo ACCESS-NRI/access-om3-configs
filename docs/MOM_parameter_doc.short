@@ -62,6 +62,13 @@ GEOM_FILE = "access-om3.mom6.geometry.nc" ! default = "ocean_geometry"
                                 ! The file into which to write the ocean geometry.
 ICE_SHELF = True                !   [Boolean] default = False
                                 ! If true, enables the ice shelf model.
+HMIX_SHELF_PROP = 5.0           !   [m] default = 1.08
+                                ! HMIX_SHELF_PROP is the depth over which to average to find surface properties
+                                ! under ice shelves, like SST and SSS or density (but not surface velocities).
+HMIX_UV_SHELF_PROP = 5.0        !   [m] default = 1.08
+                                ! HMIX_UV_SHELF_PROP is the depth over which to average to find surface flow
+                                ! properties under ice shelves: SSU, SSV. A non-positive value indicates no
+                                ! averaging.
 
 ! === module MOM_domains ===
 NIGLOBAL = 4320                 !
@@ -671,6 +678,13 @@ MINIMUM_FORCING_DEPTH = 1.08    !   [m] default = 0.001
                                 ! when near-surface layers become thin relative to this scale, in which case the
                                 ! forcing tendencies scaled down by distributing the forcing over this depth
                                 ! scale.
+SHELF_FORCING_DEPTH = 5.0       !   [m] default = 1.08
+                                ! The smallest depth over which forcing can be applied under an ice shelf. This
+                                ! only takes effect under ice shelves, and when near-surface layers become thin
+                                ! relative to this scale, in which case the forcing tendencies are scaled down
+                                ! by distributing the forcing over this depth scale. Defaults to the open-ocean
+                                ! minimum forcing depth. Note that freshwater effects on tracers other than T
+                                ! and S use MINIMUM_FORCING_DEPTH, even under ice shelves.
 
 ! === module MOM_set_diffusivity ===
 
@@ -768,11 +782,6 @@ IGNORE_FLUXES_OVER_LAND = True  !   [Boolean] default = False
                                 ! points. This is needed when the ocean is coupled with ice shelves and sea ice,
                                 ! since the sea ice mask needs to be different than the ocean mask to avoid sea
                                 ! ice formation under ice shelves. This flag only works when use_ePBL = True.
-DO_RIVERMIX = True              !   [Boolean] default = False
-                                ! If true, apply additional mixing wherever there is runoff, so that it is mixed
-                                ! down to RIVERMIX_DEPTH if the ocean is that deep.
-RIVERMIX_DEPTH = 40.0           !   [m] default = 0.0
-                                ! The depth to which rivers are mixed if DO_RIVERMIX is defined.
 VAR_PEN_SW = True               !   [Boolean] default = False
                                 ! If true, use one of the CHL_A schemes specified by OPACITY_SCHEME to determine
                                 ! the e-folding depth of incoming short wave radiation.
