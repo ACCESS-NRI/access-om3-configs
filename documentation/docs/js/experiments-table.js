@@ -1,6 +1,6 @@
 // DataTables for the Experiments page (pages/Experiments.md).
 // DataTables has no built-in filter bar, so this wires up our own.
-// Resolution / Forcing / Components / Status are real columns, hidden from view but still searchable,
+// Resolution / Forcing / Components / Status / Deleted are real columns, hidden from view but still searchable,
 // so the filter bar above the table can filter on them.
 
 // "Copy datastore path" / "Copy output path" buttons (class exp-copy, path in data-copy).
@@ -27,9 +27,17 @@ document$.subscribe(() => {
   const bar = document.querySelector('.exp-filter');
   if (!tables.length || !bar) return;
 
-  // The filter categories are the dropdowns in the filter bar: each filters, and hides, the column
-  // named in its data-filter. To add a category, add a column and a dropdown to the page.
-  const HIDDEN = [...bar.querySelectorAll('select[data-filter]')].map(s => s.dataset.filter);
+  // The controls in the filter bar define the filters. Each one names the column it filters, which is
+  // then hidden. To add a filter, add a column and a control to the page:
+  //   <select data-filter="Column">                         rows equal to the chosen value ('' for any)
+  //   <input type="checkbox" data-filter="Column" value>    one per value: rows equal to any ticked value
+  //   <input type="checkbox" data-show="Column">            unticked: hides rows with a value in the column
+  const search = bar.querySelector('[data-filter="search"]');
+  const selects = [...bar.querySelectorAll('select[data-filter]')];
+  const ticks = {};
+  for (const el of bar.querySelectorAll('input[type="checkbox"][data-filter]')) (ticks[el.dataset.filter] ||= []).push(el);
+  const shows = [...bar.querySelectorAll('input[type="checkbox"][data-show]')];
+  const HIDDEN = [...selects.map(s => s.dataset.filter), ...Object.keys(ticks), ...shows.map(s => s.dataset.show)];
   const dts = tables.map(table => {
     const heads = [...table.tHead.rows[0].cells].map(th => th.textContent.trim());
     const col = name => heads.findIndex(h => h.startsWith(name));
@@ -49,35 +57,55 @@ document$.subscribe(() => {
   });
 
   const escape = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  // Each dropdown must match its hidden column exactly; the search box matches any column.
+  const ticked = els => els.filter(el => el.checked).map(el => el.value);
+  // The search (a regular expression) for each hidden column; '' matches every row.
+  function patterns() {
+    const p = {};
+    for (const s of selects) p[s.dataset.filter] = s.value ? `^${escape(s.value)}$` : '';
+    for (const [name, els] of Object.entries(ticks)) {
+      const on = ticked(els);
+      // With nothing ticked, (?!) matches no rows.
+      p[name] = on.length === els.length ? '' : on.length ? `^(${on.map(escape).join('|')})$` : '(?!)';
+    }
+    for (const s of shows) p[s.dataset.show] = s.checked ? '' : '^$';
+    return p;
+  }
   function apply() {
+    const p = patterns();
     for (const dt of dts) {
       const heads = dt.columns().header().toArray().map(th => th.textContent.trim());
-      dt.search(bar.querySelector('[data-filter="search"]').value);
+      dt.search(search.value);
       for (const name of HIDDEN) {
         const i = heads.indexOf(name);
-        if (i < 0) continue;  // this table doesn't have the column
-        const v = bar.querySelector(`[data-filter="${name}"]`).value;
-        dt.column(i).search(v ? `^${escape(v)}$` : '', true, false);
+        if (i >= 0) dt.column(i).search(p[name], true, false);  // skip a table without the column
       }
       dt.draw();
     }
   }
-  // Keep the selected filters in the URL (?resolution=25+km&...), so a refresh keeps them
-  // and a filtered view can be shared. The controls have autocomplete="off", so the URL is
-  // the only source of state and the controls always match the table.
-  const controls = [...bar.querySelectorAll('[data-filter]')];
-  const key = el => el.dataset.filter.toLowerCase();
+
+  // Keep the filters in the URL (?resolution=25+km&status=Release,Dev&deleted=show), so a refresh
+  // keeps them and a filtered view can be shared. Filters at their default are left out. The controls
+  // have autocomplete="off", so the URL is the only source of state and they always match the table.
   const params = new URLSearchParams(location.search);
-  for (const el of controls) {
-    const v = params.get(key(el)) || '';
-    const valid = el.tagName !== 'SELECT' || [...el.options].some(o => o.value === v);
-    el.value = valid ? v : '';
+  search.value = params.get('search') || '';
+  for (const s of selects) {
+    const v = params.get(s.dataset.filter.toLowerCase()) || '';
+    s.value = [...s.options].some(o => o.value === v) ? v : '';
   }
+  for (const [name, els] of Object.entries(ticks)) {
+    const v = params.get(name.toLowerCase());
+    if (v !== null) for (const el of els) el.checked = v.split(',').includes(el.value);
+  }
+  for (const s of shows) s.checked = params.get(s.dataset.show.toLowerCase()) === 'show';
+
   bar.addEventListener('input', () => {
     const p = new URLSearchParams(location.search);
-    for (const el of controls) el.value ? p.set(key(el), el.value) : p.delete(key(el));
-    const q = p.toString();
+    const keep = (name, value) => value === null ? p.delete(name.toLowerCase()) : p.set(name.toLowerCase(), value);
+    keep('search', search.value || null);
+    for (const s of selects) keep(s.dataset.filter, s.value || null);
+    for (const [name, els] of Object.entries(ticks)) keep(name, els.every(el => el.checked) ? null : ticked(els).join(','));
+    for (const s of shows) keep(s.dataset.show, s.checked ? 'show' : null);
+    const q = p.toString().replace(/%2C/g, ',');
     history.replaceState(history.state, '', location.pathname + (q ? '?' + q : '') + location.hash);
     apply();
   });

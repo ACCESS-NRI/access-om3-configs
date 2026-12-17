@@ -7,7 +7,8 @@
 # - experiment: MCW_100km_era_iaf-test1-961264ad      # run name, unique in this file
 #   runlog: https://github.com/ACCESS-Community-Hub/access-om3-experiments/tree/MCW_100km_era_iaf-test1-961264ad
 #   evaluation: https://access-om3-paper-1.readthedocs.io/mcw_100km_era_iaf-test1-961264ad-2026.11.000/   # (optional)
-#   status: Release                                    # Release | Dev | Sensitivity | Deleted (output no longer exists)
+#   status: Release                                    # Release | Dev | Sensitivity
+#   deleted: true                                      # (optional) only if the output no longer exists
 #   nominal_resolution: 100 km                         # 4 km | 8 km | 25 km | 100 km
 #   forcing: ERA-IAF                                   # JRA-IAF | JRA-RYF | ERA-IAF
 #   components: [MOM6, CICE, WW3]                      # any of MOM6, CICE, WW3, WOMBATLite (no duplicates)
@@ -83,7 +84,8 @@
 - experiment: MC_25km_jra_ryf+wombatlite-81ad20e-c4347f5a
   runlog: https://github.com/ACCESS-Community-Hub/access-om3-experiments/tree/MC_25km_jra_ryf%2Bwombatlite-81ad20e-c4347f5a
   evaluation: https://access-om3-paper-1.readthedocs.io/mc_25km_jra_ryfwombatlite-81ad20e-c4347f5a-2026.07.000/
-  status: Deleted
+  status: Dev
+  deleted: true
   nominal_resolution: 25 km
   forcing: JRA-RYF
   components: [MOM6, CICE, WOMBATLite]
@@ -181,7 +183,8 @@
 - experiment: MC_8km_jra_ryf-test2-expt-c349f800
   runlog: https://github.com/ACCESS-Community-Hub/access-om3-experiments/tree/MC_8km_jra_ryf-test2-expt-c349f800
   evaluation: https://access-om3-paper-1.readthedocs.io/mc_8km_jra_ryf-test2-expt-c349f800-2026.11.000/
-  status: Deleted
+  status: Dev
+  deleted: true
   nominal_resolution: 8 km
   forcing: JRA-RYF
   components: [MOM6, CICE]
@@ -251,7 +254,8 @@
 - experiment: MC_25km_jra_iaf-1.0-beta-gm1-d968c801
   runlog: https://github.com/ACCESS-Community-Hub/access-om3-experiments/tree/MC_25km_jra_iaf-1.0-beta-gm1-d968c801
   evaluation: https://access-om3-paper-1.readthedocs.io/mc_25km_jra_iaf-1.0-beta-gm1-d968c801-2026.07.000/
-  status: Deleted
+  status: Sensitivity
+  deleted: true
   nominal_resolution: 25 km
   forcing: JRA-IAF
   components: [MOM6, CICE]
@@ -265,7 +269,8 @@
 - experiment: MC_25km_jra_iaf-1.0-beta-gm2-5dc49da6
   runlog: https://github.com/ACCESS-Community-Hub/access-om3-experiments/tree/MC_25km_jra_iaf-1.0-beta-gm2-5dc49da6
   evaluation: https://access-om3-paper-1.readthedocs.io/mc_25km_jra_iaf-1.0-beta-gm2-5dc49da6-2026.07.000/
-  status: Deleted
+  status: Sensitivity
+  deleted: true
   nominal_resolution: 25 km
   forcing: JRA-IAF
   components: [MOM6, CICE]
@@ -279,7 +284,8 @@
 - experiment: MC_25km_jra_iaf-1.0-beta-gm3-da330542
   runlog: https://github.com/ACCESS-Community-Hub/access-om3-experiments/tree/MC_25km_jra_iaf-1.0-beta-gm3-da330542
   evaluation: https://access-om3-paper-1.readthedocs.io/mc_25km_jra_iaf-1.0-beta-gm3-da330542-2026.07.000/
-  status: Deleted
+  status: Sensitivity
+  deleted: true
   nominal_resolution: 25 km
   forcing: JRA-IAF
   components: [MOM6, CICE]
@@ -293,7 +299,8 @@
 - experiment: MC_25km_jra_iaf-1.0-beta-gm4-9fd08880
   runlog: https://github.com/ACCESS-Community-Hub/access-om3-experiments/tree/MC_25km_jra_iaf-1.0-beta-gm4-9fd08880
   evaluation: https://access-om3-paper-1.readthedocs.io/mc_25km_jra_iaf-1.0-beta-gm4-9fd08880-2026.07.000/
-  status: Deleted
+  status: Sensitivity
+  deleted: true
   nominal_resolution: 25 km
   forcing: JRA-IAF
   components: [MOM6, CICE]
@@ -307,7 +314,8 @@
 - experiment: MC_25km_jra_iaf-1.0-beta-gm5-9b5dbfa9
   runlog: https://github.com/ACCESS-Community-Hub/access-om3-experiments/tree/MC_25km_jra_iaf-1.0-beta-gm5-9b5dbfa9
   evaluation: https://access-om3-paper-1.readthedocs.io/mc_25km_jra_iaf-1.0-beta-gm5-9b5dbfa9-2026.07.000/
-  status: Deleted
+  status: Sensitivity
+  deleted: true
   nominal_resolution: 25 km
   forcing: JRA-IAF
   components: [MOM6, CICE]

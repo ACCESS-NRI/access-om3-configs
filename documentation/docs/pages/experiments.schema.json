@@ -26,8 +26,12 @@
         "$ref": "#/$defs/url"
       },
       "status": {
-        "description": "Release: control experiment for a released configuration, as named in the release announcement. Dev: other control experiments. Sensitivity: tests specific parameter choices. Deleted: the output has been deleted.",
-        "enum": ["Release", "Dev", "Sensitivity", "Deleted"]
+        "description": "Release: control experiment for a released configuration, as named in the release announcement. Dev: other control experiments. Sensitivity: tests specific parameter choices.",
+        "enum": ["Release", "Dev", "Sensitivity"]
+      },
+      "deleted": {
+        "description": "true if the output no longer exists. Defaults to false.",
+        "type": "boolean"
       },
       "nominal_resolution": {
         "description": "Same name and format as metadata.yaml (ACCESS-NRI experiment-metadata schema).",

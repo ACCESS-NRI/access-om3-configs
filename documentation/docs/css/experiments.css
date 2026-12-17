@@ -19,6 +19,8 @@ body:has(.exp-table) .md-sidebar { width: 8rem; }
   border: .05rem solid var(--md-default-fg-color--lightest); border-radius: .2rem;
 }
 .md-typeset .exp-filter label { display: flex; gap: .4rem; align-items: center; font-weight: 700; }
+.md-typeset .exp-filter .exp-ticks { display: flex; flex-wrap: wrap; gap: .2rem .7rem; align-items: center; font-weight: 700; }
+.md-typeset .exp-filter .exp-ticks label { font-weight: 400; }
 .md-typeset .exp-filter input, .md-typeset .exp-filter select {
   font: inherit; font-weight: 400; color: var(--md-default-fg-color); background: var(--md-default-bg-color);
   border: .05rem solid var(--md-default-fg-color--light); border-radius: .1rem; padding: .15em .4em;
