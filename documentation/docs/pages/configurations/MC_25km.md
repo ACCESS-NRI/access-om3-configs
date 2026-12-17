@@ -119,7 +119,7 @@ $$
 K_{MEKE} = C_{K}\, U_{e}\, L_{mix},
 $$
 
-with $C_{K}$ = `MEKE_KHCOEFF` = 1.0 (default). In MOM6 [thickness diffusion](https://mom6.readthedocs.io/en/main/api/generated/modules/mom_thickness_diffuse.html), the surface `GM` thickness diffusivity used here is
+with $C_{K}$ = `MEKE_KHCOEFF` = 1.0 (default). In MOM6 [thickness diffusion](https://mom6.readthedocs.io/en/main/api/generated/modules/mom_thickness_diffuse.html), the surface `GM` thickness diffusivity can be written schematically as
 
 $$
 \kappa_{GM} = F \, \gamma_{th}\, K_{MEKE},
@@ -136,7 +136,7 @@ This configuration uses `MEKE` (`USE_MEKE = True`) to provide the `GM` diffusivi
 - `MEKE_GMCOEFF = 1.0` passes all of the potential energy released by thickness diffusion to `MEKE` as an energy source.
 - `MEKE_BGSRC = 1.0E-13` [$W/kg$] adds a small background energy source, which prevents `MEKE` from collapsing towards zero in quiescent regions.
 - `MEKE_KHTH_FAC = 0.3` and `MEKE_KHTR_FAC = 0.3` set the fraction of $K_{MEKE}$ passed to the thickness diffusivity and to the along-isopycnal tracer diffusivity, respectively.
-- `KHTH_USE_EBT_STRUCT = True` gives the thickness diffusivity the vertical structure of the equivalent barotropic mode, so it is largest near the surface and decays with depth.
+- `KHTH_USE_EBT_STRUCT = True` gives the thickness diffusivity the vertical structure of the equivalent barotropic mode.
 - `KHTH_MAX_CFL = 0.1` limits the thickness diffusivity so that the local diffusive CFL ratio does not exceed 0.1.
 - `KHTH_USE_FGNV_STREAMFUNCTION = True` solves a 1-D vertical boundary-value problem so that the `GM` streamfunction is smooth in the vertical and vanishes at the surface and bottom [@ferrari2010boundary]. `FGNV_FILTER_SCALE = 0.1` (default 1.0) is the coefficient of the vertical smoothing term in that problem.
 - `MEKE` also contributes a Laplacian viscosity (`MEKE_VISCOSITY_COEFF_KU = 0.6`). With `RES_SCALE_MEKE_VISC = False` (default), this viscosity is not multiplied by the resolution function.
@@ -144,10 +144,10 @@ This configuration uses `MEKE` (`USE_MEKE = True`) to provide the `GM` diffusivi
 `MEKE` makes the `GM` coefficient state-dependent: it is diagnosed from a prognostic eddy energy budget rather than prescribed, which removes the need for a hand-tuned, spatially varying `GM` field. Apart from the CFL limit above, grid resolution enters $\kappa_{GM}$ explicitly only through the resolution function (`RESOLN_SCALED_KHTH = True`),
 
 $$
-F = \frac{1}{1 + \left(L_{d}/\Delta\right)^{n}},
+F = \frac{1}{1 + \left(C_{R} L_{d}/\Delta\right)^{n}},
 $$
 
-where $L_{d}$ is the first baroclinic deformation radius (which uses an equatorial form near the equator, `GILL_EQUATORIAL_LD = True`), $\Delta = \sqrt{\Delta x^{2} + \Delta y^{2}}$ is the grid-cell diagonal and $n$ = `KH_RES_FN_POWER` = 3. $F$ is close to 1 where $\Delta \gg L_{d}$ and the eddies are unresolved, equals 0.5 where $\Delta = L_{d}$, and tends to 0 where $\Delta \ll L_{d}$ and the eddies are resolved. The other factors in $\kappa_{GM}$, the eddy energy $E$, the factor $\gamma_{t}$ and the Rhines and Eady length scales, depend on the model state, which itself changes with resolution; so does $L_{d}$, through the stratification. For a given stratification, only $F$ and the CFL limit decrease monotonically as the grid is refined. The `GM` coefficient is therefore not guaranteed to decrease monotonically as resolution increases at every location.
+where $C_{R}$ = `KH_RES_SCALE_COEF`, $L_{d}$ is the first baroclinic deformation radius (which uses an equatorial form near the equator, `GILL_EQUATORIAL_LD = True`), $\Delta = \sqrt{\Delta x^{2} + \Delta y^{2}}$ is the grid-cell diagonal and $n$ = `KH_RES_FN_POWER` = 3. $F$ is close to 1 where $\Delta \gg C_{R}L_{d}$ and the eddies are unresolved, equals 0.5 where $\Delta = C_{R}L_{d}$, and tends to 0 where $\Delta \ll C_{R}L_{d}$ and the eddies are resolved. The other factors in $\kappa_{GM}$, the eddy energy $E$, the factor $\gamma_{t}$ and the Rhines and Eady length scales, depend on the model state, which itself changes with resolution; so does $L_{d}$, through the stratification. At fixed $L_{d}$ and $C_{R}$, $F$ decreases as the grid is refined. The CFL condition is a numerical upper bound rather than an independently monotonic resolution factor. The full `GM` coefficient is therefore not guaranteed to decrease monotonically as resolution increases at every location.
 
 #### Isopycnal tracer mixing (`Redi`)
 Neutral tracer diffusion is enabled with `USE_NEUTRAL_DIFFUSION = True`, allowing tracers to mix primarily along neutral density surfaces, thus reducing spurious diapycnal mixing in stratified regions. The along-isopycnal tracer diffusivity is the sum of a constant background `KHTR = 50.0` [$m^2/s$], following the [GFDL OM4_05 configuration](https://github.com/NOAA-GFDL/MOM6-examples/blob/3c1de3512e2200bfc10d9e5150715c9df76dbd30/ice_ocean_SIS2/Baltic_OM4_05/MOM_parameter_doc.all#L2419), and the `MEKE` contribution $0.3\,K_{MEKE}$ (`MEKE_KHTR_FAC = 0.3`), capped where the tracer diffusive CFL limit (`MAX_TR_DIFFUSION_CFL = 2.0`) is reached. Unlike the thickness diffusivity, the tracer diffusivity is not multiplied by the resolution function (`RESOLN_SCALED_KHTR = False`, default). `KHTR_SLOPE_CFF = 0.25` is also set, but its slope-dependent (Visbeck-type) term is multiplied by `VISBECK_L_SCALE`$^2$, which is 0 (default), so the term adds nothing to the tracer diffusivity in this configuration. `USE_STORED_SLOPES = True` calculates the isopycnal slopes once and stores them for reuse, which avoids extra equation-of-state calls, and `NDIFF_CONTINUOUS = True` (default) uses a continuous reconstruction of temperature and salinity when locating the neutral surfaces along which diffusion happens.
