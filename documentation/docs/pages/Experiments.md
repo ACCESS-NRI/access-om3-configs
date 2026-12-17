@@ -4,7 +4,7 @@ The below lists key experiments that are being used to improve, evaluate and dri
 
 These experiments use beta releases or development versions of the configurations, so their output is not kept long-term. It may be deleted once newer control experiments are available. Tick "Show deleted" to include experiments whose output has been deleted. Their run logs and evaluations are still available.
 
-Experiments with status "Sensitivity" explore specific parameter choices rather than serving as control experiments. As these are for specific interests, we do not necessarily track the same level of detail for them.
+Experiments of type "Sensitivity" explore specific parameter choices rather than serving as control experiments. As these are for specific interests, we do not necessarily track the same level of detail for them.
 
 This data, and the configurations they are based on, are licensed by 
 [CC-by-4.0](https://creativecommons.org/licenses/by/4.0/) and therefore can be freely shared, 
@@ -30,7 +30,7 @@ Deleted
 
 {%- macro hidden(e) -%}
 {#- These properties are available to be filtered by, but not shown in the table -#}
-{{ e.nominal_resolution }} | {{ e.forcing }} | {{ e.components | join(' + ') }} | {{ e.status }} | {% if e.get('deleted') %}Deleted{% endif %}
+{{ e.nominal_resolution }} | {{ e.forcing }} | {{ e.components | join(' + ') }} | {{ e.type }} | {% if e.get('deleted') %}Deleted{% endif %}
 {%- endmacro %}
 
 {#- Second, figure out which of the resolutions and components to allow filtering by. -#}
@@ -38,8 +38,8 @@ Deleted
 {%- set combos = experiments | map(attribute='components') | map('join', ' + ') | unique | sort -%}
 {#- Resolutions that exist in the YAML, smallest first (values are "<number> km", see experiments.schema.json) -#}
 {%- set resolutions = experiments | map(attribute='nominal_resolution') | map('replace', ' km', '') | map('int') | unique | sort -%}
-{#- Statuses that exist in the YAML -#}
-{%- set statuses = ['Release', 'Dev', 'Sensitivity'] | select('in', experiments | map(attribute='status') | list) | list -%}
+{#- Types that exist in the YAML -#}
+{%- set types = ['Release', 'Dev', 'Sensitivity'] | select('in', experiments | map(attribute='type') | list) | list -%}
 
 {#- Show the filters -#}
 <div class="exp-filter">
@@ -47,14 +47,14 @@ Deleted
 <label>Components <select autocomplete="off" data-filter="Components"><option value="">Any</option>{% for c in combos %}<option>{{ c }}</option>{% endfor %}</select></label>
 <label>Resolution <select autocomplete="off" data-filter="Resolution"><option value="">Any</option>{% for r in resolutions %}<option>{{ r }} km</option>{% endfor %}</select></label>
 <label>Forcing <select autocomplete="off" data-filter="Forcing"><option value="">Any</option><option>JRA-IAF</option><option>JRA-RYF</option><option>ERA-IAF</option></select></label>
-<span class="exp-ticks" role="group" aria-label="Status">Status {% for s in statuses %}<label><input type="checkbox" autocomplete="off" data-filter="Status" value="{{ s }}" checked> {{ s }}</label>{% endfor %}</span>
+<span class="exp-ticks" role="group" aria-label="Type">Type {% for s in types %}<label><input type="checkbox" autocomplete="off" data-filter="Type" value="{{ s }}" checked> {{ s }}</label>{% endfor %}</span>
 <label><input type="checkbox" autocomplete="off" data-show="Deleted"> Show deleted</label>
 </div>
 
 {#- Show the table; rows are built from experiments.yaml -#}
 <div class="exp-table" markdown>
 
-| Experiment | Evaluation | Base Configuration | Date | Description | Model build | Length (years) | ESM Datastore | Resolution | Forcing | Components | Status | Deleted |
+| Experiment | Evaluation | Base Configuration | Date | Description | Model build | Length (years) | ESM Datastore | Resolution | Forcing | Components | Type | Deleted |
 |----|----|----|----|----|----|----|----|----|----|----|----|----|
 {% for e in experiments -%}
 | [{{ e.experiment }}]({{ e.runlog }}) | {% if e.get('evaluation') %}[Evaluation]({{ e.evaluation }}){% endif %} | [{{ e.config.get('branch') or e.config.commit[:7] }}]({{ CONFIG ~ e.config.commit }}) | {{ e.date }} | {{ e.get('description', '') }} | [{{ e.build.name }}]({{ e.build.get('url') or (BUILD ~ e.build.name) }}) | {{ e.years }} | {{ store(e) }} | {{ hidden(e) }} |

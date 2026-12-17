@@ -1,6 +1,6 @@
 // DataTables for the Experiments page (pages/Experiments.md).
 // DataTables has no built-in filter bar, so this wires up our own.
-// Resolution / Forcing / Components / Status / Deleted are real columns, hidden from view but still searchable,
+// Resolution / Forcing / Components / Type / Deleted are real columns, hidden from view but still searchable,
 // so the filter bar above the table can filter on them.
 
 // "Copy datastore path" / "Copy output path" buttons (class exp-copy, path in data-copy).
@@ -83,7 +83,7 @@ document$.subscribe(() => {
     }
   }
 
-  // Keep the filters in the URL (?resolution=25+km&status=Release,Dev&deleted=show), so a refresh
+  // Keep the filters in the URL (?resolution=25+km&type=Release,Dev&deleted=show), so a refresh
   // keeps them and a filtered view can be shared. Filters at their default are left out. The controls
   // have autocomplete="off", so the URL is the only source of state and they always match the table.
   const params = new URLSearchParams(location.search);

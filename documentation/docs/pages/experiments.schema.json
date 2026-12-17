@@ -8,7 +8,7 @@
     "type": "object",
     "additionalProperties": false,
     "required": [
-      "experiment", "runlog", "status", "nominal_resolution", "forcing",
+      "experiment", "runlog", "type", "nominal_resolution", "forcing",
       "components", "config", "build", "date", "years"
     ],
     "properties": {
@@ -25,7 +25,7 @@
         "description": "URL of the evaluation page.",
         "$ref": "#/$defs/url"
       },
-      "status": {
+      "type": {
         "description": "Release: control experiment for a released configuration, as named in the release announcement. Dev: other control experiments. Sensitivity: tests specific parameter choices.",
         "enum": ["Release", "Dev", "Sensitivity"]
       },
