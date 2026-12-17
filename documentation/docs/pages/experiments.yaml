@@ -218,8 +218,8 @@
   components: [MOM6, CICE, WOMBATLite]
   config: {branch: dev-MC_25km_jra_iaf+wombatlite, commit: 73f3acc2dbb30ed53c8214312cff4c3df60600a1}
   build: {name: "access-om3/pr264-25", url: "https://github.com/ACCESS-NRI/ACCESS-OM3/pull/264#issuecomment-6058404118"}
-  date: 2026-11-13
-  years: "underway (1958 - )"
+  date: 2026-12-12
+  years: 66 years (1958-2023)
   description: "Same as `MC_25km_jra_iaf+wombatlite-test5.1-8f50b769`, but using ERA5 forcing (see [#1534](https://github.com/ACCESS-NRI/access-om3-configs/issues/1534#issuecomment-6619310264)). Executable gives bitwise identical results to 2026.05.004,  with optimisation."
   datastore: /g/data/ik11/outputs/access-om3-025/MC_25km_era_iaf+wombatlite-test5.1-era-b3d64e3d/datastore.json
 
