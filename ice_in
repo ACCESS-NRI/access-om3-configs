@@ -15,7 +15,7 @@
   npt = 35040
   pointer_file = './rpointer.ice'
   print_global = .false.
-  ndtd = 4
+  ndtd = 3
 /
 &grid_nml
   grid_atm = "A"
@@ -60,9 +60,12 @@
 &snow_nml
 /
 &forcing_nml
-  ice_ref_salinity = 5.0d0
+  calc_dragio = .true.
   highfreq = .true.
+  ice_ref_salinity = 5.0d0
+  iceruf_ocn = 0.0087
   tfrz_option = "linear_salt"
+  thickness_ocn_layer1 = 1.08
   update_ocn_f = .true.
   ustar_min = 0.0005
 /
