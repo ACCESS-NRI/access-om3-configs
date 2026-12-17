@@ -55,7 +55,7 @@ Use this checklist whilst developing your configuration to make sure you include
 6. Input netcdf files will need to be shared and include metadata that inform of date and commands used to create the file.
 7. Scripts and notebooks used to create the input files need to be available in a public GitHub repository.
 8. Your configuration is shared on GitHub on a branch located within a fork of `access-om3-configs` and has a shared git history with another `access-om3-configs` configuration.
-9. Check that your branch name follows the `access-om3-configs` [branch naming convention](https://access-om3-configs.access-hive.org.au/#access-om3-configs-overview) (see under the `repository-structure` heading. For regional models this should start with `dev-rM` and when specifying the resolution also add a 3-5 letter description of the location. For example: 'dev-rM-tas5km`. 
+9. Check that your branch name follows the `access-om3-configs` [branch naming convention](/#access-om3-configs-overview) (see under the `repository-structure` heading. For regional models this should start with `dev-rM` and when specifying the resolution also add a 3-5 letter description of the location. For example: 'dev-rM-tas5km`. 
 10. Get in touch with the @ACCESS-NRI/ocean team and ask us to create a branch for you on `access-om3-configs` of the same name and origin such that a pull request can be created.
 
 #### Guidelines for what is needed to be a `dev-*` branch

@@ -62,7 +62,7 @@ For regional configurations, a short word describing the location of the domain 
    
 Additional configuration information, like if the configuration includes biogeochemistry, is appended to the name as a modifier, e.g.
 
-- `+wombatlite` if the configuration uses [WOMBATlite](https://wombat-docs.rtfd.io/) biogeochemistry
+- `+wombatlite` if the configuration uses [WOMBATlite](https://wombat-docs.readthedocs.io/stable/) biogeochemistry
 
 Currently the following released configurations are available:
 
@@ -95,7 +95,7 @@ Currently the following development configurations are available:
 Regional configurations:
 
  - [`dev-MC_panan4km_jra_ryf`](https://github.com/ACCESS-NRI/access-om3-configs/tree/dev-MC_panan4km_jra_ryf);
- - [`dev-MC_panan4km_jra_ryf+isf`](https://github.com/ACCESS-NRI/access-om3-configs/tree/dev-MC_panan4km_jra_ryf+isf).
+ - [`dev-MC_panan4km_jra_iaf+isf`](https://github.com/ACCESS-NRI/access-om3-configs/tree/dev-MC_panan4km_jra_iaf+isf).
  
 **MOM6-CICE6-WW3-DATM-DROF configurations**
 

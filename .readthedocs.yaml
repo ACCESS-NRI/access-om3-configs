@@ -13,7 +13,7 @@ build:
     post_checkout:
       # Cancel pull request builds which don't change the documentation
       - |
-        if [ "$READTHEDOCS_VERSION_TYPE" = "external" ] && git diff --quiet origin/main -- documentation/ .readthedocs.yaml; then
+        if [ "$READTHEDOCS_VERSION_TYPE" = "external" ] && git diff --quiet origin/main -- documentation/ .readthedocs.yaml .github/workflows/check_links.yml; then
           exit 183;
         fi
 
