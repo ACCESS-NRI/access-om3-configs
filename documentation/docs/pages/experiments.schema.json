@@ -8,7 +8,7 @@
     "type": "object",
     "additionalProperties": false,
     "required": [
-      "experiment", "runlog", "group", "nominal_resolution", "forcing",
+      "experiment", "runlog", "group", "status", "nominal_resolution", "forcing",
       "components", "config", "build", "date", "years"
     ],
     "properties": {
@@ -28,6 +28,10 @@
       "group": {
         "description": "Which table the run appears in.",
         "enum": ["control", "community"]
+      },
+      "status": {
+        "description": "Release: control experiment for a released configuration, as named in the release announcement. Dev: other control experiments. Sensitivity: tests specific parameter choices. Deleted: the output has been deleted.",
+        "enum": ["Release", "Dev", "Sensitivity", "Deleted"]
       },
       "nominal_resolution": {
         "description": "Same name and format as metadata.yaml (ACCESS-NRI experiment-metadata schema).",

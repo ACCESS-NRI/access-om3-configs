@@ -17,8 +17,10 @@ distributed and modified. Users of ACCESS-NRI models, data, tools or expert supp
 
 {#- First, define two macros for re-usable functionality for each table row. -#}
 {%- macro store(e) -%}
-{#- Buttons that copy the datastore path and the experiment's output folder (blank if not given) -#}
-{%- if e.get('datastore') -%}
+{#- Buttons that copy the datastore path and the experiment's output folder (blank if not given, "Deleted" if the output is gone) -#}
+{%- if e.status == 'Deleted' -%}
+Deleted
+{%- elif e.get('datastore') -%}
 {%- set folder = e.datastore.rsplit('/', 1)[0] ~ '/' -%}
 <button type="button" class="exp-copy" data-copy="{{ e.datastore }}" title="{{ e.datastore }}">Copy datastore path</button> <button type="button" class="exp-copy" data-copy="{{ folder }}" title="{{ folder }}">Copy output path</button>
 {%- endif -%}
@@ -26,7 +28,7 @@ distributed and modified. Users of ACCESS-NRI models, data, tools or expert supp
 
 {%- macro hidden(e) -%}
 {#- These properties are available to be filtered by, but not shown in the table -#}
-{{ e.nominal_resolution }} | {{ e.forcing }} | {{ e.components | join(' + ') }}
+{{ e.nominal_resolution }} | {{ e.forcing }} | {{ e.components | join(' + ') }} | {{ e.status }}
 {%- endmacro %}
 
 {#- Second, figure out which of the resolutions and components to allow filtering by. -#}
@@ -34,6 +36,8 @@ distributed and modified. Users of ACCESS-NRI models, data, tools or expert supp
 {%- set combos = experiments | map(attribute='components') | map('join', ' + ') | unique | sort -%}
 {#- Resolutions that exist in the YAML, smallest first (values are "<number> km", see experiments.schema.json) -#}
 {%- set resolutions = experiments | map(attribute='nominal_resolution') | map('replace', ' km', '') | map('int') | unique | sort -%}
+{#- Statuses that exist in the YAML -#}
+{%- set statuses = ['Release', 'Dev', 'Sensitivity', 'Deleted'] | select('in', experiments | map(attribute='status') | list) | list -%}
 
 {#- Show the filters -#}
 <div class="exp-filter">
@@ -41,13 +45,14 @@ distributed and modified. Users of ACCESS-NRI models, data, tools or expert supp
 <label>Components <select autocomplete="off" data-filter="Components"><option value="">Any</option>{% for c in combos %}<option>{{ c }}</option>{% endfor %}</select></label>
 <label>Resolution <select autocomplete="off" data-filter="Resolution"><option value="">Any</option>{% for r in resolutions %}<option>{{ r }} km</option>{% endfor %}</select></label>
 <label>Forcing <select autocomplete="off" data-filter="Forcing"><option value="">Any</option><option>JRA-IAF</option><option>JRA-RYF</option><option>ERA-IAF</option></select></label>
+<label>Status <select autocomplete="off" data-filter="Status"><option value="">Any</option>{% for s in statuses %}<option>{{ s }}</option>{% endfor %}</select></label>
 </div>
 
 {#- Show the table; rows are built from experiments.yaml -#}
 <div class="exp-table" markdown>
 
-| Experiment | Evaluation | Base Configuration | Date | Description | Model build | Length (years) | ESM Datastore | Resolution | Forcing | Components |
-|----|----|----|----|----|----|----|----|----|----|----|
+| Experiment | Evaluation | Base Configuration | Date | Description | Model build | Length (years) | ESM Datastore | Resolution | Forcing | Components | Status |
+|----|----|----|----|----|----|----|----|----|----|----|----|
 {% for e in experiments if e.group == 'control' -%}
 | [{{ e.experiment }}]({{ e.runlog }}) | {% if e.get('evaluation') %}[Evaluation]({{ e.evaluation }}){% endif %} | [{{ e.config.get('branch') or e.config.commit[:7] }}]({{ CONFIG ~ e.config.commit }}) | {{ e.date }} | {{ e.get('description', '') }} | [{{ e.build.name }}]({{ e.build.get('url') or (BUILD ~ e.build.name) }}) | {{ e.years }} | {{ store(e) }} | {{ hidden(e) }} |
 {% endfor %}
@@ -60,8 +65,8 @@ The following are additional sensitivity-test experiments, exploring specific pa
 
 <div class="exp-table" markdown>
 
-| Experiment | Evaluation | Base Configuration | Date | Model build | Length (years) | ESM Datastore | Resolution | Forcing | Components |
-|----|----|----|----|----|----|----|----|----|----|
+| Experiment | Evaluation | Base Configuration | Date | Model build | Length (years) | ESM Datastore | Resolution | Forcing | Components | Status |
+|----|----|----|----|----|----|----|----|----|----|----|
 {% for e in experiments if e.group == 'community' -%}
 | [{{ e.experiment }}]({{ e.runlog }}) | {% if e.get('evaluation') %}[Evaluation]({{ e.evaluation }}){% endif %} | [{{ e.config.get('branch') or e.config.commit[:7] }}]({{ CONFIG ~ e.config.commit }}) | {{ e.date }} | [{{ e.build.name }}]({{ e.build.get('url') or (BUILD ~ e.build.name) }}) | {{ e.years }} | {{ store(e) }} | {{ hidden(e) }} |
 {% endfor %}

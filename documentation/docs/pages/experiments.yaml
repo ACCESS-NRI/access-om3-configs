@@ -8,6 +8,7 @@
 #   runlog: https://github.com/ACCESS-Community-Hub/access-om3-experiments/tree/MCW_100km_era_iaf-test1-961264ad
 #   evaluation: https://access-om3-paper-1.readthedocs.io/mcw_100km_era_iaf-test1-961264ad-2026.11.000/   # (optional)
 #   group: control                                     # control | community
+#   status: Release                                    # Release | Dev | Sensitivity | Deleted (output no longer exists)
 #   nominal_resolution: 100 km                         # 4 km | 8 km | 25 km | 100 km
 #   forcing: ERA-IAF                                   # JRA-IAF | JRA-RYF | ERA-IAF
 #   components: [MOM6, CICE, WW3]                      # any of MOM6, CICE, WW3, WOMBATLite (no duplicates)
@@ -28,6 +29,7 @@
   runlog: https://github.com/ACCESS-Community-Hub/access-om3-experiments/tree/MC_25km_jra_ryf-1.0-beta-cdfb3543
   evaluation: https://access-om3-paper-1.readthedocs.io/mc_25km_jra_ryf-1.0-beta-cdfb3543-2026.07.000/
   group: control
+  status: Release
   nominal_resolution: 25 km
   forcing: JRA-RYF
   components: [MOM6, CICE]
@@ -42,6 +44,7 @@
   runlog: https://github.com/ACCESS-Community-Hub/access-om3-experiments/tree/25km-iaf-test-for-AK-expt-7df5ef4c
   evaluation: https://access-om3-paper-1.readthedocs.io/mc_25km-iaf-test-for-ak-expt-7df5ef4c-2026.07.000/
   group: control
+  status: Dev
   nominal_resolution: 25 km
   forcing: JRA-IAF
   components: [MOM6, CICE]
@@ -56,6 +59,7 @@
   runlog: https://github.com/ACCESS-Community-Hub/access-om3-experiments/tree/MC_25km_jra_iaf-1.0-beta-5165c0f8
   evaluation: https://access-om3-paper-1.readthedocs.io/mc_25km_jra_iaf-1.0-beta-5165c0f8-2026.07.000/
   group: control
+  status: Release
   nominal_resolution: 25 km
   forcing: JRA-IAF
   components: [MOM6, CICE]
@@ -70,6 +74,7 @@
   runlog: https://github.com/ACCESS-Community-Hub/access-om3-experiments/tree/MC_100km_jra_ryf%2Bwombatlite-1e74abf-11f9df5c
   evaluation: https://access-om3-paper-1.readthedocs.io/mc_100km_jra_ryfwombatlite-1e74abf-11f9df5c-2026.07.000/
   group: control
+  status: Dev
   nominal_resolution: 100 km
   forcing: JRA-RYF
   components: [MOM6, CICE, WOMBATLite]
@@ -84,6 +89,7 @@
   runlog: https://github.com/ACCESS-Community-Hub/access-om3-experiments/tree/MC_25km_jra_ryf%2Bwombatlite-81ad20e-c4347f5a
   evaluation: https://access-om3-paper-1.readthedocs.io/mc_25km_jra_ryfwombatlite-81ad20e-c4347f5a-2026.07.000/
   group: control
+  status: Deleted
   nominal_resolution: 25 km
   forcing: JRA-RYF
   components: [MOM6, CICE, WOMBATLite]
@@ -98,6 +104,7 @@
   runlog: https://github.com/ACCESS-Community-Hub/access-om3-experiments/tree/MC_25km_jra_iaf%2Bwombatlite-test3v2-00532b88
   evaluation: https://access-om3-paper-1.readthedocs.io/mc_25km_jra_iafwombatlite-test3v2-00532b88-2026.07.000/
   group: control
+  status: Dev
   nominal_resolution: 25 km
   forcing: JRA-IAF
   components: [MOM6, CICE, WOMBATLite]
@@ -112,6 +119,7 @@
   runlog: https://github.com/ACCESS-Community-Hub/access-om3-experiments/tree/MC_25km_jra_iaf%2Bwombatlite-test4-d28e0359
   evaluation: https://access-om3-paper-1.readthedocs.io/mc_25km_jra_iafwombatlite-test4-d28e0359-2026.11.000/
   group: control
+  status: Release
   nominal_resolution: 25 km
   forcing: JRA-IAF
   components: [MOM6, CICE, WOMBATLite]
@@ -126,6 +134,7 @@
   runlog: https://github.com/ACCESS-Community-Hub/access-om3-experiments/tree/MC-25km_jra_ryf%2Bwombatlite-test3-f4d79e82
   evaluation: https://access-om3-paper-1.readthedocs.io/mc_25km_jra_ryfwombatlite-test3-f4d79e82-2026.07.000/
   group: control
+  status: Release
   nominal_resolution: 25 km
   forcing: JRA-RYF
   components: [MOM6, CICE, WOMBATLite]
@@ -140,6 +149,7 @@
   runlog: https://github.com/ACCESS-Community-Hub/access-om3-experiments/tree/MCW_100km_era_iaf-test1-961264ad
   evaluation: https://access-om3-paper-1.readthedocs.io/mcw_100km_era_iaf-test1-961264ad-2026.11.000/
   group: control
+  status: Release
   nominal_resolution: 100 km
   forcing: ERA-IAF
   components: [MOM6, CICE, WW3]
@@ -154,6 +164,7 @@
   runlog: https://github.com/ACCESS-Community-Hub/access-om3-experiments/tree/MC_100km_jra_iaf%2Bwombatlite-test1-e1de2a94
   evaluation: https://access-om3-paper-1.readthedocs.io/mc_100km_jra_iafwombatlite-test1-e1de2a94-2026.11.002/
   group: control
+  status: Dev
   nominal_resolution: 100 km
   forcing: JRA-IAF
   components: [MOM6, CICE, WOMBATLite]
@@ -168,6 +179,7 @@
   runlog: https://github.com/ACCESS-Community-Hub/access-om3-experiments/tree/OM3_MC_25km_jra_iaf_cycle2_control-expt-74114deb
   evaluation: https://access-om3-paper-1.readthedocs.io/om3_mc_25km_jra_iaf_cycle2_control-expt-74114deb-2026.11.000/
   group: control
+  status: Dev
   nominal_resolution: 25 km
   forcing: JRA-IAF
   components: [MOM6, CICE, WOMBATLite]
@@ -182,6 +194,7 @@
   runlog: https://github.com/ACCESS-Community-Hub/access-om3-experiments/tree/MC_8km_jra_ryf-test2-expt-c349f800
   evaluation: https://access-om3-paper-1.readthedocs.io/mc_8km_jra_ryf-test2-expt-c349f800-2026.11.000/
   group: control
+  status: Deleted
   nominal_resolution: 8 km
   forcing: JRA-RYF
   components: [MOM6, CICE]
@@ -196,6 +209,7 @@
   runlog: https://github.com/ACCESS-Community-Hub/access-om3-experiments/tree/MC_25km_jra_iaf+wombatlite-test5.1-8f50b769
   evaluation: https://access-om3-paper-1.readthedocs.io/mc_25km_jra_iafwombatlite-test5.1-8f50b769-2026.11.001/
   group: control
+  status: Dev
   nominal_resolution: 25 km
   forcing: JRA-IAF
   components: [MOM6, CICE, WOMBATLite]
@@ -210,6 +224,7 @@
   runlog: https://github.com/ACCESS-Community-Hub/access-om3-experiments/tree/MC_25km_era_iaf+wombatlite-test5.1-era-b3d64e3d
   evaluation: https://access-om3-paper-1.readthedocs.io/mc_25km_era_iafwombatlite-test5.1-era-b3d64e3d-2026.11.000/
   group: control
+  status: Dev
   nominal_resolution: 25 km
   forcing: ERA-IAF
   components: [MOM6, CICE, WOMBATLite]
@@ -224,6 +239,7 @@
   runlog: https://github.com/ACCESS-Community-Hub/access-om3-experiments/tree/MC_25km_jra_ryf+wombatlite-test5.1-5c6ad028
   evaluation: https://access-om3-paper-1.readthedocs.io/mc_25km_jra_ryfwombatlite-test5.1-5c6ad028-2026.11.001/
   group: control
+  status: Dev
   nominal_resolution: 25 km
   forcing: JRA-RYF
   components: [MOM6, CICE, WOMBATLite]
@@ -238,6 +254,7 @@
   runlog: https://github.com/ACCESS-Community-Hub/access-om3-experiments/tree/MC_25km_jra_iaf%2Bwombatlite-test5.1-HYCOM1-86e0d96f
   evaluation: https://access-om3-paper-1.readthedocs.io/mc_25km_jra_iafwombatlite-test5.1-hycom1-86e0d96f-2026.12.000/
   group: control
+  status: Sensitivity
   nominal_resolution: 25 km
   forcing: JRA-IAF
   components: [MOM6, CICE, WOMBATLite]
@@ -252,6 +269,7 @@
   runlog: https://github.com/ACCESS-Community-Hub/access-om3-experiments/tree/MC_25km_jra_iaf-1.0-beta-gm1-d968c801
   evaluation: https://access-om3-paper-1.readthedocs.io/mc_25km_jra_iaf-1.0-beta-gm1-d968c801-2026.07.000/
   group: community
+  status: Deleted
   nominal_resolution: 25 km
   forcing: JRA-IAF
   components: [MOM6, CICE]
@@ -265,6 +283,7 @@
   runlog: https://github.com/ACCESS-Community-Hub/access-om3-experiments/tree/MC_25km_jra_iaf-1.0-beta-gm2-5dc49da6
   evaluation: https://access-om3-paper-1.readthedocs.io/mc_25km_jra_iaf-1.0-beta-gm2-5dc49da6-2026.07.000/
   group: community
+  status: Deleted
   nominal_resolution: 25 km
   forcing: JRA-IAF
   components: [MOM6, CICE]
@@ -278,6 +297,7 @@
   runlog: https://github.com/ACCESS-Community-Hub/access-om3-experiments/tree/MC_25km_jra_iaf-1.0-beta-gm3-da330542
   evaluation: https://access-om3-paper-1.readthedocs.io/mc_25km_jra_iaf-1.0-beta-gm3-da330542-2026.07.000/
   group: community
+  status: Deleted
   nominal_resolution: 25 km
   forcing: JRA-IAF
   components: [MOM6, CICE]
@@ -291,6 +311,7 @@
   runlog: https://github.com/ACCESS-Community-Hub/access-om3-experiments/tree/MC_25km_jra_iaf-1.0-beta-gm4-9fd08880
   evaluation: https://access-om3-paper-1.readthedocs.io/mc_25km_jra_iaf-1.0-beta-gm4-9fd08880-2026.07.000/
   group: community
+  status: Deleted
   nominal_resolution: 25 km
   forcing: JRA-IAF
   components: [MOM6, CICE]
@@ -304,6 +325,7 @@
   runlog: https://github.com/ACCESS-Community-Hub/access-om3-experiments/tree/MC_25km_jra_iaf-1.0-beta-gm5-9b5dbfa9
   evaluation: https://access-om3-paper-1.readthedocs.io/mc_25km_jra_iaf-1.0-beta-gm5-9b5dbfa9-2026.07.000/
   group: community
+  status: Deleted
   nominal_resolution: 25 km
   forcing: JRA-IAF
   components: [MOM6, CICE]
@@ -317,6 +339,7 @@
   runlog: https://github.com/ACCESS-Community-Hub/access-om3-experiments/tree/MC_25km_jra_iaf%2Bwombatlite_bs1-mpudig-backscat1-4c21c151
   evaluation: https://access-om3-paper-1.readthedocs.io/mc_25km_jra_iafwombatlite_bs1-mpudig-backscat1-4c21c151-2026.07.000/
   group: community
+  status: Sensitivity
   nominal_resolution: 25 km
   forcing: JRA-IAF
   components: [MOM6, CICE, WOMBATLite]
@@ -330,6 +353,7 @@
   runlog: https://github.com/ACCESS-Community-Hub/access-om3-experiments/tree/MC_25km_jra_iaf%2Bwombatlite_bs2-mpudig-backscat2-0578cc3
   evaluation: https://access-om3-paper-1.readthedocs.io/mc_25km_jra_iafwombatlite_bs2-mpudig-backscat2-0578cc36-2026.07.000/
   group: community
+  status: Sensitivity
   nominal_resolution: 25 km
   forcing: JRA-IAF
   components: [MOM6, CICE, WOMBATLite]
