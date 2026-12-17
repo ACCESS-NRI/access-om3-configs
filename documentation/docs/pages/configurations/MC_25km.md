@@ -85,7 +85,8 @@ The [Lapacian viscosity](https://mom6.readthedocs.io/en/main/api/generated/modul
 - a grid-dependent background viscosity (`KH_VEL_SCALE = 0.01`)
 - a latitudinally-dependent background viscosity (`KH_SIN_LAT = 2000.0`, `KH_PWR_OF_SINE = 4.0`)
 - No 2-d spatial map of background viscosity is applied (`USE_KH_BG_2D = False`)
-- no dynamic viscosity component (`SMAGORINSKY_KH = False`, `LEITH_KH = False`)
+- no Smagorinsky or Leith Laplacian viscosity (`SMAGORINSKY_KH = False`, `LEITH_KH = False`)
+- a MEKE-derived Laplacian viscosity (`MEKE_VISCOSITY_COEFF_KU = 0.6`), which is not multiplied by the resolution function (`RES_SCALE_MEKE_VISC = False`)
 - reduction scaling in well-resolved regions (`RESOLN_SCALED_KH = True`) 
 - the two coefficient anisotropic viscosity scheme proposed by [@smith2003anisotropic] is not used (`ANISOTROPIC_VISCOSITY = False`)
 
