@@ -126,17 +126,19 @@ $$
 \kappa_{GM} = F \, \gamma_{th}\, K_{MEKE},
 $$
 
-where $\gamma_{th}$ = `MEKE_KHTH_FAC` = 0.3 and $F$ is the resolution function described below. The background thickness diffusivity parameter `KHTH` is 0 (default), so all of the thickness diffusivity comes from `MEKE`. $\kappa_{GM}$ is then limited by a CFL condition and given a vertical structure (see below). Where the parameterised eddy energy is large, `GM` diffusivity is large and isopycnals are flattened more strongly; where it is small, `GM` diffusivity is small and the parameterised transport weakens. The potential energy released by the `GM` flattening is in turn the only source of $E$ apart from a small background source (the mean-flow frictional sources, `MEKE_FRCOEFF` and `MEKE_BHFRCOEFF`, are switched off), so the eddy energy and the `GM` transport it drives are linked through one energy budget.
+where $\gamma_{th}$ = `MEKE_KHTH_FAC` = 0.3 and $F$ is the resolution function described below. The background thickness diffusivity parameter `KHTH` is 0 (default), so all of the thickness diffusivity comes from `MEKE`. $\kappa_{GM}$ is then limited by a CFL condition and given a vertical structure (see below). Where the parameterised eddy energy is large, `GM` diffusivity is large and isopycnals are flattened more strongly; where it is small, `GM` diffusivity is small and the parameterised transport weakens. The GM energy source is coupled back into the eddy-energy budget, while the mean-flow frictional sources, `MEKE_FRCOEFF` and `MEKE_BHFRCOEFF`, are switched off. The resulting eddy energy and the `GM` transport it drives are linked through one energy budget.
 
 #### Isopycnal thickness diffusion (Gent McWilliams bolus transport)
-In MOM6, `GM` is implemented in a thickness diffusion form. MOM6 adds a diffusive flux of layer thickness to the thickness (i.e., volume per unit area) continuity equation, consistent with the Boussinesq approximation. This thickness-diffusion formulation is mathematically equivalent to the original scheme, which was expressed as an eddy-induced (bolus) velocity that advects tracers and layer thickness [@adcroft2019gfdl].  Thickness diffusion is enabled with `THICKNESSDIFFUSE = True`.
+In MOM6, `GM` is implemented in a thickness diffusion form. MOM6 adds a diffusive flux of layer thickness to the thickness (i.e., volume per unit area) continuity equation, consistent with the Boussinesq approximation. This thickness-diffusion formulation is mathematically equivalent to the original scheme, which was expressed as an eddy-induced (bolus) velocity that advects tracers and layer thickness [@adcroft2019gfdl]. Thickness diffusion is enabled with `THICKNESSDIFFUSE = True` and applied before dynamics with `THICKNESSDIFFUSE_FIRST = True`.
 
 This configuration uses `MEKE` (`USE_MEKE = True`) to provide the `GM` diffusivity:
 
 - With `EKE_SOURCE = "prog"` (default), `MEKE` is evolved prognostically by solving its eddy-energy equation rather than read from a file.
+- `USE_VARIABLE_MIXING = True` enables the variable-mixing coefficients used by the resolution function and MEKE coupling.
 - `MEKE_GMCOEFF = 1.0` passes all of the potential energy released by thickness diffusion to `MEKE` as an energy source.
 - `MEKE_BGSRC = 1.0E-13` [$W/kg$] adds a small background energy source, which prevents `MEKE` from collapsing towards zero in quiescent regions.
 - `MEKE_KHTH_FAC = 0.3` and `MEKE_KHTR_FAC = 0.3` set the fraction of $K_{MEKE}$ passed to the thickness diffusivity and to the along-isopycnal tracer diffusivity, respectively.
+- `MEKE_KHMEKE_FAC = 1.0` maps the MEKE-derived diffusivity back onto the MEKE energy field for its lateral self-diffusion.
 - `KHTH_USE_EBT_STRUCT = True` gives the thickness diffusivity the vertical structure of the equivalent barotropic mode.
 - `KHTH_MAX_CFL = 0.1` limits the thickness diffusivity so that the local diffusive CFL ratio does not exceed 0.1.
 - `KHTH_USE_FGNV_STREAMFUNCTION = True` solves a 1-D vertical boundary-value problem so that the `GM` streamfunction is smooth in the vertical and vanishes at the surface and bottom [@ferrari2010boundary]. `FGNV_FILTER_SCALE = 0.1` (default 1.0) is the coefficient of the vertical smoothing term in that problem.
