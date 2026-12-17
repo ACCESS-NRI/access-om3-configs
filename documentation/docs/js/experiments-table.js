@@ -45,7 +45,7 @@ document$.subscribe(() => {
     return new DataTable(table, {
       paging: false,
       autoWidth: false,
-      order: [[newest, 'desc']],
+      order: newest >= 0 ? [[newest, 'desc']] : [],  // a table without either column keeps its own order
       columnDefs: [
         { targets: HIDDEN.map(col).filter(i => i >= 0), visible: false },
         { targets: [col('Date'), col('Model build')].filter(i => i >= 0), className: 'exp-nowrap' },

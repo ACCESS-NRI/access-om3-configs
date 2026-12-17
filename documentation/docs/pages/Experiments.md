@@ -2,9 +2,13 @@
 
 The below lists key experiments that are being used to improve, evaluate and drive development for OM3. We welcome scientific and technical feedback on these runs. If you would like to get involved in evaluation of these runs, see instructions [here](https://github.com/acCESS-Community-Hub/access-om3-paper-1/) and an overview [here](/contributing/Overview/#help-us-evaluate-and-improve-applications-of-om3). 
 
-These experiments use beta releases or development versions of the configurations, so their output is not kept long-term. It may be deleted once newer control experiments are available. Tick "Show deleted" to include experiments whose output has been deleted. Their run logs and evaluations are still available.
+There are three types of experiment:
 
-Experiments of type "Sensitivity" explore specific parameter choices rather than serving as control experiments. As these are for specific interests, we do not necessarily track the same level of detail for them.
+- **Release**: control experiments for released (beta) configurations.
+- **Dev**: experiments using development versions of the configurations (e.g. feature branches, pre-release builds).
+- **Sensitivity**: experiments that explore specific parameter choices rather than serving as control experiments. Because they serve specific interests, we don't necessarily track them in the same level of detail.
+
+Output is not kept long-term and may be deleted once newer control experiments are available. Tick "Show deleted" to include experiments whose output has been deleted. Their run logs and evaluations are still available.
 
 This data, and the configurations they are based on, are licensed by 
 [CC-by-4.0](https://creativecommons.org/licenses/by/4.0/) and therefore can be freely shared, 
@@ -41,7 +45,8 @@ Deleted
 {#- Types that exist in the YAML -#}
 {%- set types = ['Release', 'Dev', 'Sensitivity'] | select('in', experiments | map(attribute='type') | list) | list -%}
 
-{#- Show the filters -#}
+{#- Show the filters #}
+
 <div class="exp-filter">
 <label>Search <input type="search" autocomplete="off" data-filter="search" placeholder="name, build, description..."></label>
 <label>Components <select autocomplete="off" data-filter="Components"><option value="">Any</option>{% for c in combos %}<option>{{ c }}</option>{% endfor %}</select></label>
@@ -51,7 +56,8 @@ Deleted
 <label><input type="checkbox" autocomplete="off" data-show="Deleted"> Show deleted</label>
 </div>
 
-{#- Show the table; rows are built from experiments.yaml -#}
+{#- Show the table; rows are built from experiments.yaml #}
+
 <div class="exp-table" markdown>
 
 | Experiment | Evaluation | Base Configuration | Date | Description | Model build | Length (years) | ESM Datastore | Resolution | Forcing | Components | Type | Deleted |
