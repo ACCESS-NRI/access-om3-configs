@@ -1,7 +1,7 @@
 // DataTables for the Experiments page (pages/Experiments.md).
-// DataTables has no built-in filter bar shared across tables, so this wires up our own.
-// Resolution / Forcing / Components are real columns, hidden from view but still searchable,
-// so the filter bar above the tables can filter on them.
+// DataTables has no built-in filter bar, so this wires up our own.
+// Resolution / Forcing / Components / Status are real columns, hidden from view but still searchable,
+// so the filter bar above the table can filter on them.
 
 // "Copy datastore path" / "Copy output path" buttons (class exp-copy, path in data-copy).
 // One listener on the document, so it keeps working across Material's instant navigation.

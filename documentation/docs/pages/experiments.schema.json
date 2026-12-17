@@ -2,13 +2,13 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "experiments.schema.json",
   "title": "ACCESS-OM3 experiments list",
-  "description": "Schema for experiments.yaml, which generates the tables on pages/Experiments.md. Checked by .github/workflows/validate-experiments.yml.",
+  "description": "Schema for experiments.yaml, which generates the table on pages/Experiments.md. Checked by .github/workflows/validate-experiments.yml.",
   "type": "array",
   "items": {
     "type": "object",
     "additionalProperties": false,
     "required": [
-      "experiment", "runlog", "group", "status", "nominal_resolution", "forcing",
+      "experiment", "runlog", "status", "nominal_resolution", "forcing",
       "components", "config", "build", "date", "years"
     ],
     "properties": {
@@ -24,10 +24,6 @@
       "evaluation": {
         "description": "URL of the evaluation page.",
         "$ref": "#/$defs/url"
-      },
-      "group": {
-        "description": "Which table the run appears in.",
-        "enum": ["control", "community"]
       },
       "status": {
         "description": "Release: control experiment for a released configuration, as named in the release announcement. Dev: other control experiments. Sensitivity: tests specific parameter choices. Deleted: the output has been deleted.",

@@ -2,7 +2,9 @@
 
 The below lists key experiments that are being used to improve, evaluate and drive development for OM3. We welcome scientific and technical feedback on these runs. If you would like to get involved in evaluation of these runs, see instructions [here](https://github.com/acCESS-Community-Hub/access-om3-paper-1/) and an overview [here](/contributing/Overview/#help-us-evaluate-and-improve-applications-of-om3). 
 
-As these data are from beta releases of configurations, they will not be kept long-term and will be deleted when newer control experiments are completed.
+These experiments use beta releases or development versions of the configurations, so their output is not kept long-term. It may be deleted once newer control experiments are available. Experiments with status "Deleted" stay in the table because their run logs and evaluations are still available.
+
+Experiments with status "Sensitivity" explore specific parameter choices rather than serving as control experiments. As these are for specific interests, we do not necessarily track the same level of detail for them.
 
 This data, and the configurations they are based on, are licensed by 
 [CC-by-4.0](https://creativecommons.org/licenses/by/4.0/) and therefore can be freely shared, 
@@ -53,22 +55,8 @@ Deleted
 
 | Experiment | Evaluation | Base Configuration | Date | Description | Model build | Length (years) | ESM Datastore | Resolution | Forcing | Components | Status |
 |----|----|----|----|----|----|----|----|----|----|----|----|
-{% for e in experiments if e.group == 'control' -%}
+{% for e in experiments -%}
 | [{{ e.experiment }}]({{ e.runlog }}) | {% if e.get('evaluation') %}[Evaluation]({{ e.evaluation }}){% endif %} | [{{ e.config.get('branch') or e.config.commit[:7] }}]({{ CONFIG ~ e.config.commit }}) | {{ e.date }} | {{ e.get('description', '') }} | [{{ e.build.name }}]({{ e.build.get('url') or (BUILD ~ e.build.name) }}) | {{ e.years }} | {{ store(e) }} | {{ hidden(e) }} |
-{% endfor %}
-
-</div>
-
-## Community run sensitivity tests
-
-The following are additional sensitivity-test experiments, exploring specific parameter choices rather than serving as control experiments. As these experiments are for specific interests, we do not necessarily track the same level of detail for these runs.
-
-<div class="exp-table" markdown>
-
-| Experiment | Evaluation | Base Configuration | Date | Model build | Length (years) | ESM Datastore | Resolution | Forcing | Components | Status |
-|----|----|----|----|----|----|----|----|----|----|----|
-{% for e in experiments if e.group == 'community' -%}
-| [{{ e.experiment }}]({{ e.runlog }}) | {% if e.get('evaluation') %}[Evaluation]({{ e.evaluation }}){% endif %} | [{{ e.config.get('branch') or e.config.commit[:7] }}]({{ CONFIG ~ e.config.commit }}) | {{ e.date }} | [{{ e.build.name }}]({{ e.build.get('url') or (BUILD ~ e.build.name) }}) | {{ e.years }} | {{ store(e) }} | {{ hidden(e) }} |
 {% endfor %}
 
 </div>
