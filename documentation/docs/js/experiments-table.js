@@ -27,7 +27,9 @@ document$.subscribe(() => {
   const bar = document.querySelector('.exp-filter');
   if (!tables.length || !bar) return;
 
-  const HIDDEN = ['Resolution', 'Forcing', 'Components'];
+  // The filter categories are the dropdowns in the filter bar: each filters, and hides, the column
+  // named in its data-filter. To add a category, add a column and a dropdown to the page.
+  const HIDDEN = [...bar.querySelectorAll('select[data-filter]')].map(s => s.dataset.filter);
   const dts = tables.map(table => {
     const heads = [...table.tHead.rows[0].cells].map(th => th.textContent.trim());
     const col = name => heads.findIndex(h => h.startsWith(name));
@@ -37,7 +39,7 @@ document$.subscribe(() => {
       autoWidth: false,
       order: [[newest, 'desc']],
       columnDefs: [
-        { targets: HIDDEN.map(col), visible: false },
+        { targets: HIDDEN.map(col).filter(i => i >= 0), visible: false },
         { targets: [col('Date'), col('Model build')].filter(i => i >= 0), className: 'exp-nowrap' },
         { targets: '_all', orderSequence: ['asc', 'desc'] },  // no third 'unsorted' state
       ],
@@ -53,8 +55,10 @@ document$.subscribe(() => {
       const heads = dt.columns().header().toArray().map(th => th.textContent.trim());
       dt.search(bar.querySelector('[data-filter="search"]').value);
       for (const name of HIDDEN) {
+        const i = heads.indexOf(name);
+        if (i < 0) continue;  // this table doesn't have the column
         const v = bar.querySelector(`[data-filter="${name}"]`).value;
-        dt.column(heads.indexOf(name)).search(v ? `^${escape(v)}$` : '', true, false);
+        dt.column(i).search(v ? `^${escape(v)}$` : '', true, false);
       }
       dt.draw();
     }
