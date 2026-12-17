@@ -96,34 +96,61 @@ Baroclinic instability converts available potential energy (APE) stored in slopi
 
 Mesoscale eddies also induce irreversible mixing of tracers but primarily along neutral density surfaces rather than vertically. In ocean models, this effect is represented using an isopycnal diffusion parameterisation, which diffuses tracers along neutral surfaces while minimising spurious diapycnal mixing.
 
-To represent both the quasi-adiabatic flattening of isopycnals and along-isopycnal tracer mixing, the configuration applies a combine GM-Redi mesoscale parameterisation that combines neutral diffusion (`Redi`) [@redi1982oceanic] with the Gent-McWilliams (`GM`) eddy-induced advection scheme [@gent1990isopycnal]. The two components are controlled by corresponding diffusivities,
+To represent both the quasi-adiabatic flattening of isopycnals and along-isopycnal tracer mixing, the configuration uses a GM-Redi mesoscale parameterisation that combines neutral diffusion (`Redi`) [@redi1982oceanic] with the Gent-McWilliams (`GM`) eddy-induced advection scheme [@gent1990isopycnal]. The two components are controlled by corresponding diffusivities,
 
 - thickness diffusivity ($KHTH$ in MOM6)
 - isopycnal tracer diffusivity ($KHTR$ in MOM6)
 
-In MOM5, these coefficients were prescribed rather than diagnosed dynamically from the evolving mesoscale eddy field. MOM6 additionally offers the Mesoscale Eddy Kinetic Energy (`MEKE`) scheme which provides a flow-dependent, scale-aware `GM` diffusivity (documentation [here](https://mom6.readthedocs.io/en/main/api/generated/modules/mom_meke.html#detamom-meke)). `MEKE` prognostically computes an eddy kinetic energy field $E(x,y,t)$ ($m^2 s^-2$) from which it derives an eddy velocity scale:
+In MOM5, these coefficients were prescribed or diagnosed from the mean flow, rather than from an estimate of the energy of the unresolved eddies. MOM6 additionally offers the Mesoscale Eddy Kinetic Energy (`MEKE`) scheme, which provides a flow-dependent `GM` diffusivity (documentation [here](https://mom6.readthedocs.io/en/main/api/generated/modules/mom_meke.html#detamom-meke)). `MEKE` prognostically computes a depth-averaged eddy kinetic energy per unit mass, $E(x,y,t)$ [$m^2/s^2$], from which it derives an eddy velocity scale
 
 $$
-U_{e}=\sqrt{2E}
+U_{e}=\gamma_{t}\sqrt{2E}.
 $$
 
-and an eddy length scale ($L$) based on a configurable combination of multiple length scales. In [MOM6](https://mom6.readthedocs.io/en/main/api/generated/modules/mom_hor_visc.html), the GM thickness diffusivity is parameterised as,
+Here $\gamma_{t} = \left(1 + c_{t} L_{d}/L_{f}\right)^{-1/8} \le 1$ reduces the velocity scale where bottom drag is strong relative to the column depth, with $c_{t}$ = `MEKE_CT` = 50 (default), $L_{d}$ the first baroclinic deformation radius and $L_{f} = H/C_{d}$ a frictional length scale ($H$ is the ocean depth and $C_{d}$ = `MEKE_CDRAG` = 0.003, which defaults to `CDRAG`). $\gamma_{t}$ is close to 1 in the deep open ocean and smaller on continental shelves. `MEKE` also derives an eddy mixing length $L_{mix}$. In this configuration $L_{mix}$ combines the Rhines scale $L_{R}$ and the Eady scale $L_{E}$ as a harmonic sum (the other available length scales are switched off),
 
 $$
-KHTH = CU_{e}L
+\frac{1}{L_{mix}} = \frac{1}{\alpha_{R} L_{R}} + \frac{1}{\alpha_{E} L_{E}},
 $$
 
-Hence when EKE is large, `GM` diffusivity increases with stronger flattening of isopycnals and similarly when EKE is small, `GM` diffusivity decreases, allowing the parameterised transport to weaken where the diagnosed unresolved eddy activity is smaller. Hence the `GM` flattening of isopycnals becomes energetically consistent and scale-aware, adapting automatically to the local eddy field.
+with `MEKE_ALPHA_RHINES = 0.15` and `MEKE_ALPHA_EADY = 0.15`. The `MEKE` eddy diffusivity is then
+
+$$
+K_{MEKE} = C_{K}\, U_{e}\, L_{mix},
+$$
+
+with $C_{K}$ = `MEKE_KHCOEFF` = 1.0 (default). In MOM6 [thickness diffusion](https://mom6.readthedocs.io/en/main/api/generated/modules/mom_thickness_diffuse.html), the surface `GM` thickness diffusivity used here is
+
+$$
+\kappa_{GM} = F \, \gamma_{th}\, K_{MEKE},
+$$
+
+where $\gamma_{th}$ = `MEKE_KHTH_FAC` = 0.3 and $F$ is the resolution function described below. The background thickness diffusivity parameter `KHTH` is 0 (default), so all of the thickness diffusivity comes from `MEKE`. $\kappa_{GM}$ is then limited by a CFL condition and given a vertical structure (see below). Where the parameterised eddy energy is large, `GM` diffusivity is large and isopycnals are flattened more strongly; where it is small, `GM` diffusivity is small and the parameterised transport weakens. The potential energy released by the `GM` flattening is in turn the only source of $E$ apart from a small background source (the mean-flow frictional sources, `MEKE_FRCOEFF` and `MEKE_BHFRCOEFF`, are switched off), so the eddy energy and the `GM` transport it drives are linked through one energy budget.
 
 #### Isopycnal thickness diffusion (Gent McWilliams bolus transport)
 In MOM6, `GM` is implemented in a thickness diffusion form. MOM6 adds a diffusive flux of layer thickness to the thickness (i.e., volume per unit area) continuity equation, consistent with the Boussinesq approximation. This thickness-diffusion formulation is mathematically equivalent to the original scheme, which was expressed as an eddy-induced (bolus) velocity that advects tracers and layer thickness [@adcroft2019gfdl].  Thickness diffusion is enabled with `THICKNESSDIFFUSE = True`.
 
-This configuration uses `MEKE` (`USE_MEKE = True`) to provide the `GM` diffusivity. With `EKE_SOURCE = "prog"`, MEKE is prognostically evolved by solving its eddy-energy equation rather than reading EKE from a file. `MEKE_BGSRC = 1.0E-13` prevents `EKE` from decaying to zero in very quiet regions. It provides a small background energy source that prevents the prognostic MEKE from collapsing toward zero in quiescent regions. `MEKE_GMCOEFF = 1.0` means the scheme converts eddy potential energy to eddy kinetic energy with 100% efficiency for the `GM` effect. `MEKE_KHTR_FAC = 0.5` and `MEKE_KHTH_FAC = 0.5` scale the MEKE-derived diffusivity when it is mapped to tracer diffusivity and thickness diffusivity, respectively. In practice, `MEKE` supplies the dynamically varying `GM` coefficient that flattens isopycnals and removes APE in a physically informed way. We use `KHTH_USE_FGNV_STREAMFUNCTION = True`, which solves a 1-D boundary-value problem to ensure the `GM` streamfunction is smooth in the vertical and vanishes at the surface and bottom [@ferrari2010boundary]. `FGNV_FILTER_SCALE = 0.1` applies light spatial filtering to reduce noise in the diagnosed streamfunction. We set `RES_SCALE_MEKE_VISC = False`, meaning viscosity is not explicitly scaled by `MEKE`.
+This configuration uses `MEKE` (`USE_MEKE = True`) to provide the `GM` diffusivity:
 
-With `MEKE`, MOM6 becomes explicitly resolution-aware: as horizontal resolution increases and more eddy processes are partially resolved, the diagnosed `GM` coefficient naturally decreases; conversely, `GM` strengthens where eddies remain under-resolved (e.g. high latitudes), reducing the need for prescribed spatially varying `GM` coefficients.
+- With `EKE_SOURCE = "prog"` (default), `MEKE` is evolved prognostically by solving its eddy-energy equation rather than read from a file.
+- `MEKE_GMCOEFF = 1.0` passes all of the potential energy released by thickness diffusion to `MEKE` as an energy source.
+- `MEKE_BGSRC = 1.0E-13` [$W/kg$] adds a small background energy source, which prevents `MEKE` from collapsing towards zero in quiescent regions.
+- `MEKE_KHTH_FAC = 0.3` and `MEKE_KHTR_FAC = 0.3` set the fraction of $K_{MEKE}$ passed to the thickness diffusivity and to the along-isopycnal tracer diffusivity, respectively.
+- `KHTH_USE_EBT_STRUCT = True` gives the thickness diffusivity the vertical structure of the equivalent barotropic mode, so it is largest near the surface and decays with depth.
+- `KHTH_MAX_CFL = 0.1` limits the thickness diffusivity so that the local diffusive CFL ratio does not exceed 0.1.
+- `KHTH_USE_FGNV_STREAMFUNCTION = True` solves a 1-D vertical boundary-value problem so that the `GM` streamfunction is smooth in the vertical and vanishes at the surface and bottom [@ferrari2010boundary]. `FGNV_FILTER_SCALE = 0.1` (default 1.0) is the coefficient of the vertical smoothing term in that problem.
+- `MEKE` also contributes a Laplacian viscosity (`MEKE_VISCOSITY_COEFF_KU = 0.6`). With `RES_SCALE_MEKE_VISC = False` (default), this viscosity is not multiplied by the resolution function.
+
+`MEKE` makes the `GM` coefficient state-dependent: it is diagnosed from a prognostic eddy energy budget rather than prescribed, which removes the need for a hand-tuned, spatially varying `GM` field. Apart from the CFL limit above, grid resolution enters $\kappa_{GM}$ explicitly only through the resolution function (`RESOLN_SCALED_KHTH = True`),
+
+$$
+F = \frac{1}{1 + \left(L_{d}/\Delta\right)^{n}},
+$$
+
+where $L_{d}$ is the first baroclinic deformation radius (which uses an equatorial form near the equator, `GILL_EQUATORIAL_LD = True`), $\Delta = \sqrt{\Delta x^{2} + \Delta y^{2}}$ is the grid-cell diagonal and $n$ = `KH_RES_FN_POWER` = 3. $F$ is close to 1 where $\Delta \gg L_{d}$ and the eddies are unresolved, equals 0.5 where $\Delta = L_{d}$, and tends to 0 where $\Delta \ll L_{d}$ and the eddies are resolved. The other factors in $\kappa_{GM}$, the eddy energy $E$, the factor $\gamma_{t}$ and the Rhines and Eady length scales, depend on the model state, which itself changes with resolution; so does $L_{d}$, through the stratification. For a given stratification, only $F$ and the CFL limit decrease monotonically as the grid is refined. The `GM` coefficient is therefore not guaranteed to decrease monotonically as resolution increases at every location.
 
 #### Isopycnal tracer mixing (`Redi`)
-Neutral tracer diffusion is enabled with `USE_NEUTRAL_DIFFUSION = True`, allowing tracers to mix primarily along neutral density surfaces, thus reducing spurious diapycnal mixing in stratified regions. The along-isopycnal diffusivity is set to `KHTR = 50.0`, following [GFDL OM4_05 configuration](https://github.com/NOAA-GFDL/MOM6-examples/blob/3c1de3512e2200bfc10d9e5150715c9df76dbd30/ice_ocean_SIS2/Baltic_OM4_05/MOM_parameter_doc.all#L2419). We also use `USE_STORED_SLOPES = True` and keep `NDIFF_CONTINUOUS = True` to ensure smooth neutral-direction slopes and numerical stability.
+Neutral tracer diffusion is enabled with `USE_NEUTRAL_DIFFUSION = True`, allowing tracers to mix primarily along neutral density surfaces, thus reducing spurious diapycnal mixing in stratified regions. The along-isopycnal tracer diffusivity is the sum of a constant background `KHTR = 50.0` [$m^2/s$], following the [GFDL OM4_05 configuration](https://github.com/NOAA-GFDL/MOM6-examples/blob/3c1de3512e2200bfc10d9e5150715c9df76dbd30/ice_ocean_SIS2/Baltic_OM4_05/MOM_parameter_doc.all#L2419), and the `MEKE` contribution $0.3\,K_{MEKE}$ (`MEKE_KHTR_FAC = 0.3`), capped where the tracer diffusive CFL limit (`MAX_TR_DIFFUSION_CFL = 2.0`) is reached. Unlike the thickness diffusivity, the tracer diffusivity is not multiplied by the resolution function (`RESOLN_SCALED_KHTR = False`, default). `KHTR_SLOPE_CFF = 0.25` is also set, but its slope-dependent (Visbeck-type) term is multiplied by `VISBECK_L_SCALE`$^2$, which is 0 (default), so the term adds nothing to the tracer diffusivity in this configuration. `USE_STORED_SLOPES = True` calculates the isopycnal slopes once and stores them for reuse, which avoids extra equation-of-state calls, and `NDIFF_CONTINUOUS = True` (default) uses a continuous reconstruction of temperature and salinity when locating the neutral surfaces along which diffusion happens.
 
 ### Shortwave penetration
 Shortwave penetration into the ocean is calculated using the [@manizza2005bio] chlorophyll-based opacity scheme with three shortwave radiation bands (`VAR_PEN_SW = True`, `PEN_SW_NBANDS = 3`). The monthly climatology of surface chlorophyll concentration is calculated from the [Copernicus-GlobColour](https://data.marine.copernicus.eu/product/OCEANCOLOUR_GLO_BGC_L4_MY_009_104/description) product using [Laplace interpolation to fill missing regions](https://github.com/ACCESS-NRI/om3-scripts/blob/main/chlorophyll/chl_climatology_and_fill.py).
