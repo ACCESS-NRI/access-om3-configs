@@ -5972,10 +5972,10 @@ work/INPUT/strd/strd_era5_oper_sfc_20260101-20260331.nc:
     binhash: 2aa9c78cf28a6be974ac04c657675a20
     md5: 2da112be31974a39a0f7e9ffc8f37572
 work/INPUT/tideamp.nc:
-  fullpath: /g/data/vk83/configurations/inputs/access-om3/mom/tidal_external_files/global.100km/2026.10.13/tideamp.nc
+  fullpath: /g/data/vk83/prerelease/configurations/inputs/access-om3/mom/tidal_external_files/global.100km/2026.12.18/tideamp.nc
   hashes:
-    binhash: a2352ce35c41965f46ae8c97d4790b75
-    md5: feed82b26fddb5c31246cbaed87072be
+    binhash: 4e0b8e3ac354c1d53ea0ed2f6cfd53af
+    md5: c70448d4485103a6727f636d2c44c8cf
 work/INPUT/topog.nc:
   fullpath: /g/data/vk83/configurations/inputs/access-om3/share/grids/global.100km/2026.10.13/topog.nc
   hashes:
