@@ -128,7 +128,7 @@ $$
 
 where $\gamma_{th}$ = `MEKE_KHTH_FAC` = 0.3 and $F$ is the resolution function described below. The background thickness diffusivity parameter `KHTH` is 0 (default), so all of the thickness diffusivity comes from `MEKE`. $\kappa_{GM}$ is then limited by a CFL condition and given a vertical structure (see below). Where the parameterised eddy energy is large, `GM` diffusivity is large and isopycnals are flattened more strongly; where it is small, `GM` diffusivity is small and the parameterised transport weakens. The GM energy source is coupled back into the eddy-energy budget, while the mean-flow frictional sources, `MEKE_FRCOEFF` and `MEKE_BHFRCOEFF`, are switched off. The resulting eddy energy and the `GM` transport it drives are linked through one energy budget.
 
-#### Isopycnal thickness diffusion (Gent McWilliams bolus transport)
+#### Isopycnal thickness diffusion (Gent-McWilliams bolus transport)
 In MOM6, `GM` is implemented in a thickness diffusion form. MOM6 adds a diffusive flux of layer thickness to the thickness (i.e., volume per unit area) continuity equation. This thickness-diffusion formulation is mathematically equivalent to the original scheme, which was expressed as an eddy-induced (bolus) velocity that advects tracers and layer thickness [@adcroft2019gfdl]. Thickness diffusion is enabled with `THICKNESSDIFFUSE = True` and applied before dynamics with `THICKNESSDIFFUSE_FIRST = True`.
 
 This configuration uses `MEKE` (`USE_MEKE = True`) to provide the `GM` diffusivity:
