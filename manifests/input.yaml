@@ -87,10 +87,10 @@ work/INPUT/access-om3-100km-rofi-climatology.nc:
     binhash: 1d663db896eab3f26f618c3f8ac78032
     md5: 311cf68cd7e4357a7c0911f921af7b95
 work/INPUT/bottom_roughness.nc:
-  fullpath: /g/data/vk83/prerelease/configurations/inputs/access-om3/mom/tidal_external_files/global.100km/2026.10.13/bottom_roughness.nc
+  fullpath: /g/data/vk83/prerelease/configurations/inputs/access-om3/mom/tidal_external_files/global.100km/2026.12.18/bottom_roughness.nc
   hashes:
-    binhash: 00e0bd770ae0d0263de5a0b32e1d94bf
-    md5: 33ddd3030dab4f656da7441457bb283c
+    binhash: 3cd1dfe31fc9a6712e052df7b9ee5a82
+    md5: d81e470834fba63ae39c5fa09fab1c62
 work/INPUT/chl_globcolour_monthly_clim.nc:
   fullpath: /g/data/vk83/prerelease/configurations/inputs/access-om3/mom/chlorophyll/global.100km/2026.10.13/chl_globcolour_monthly_clim.nc
   hashes:
@@ -117,10 +117,10 @@ work/INPUT/salt_sfc_restore.nc:
     binhash: 48af2168ddcc367f7bdcf135524f5289
     md5: 488131bd6c1cda534c6ff52263cbdc65
 work/INPUT/tideamp.nc:
-  fullpath: /g/data/vk83/prerelease/configurations/inputs/access-om3/mom/tidal_external_files/global.100km/2026.10.13/tideamp.nc
+  fullpath: /g/data/vk83/prerelease/configurations/inputs/access-om3/mom/tidal_external_files/global.100km/2026.12.18/tideamp.nc
   hashes:
-    binhash: 0dd94329889aad142b7b07ee787963b3
-    md5: feed82b26fddb5c31246cbaed87072be
+    binhash: 4e0b8e3ac354c1d53ea0ed2f6cfd53af
+    md5: c70448d4485103a6727f636d2c44c8cf
 work/INPUT/topog.nc:
   fullpath: /g/data/vk83/prerelease/configurations/inputs/access-om3/share/grids/global.100km/2026.10.13/topog.nc
   hashes:
