@@ -66,8 +66,8 @@
   ustar_min = 0.0005
 /
 &domain_nml
-  block_size_x = 15
-  block_size_y = 20
+  block_size_x = 9
+  block_size_y = 18
   distribution_type = "cartesian"
   distribution_wght = "latitude"
   maskhalo_bound = .true.
@@ -77,7 +77,7 @@
   ns_boundary_type = "tripole"
   nx_global = 360
   ny_global = 324
-  processor_shape = "slenderX1"
+  processor_shape = "slenderX2"
 /
 &ice_prescribed_nml
 /
