@@ -56,6 +56,7 @@ PELAYOUT_attributes::
 
 component_list: MED ATM ICE OCN ROF
 ALLCOMP_attributes::
+     component_computes_enthalpy_flux = med
      ATM_model = datm
      GLC_model = sglc
      ICE_model = cice
