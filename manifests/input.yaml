@@ -92,10 +92,10 @@ work/INPUT/access-om3-25km-rofi-climatology.nc:
     binhash: bfd4f488962f16aeac61b0a68ae8a6b2
     md5: fb04966c7ced94c1f14509f6982c4b4e
 work/INPUT/bottom_roughness.nc:
-  fullpath: /g/data/vk83/prerelease/configurations/inputs/access-om3/mom/tidal_external_files/global.25km/2026.12.03/bottom_roughness.nc
+  fullpath: /g/data/vk83/prerelease/configurations/inputs/access-om3/mom/tidal_external_files/global.25km/2026.12.18/bottom_roughness.nc
   hashes:
-    binhash: 02126f58703de808253c4cba98020afe
-    md5: 29fd9a99df904b9a4549b433716210d6
+    binhash: 23d1151b51c8c6ace0dffd089c8798f5
+    md5: 02f63e78e701524b5b5257c29f2a85fe
 work/INPUT/chl_globcolour_monthly_clim.nc:
   fullpath: /g/data/vk83/configurations/inputs/access-om3/mom/chlorophyll/global.25km/2026.06.11/chl_globcolour_monthly_clim.nc
   hashes:
