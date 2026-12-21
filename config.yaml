@@ -14,12 +14,13 @@ sync:
   restarts: true
   exclude_uncollated: false
 
-#Model software version
+#Model software version#Model software version
 modules:
   use:
+  - /g/data/vk83/prerelease/modules
   - /g/data/vk83/modules
   load:
-  - access-om3/2026.11.000
+  - access-om3/pr310-1
 
 queue: normalsr
 ncpus: 312
