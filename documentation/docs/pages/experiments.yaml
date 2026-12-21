@@ -152,6 +152,20 @@
   description: Control experiment for model validation
   datastore: /g/data/ol01/outputs/access-om3-100km/MCW_100km_era_iaf-test1-961264ad/experiment_datastore.json
 
+- experiment: MC_100km_era_iaf-test1-1d86aa55
+  runlog: https://github.com/ACCESS-Community-Hub/access-om3-experiments/tree/MC_100km_era_iaf-test1-1d86aa55
+  evaluation: https://access-om3-paper-1.readthedocs.io/mc_100km_era_iaf-test1-1d86aa55-2026.12.000/
+  type: Dev
+  nominal_resolution: 100 km
+  forcing: ERA-IAF
+  components: [MOM6, CICE]
+  config: {branch: dev-MC_100km_jra_iaf, commit: febff464f81fbfbecd9794750f46b8f563598d87}
+  build: {name: "2026.05.004"}
+  date: 2026-10-26
+  years: 67 years (1958-2024)
+  description: "Control experiment for model validation: no-wave counterpart of `MCW_100km_era_iaf-test1-961264ad`, with `dev-MC_100km_jra_iaf` converted to hourly ERA5 forcing. Runlog starts at Run 42: 1958-1999 ran before it was enabled, with the experiment log in [bb1ea64](https://github.com/ACCESS-Community-Hub/access-om3-experiments/commit/bb1ea64e71fa99c84f7d2004b61098a0d56755c0)."
+  datastore: /g/data/ol01/outputs/access-om3-100km/MC_100km_era_iaf-test1-1d86aa55/experiment_datastore.json
+
 - experiment: MC_100km_jra_iaf+wombatlite-test1-e1de2a94
   runlog: https://github.com/ACCESS-Community-Hub/access-om3-experiments/tree/MC_100km_jra_iaf%2Bwombatlite-test1-e1de2a94
   evaluation: https://access-om3-paper-1.readthedocs.io/mc_100km_jra_iafwombatlite-test1-e1de2a94-2026.11.002/
