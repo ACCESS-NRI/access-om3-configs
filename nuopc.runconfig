@@ -263,21 +263,21 @@ MED_attributes::
 
 CLOCK_attributes::
      atm_cpl_dt = 99999 #not used
-     calendar = NO_LEAP
+     calendar = GREGORIAN
      end_restart = .false.
      glc_avg_period = yearly
      glc_cpl_dt = 99999 #not used
      history_ymd = -999
      ice_cpl_dt = 99999 #not used
      lnd_cpl_dt = 99999 #not used
-     ocn_cpl_dt = 240 #ignored (coupling timestep set by nuopc.runseq) unless stop_option is nsteps
+     ocn_cpl_dt = 400 #ignored (coupling timestep set by nuopc.runseq) unless stop_option is nsteps
      restart_n = -999
      restart_option = none
      restart_ymd = -999
      rof_cpl_dt = 99999 #not used
      start_tod = 0
-     start_ymd = 19000101
-     stop_n = 1
+     start_ymd = 19580101
+     stop_n = 2
      stop_option = nmonths
      stop_tod = 0
      stop_ymd = -999
