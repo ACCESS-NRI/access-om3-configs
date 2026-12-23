@@ -368,3 +368,15 @@
   description: Community sensitivity test
   datastore: /g/data/ol01/outputs/access-om3-25km/MC_25km_jra_iaf+wombatlite_bs2-mpudig-backscat2-0578cc36/datastore.json
 
+- experiment: MC_8km_jra_iaf-test2-expt-acc695c9
+  runlog: https://github.com/ACCESS-Community-Hub/access-om3-experiments/tree/MC_8km_jra_iaf-test2-expt-acc695c9
+  type: Dev
+  nominal_resolution: 8 km
+  forcing: JRA-IAF
+  components: [MOM6, CICE]
+  config: {branch: dev-MC_8km_jra_iaf, commit: cf0acfbc7039ac44b5a18bbc0503c0f35f05b9cd}
+  build: {name: "2026.11.000"}
+  date: 2026-12-22
+  years: 1958-1974 (still running)
+  description: "First test run of the 8km global configuration with interannual forcing (see [#2154](https://github.com/ACCESS-NRI/access-om3-configs/issues/2154)). On top of the linked commit, the run log switches to JRA55-do v1.6 IAF forcing and sets `DT_TRACER_ADVECT` = 1200 s, `KD` = 8e-6 and `MIN_SALINITY` = 0.001. `DT` varies between 400 s and 900 s, and is mostly 720 s."
+
