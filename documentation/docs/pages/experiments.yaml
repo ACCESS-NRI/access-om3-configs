@@ -368,3 +368,14 @@
   description: Community sensitivity test
   datastore: /g/data/ol01/outputs/access-om3-25km/MC_25km_jra_iaf+wombatlite_bs2-mpudig-backscat2-0578cc36/datastore.json
 
+- experiment: MC_8km_jra_iaf-test3-GLBc0p08-expt-80cbb850
+  runlog: https://github.com/ACCESS-Community-Hub/access-om3-experiments/tree/MC_8km_jra_iaf-test3-GLBc0p08-expt-80cbb850
+  type: Dev
+  nominal_resolution: 8 km
+  forcing: JRA-IAF
+  components: [MOM6, CICE]
+  config: {branch: 2017-dev-MC_8km_jra_iaf, commit: 5540c93b2971ba767ddf74240ef27f837519d81f}
+  build: {name: "access-om3/pr310-1", url: "https://github.com/ACCESS-NRI/ACCESS-OM3/pull/310#issuecomment-7898335722"}
+  date: 2026-12-10
+  years: 4 years (1958-1961), still running
+  description: "Test of GFDL's GLBc0p08 MOM6 settings ([Harrison et al. 2026](https://egusphere.copernicus.org/preprints/2026/egusphere-2026-6374/), [#2017](https://github.com/ACCESS-NRI/access-om3-configs/issues/2017)) in the 8km IAF configuration, including the HYCOM1 vertical coordinate, at `DT` = 400 s (two 2-month runs at 300 s to get past truncation events). The linked commit is the exact configuration it started from: the GFDL settings on top of [#2072](https://github.com/ACCESS-NRI/access-om3-configs/pull/2072) before that PR was merged. Runs up to Oct 1960 used access-om3 2026.11.000; later runs used the pre-release above."
