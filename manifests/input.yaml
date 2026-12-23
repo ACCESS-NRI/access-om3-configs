@@ -4071,6 +4071,11 @@ work/INPUT/fx/sftof/gr/v20240531/sftof_input4MIPs_atmosphericState_OMIP_MRI-JRA5
   hashes:
     binhash: 7f98fc486410cff8df3232d390e5a05b
     md5: f5034ec4d5228d648be6375b13ed2c98
+work/INPUT/hycom1_75_800m.nc:
+  fullpath: /g/data/tm70/ds0092/model/config/MOM6-examples/ice_ocean_SIS2/Baltic_OM5_025/INPUT/hycom1_75_800m.nc
+  hashes:
+    binhash: 0262d0f2361746cf749b530ffb3fb885
+    md5: 023b23f6b55e6f3b3de6778e608d0d3d
 work/INPUT/kmt.nc:
   fullpath: /g/data/vk83/prerelease/configurations/inputs/access-om3/cice/grids/global.8km/2026.11.25/kmt.nc
   hashes:
