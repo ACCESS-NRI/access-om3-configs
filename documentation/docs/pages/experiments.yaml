@@ -365,5 +365,5 @@
   build: {name: "access-om3/pr264-25", url: "https://github.com/ACCESS-NRI/ACCESS-OM3/pull/264#issuecomment-6058404118"}
   date: 2026-12-08
   years: 11 years (1900-1910)
-  description: "Test run of the 8km global configuration with a shorter tracer advection step (`DT_TRACER_ADVECT` = 1200 s) and lower background diffusivity (`KD` = 8e-6), run on the NCI bonus queue (see [#2057](https://github.com/ACCESS-NRI/access-om3-configs/issues/2057)). The config commit is the closest ancestor on access-om3-configs; the run's own config commits are in the runlog. 1910 saved only hourly surface snapshots (`speed`, `SSU`, `SSV`, `tauuo`, `tauvo`, `zos`) and sea ice output, so the evaluation averages 1908-1909."
+  description: "Test run of the 8km global configuration with a shorter tracer advection step (`DT_TRACER_ADVECT` = 1200 s) and lower background diffusivity (`KD` = 8e-6). 1910 saved only hourly surface snapshots (`speed`, `SSU`, `SSV`, `tauuo`, `tauvo`, `zos`) and sea ice output, so the evaluation mostly averages 1908-1909."
   datastore: /g/data/ol01/outputs/access-om3-8km/MC_8km_jra_ryf-bonus-dev-MC_8km_jra_ryf-bonus-902cb381/experiment_datastore.json
