@@ -368,3 +368,16 @@
   description: Community sensitivity test
   datastore: /g/data/ol01/outputs/access-om3-25km/MC_25km_jra_iaf+wombatlite_bs2-mpudig-backscat2-0578cc36/datastore.json
 
+- experiment: MC_8km_jra_ryf-bonus-dev-MC_8km_jra_ryf-bonus-902cb381
+  runlog: https://github.com/ACCESS-Community-Hub/access-om3-experiments/tree/MC_8km_jra_ryf-bonus-dev-MC_8km_jra_ryf-bonus-902cb381
+  evaluation: https://access-om3-paper-1.readthedocs.io/mc_8km_jra_ryf-bonus-dev-mc_8km_jra_ryf-bonus-902cb381-2026.12.000/
+  type: Dev
+  nominal_resolution: 8 km
+  forcing: JRA-RYF
+  components: [MOM6, CICE]
+  config: {branch: dev-MC_8km_jra_ryf, commit: b1e78f0571f0ea107970566630f4fd1cbc51280f}
+  build: {name: "access-om3/pr264-25", url: "https://github.com/ACCESS-NRI/ACCESS-OM3/pull/264#issuecomment-6058404118"}
+  date: 2026-12-08
+  years: 11 years (1900-1910)
+  description: "Test run of the 8km global configuration with a shorter tracer advection step (`DT_TRACER_ADVECT` = 1200 s) and lower background diffusivity (`KD` = 8e-6). 1910 saved only hourly surface snapshots (`speed`, `SSU`, `SSV`, `tauuo`, `tauvo`, `zos`) and sea ice output, so the evaluation mostly averages 1908-1909."
+  datastore: /g/data/ol01/outputs/access-om3-8km/MC_8km_jra_ryf-bonus-dev-MC_8km_jra_ryf-bonus-902cb381/experiment_datastore.json
